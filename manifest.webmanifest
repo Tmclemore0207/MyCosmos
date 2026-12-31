@@ -4,8 +4,8 @@
   "description": "Your everyday life, in one place.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#07101c",
-  "theme_color": "#08111e",
+  "background_color": "#050b16",
+  "theme_color": "#071321",
   "icons": [
     {
       "src": "icon-192.png",
