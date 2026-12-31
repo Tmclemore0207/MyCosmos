@@ -1,4 +1,4 @@
-const CACHE='mycosmos-v7';
+const CACHE='mycosmos-v8-mood-icons';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)))});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mycosmos-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
