@@ -1,4 +1,4 @@
-const CACHE = 'mycosmos-v14-tailored-wardrobe';
+const CACHE = 'mycosmos-v13-alien-wardrobe';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 self.addEventListener('install', event => { self.skipWaiting(); event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); });
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('mycosmos-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
