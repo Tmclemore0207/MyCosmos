@@ -197,6 +197,24 @@ nav span{font-size:20px;margin-bottom:3px}
 @media(max-width:345px){.game-emblem{flex-basis:52px;height:52px}.game-emblem .cosmic-gem{width:37px;height:37px}.planet-pop-board{gap:3px;padding:5px}.star-playfield.star-arena{height:245px}.game-mast h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.planet-pop-tile,.memory-pad,.arcade-meter i{transition:none}.planet-pop-tile.matched .cosmic-gem,.planet-pop-tile.falling .cosmic-gem,.planet-pop-tile.invalid,.star-float-score{animation:none}}
 
+/* The home editor is a complete illustrated scene instead of an emoji strip. */
+#homeRoomSection{scroll-margin-top:15px}.home-room-card{display:grid;gap:10px;padding:12px;border-color:#6fa5a78a}
+.home-room-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home-room-heading b{display:block;line-height:1.15;font-size:15px}.home-room-heading small{color:#b7ded4;font-size:11px;display:block;margin-top:3px}
+.home-room-heading .btn{font-size:11px;white-space:nowrap;padding:8px}
+.home-scene-frame{border:1px solid #8fe0d580;border-radius:15px;overflow:hidden;background:#0b1429;box-shadow:0 5px 20px #0006}
+#homeRoomArt{display:block;width:100%;height:auto;touch-action:none;aspect-ratio:4/3;cursor:grab}
+#homeRoomArt:active{cursor:grabbing}
+.home-room-toolbar{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center}
+.home-room-card label{margin:0 0 4px}.home-room-card select{margin:0;min-width:0}
+.home-room-toolbar>div{min-width:0}.home-crew-toggle{display:flex;align-items:center;gap:6px;max-width:100px;line-height:1.3;font-size:11px}
+.home-crew-toggle input{width:17px;height:17px;accent-color:#56d0b0;flex:none}
+.home-edit-panel{display:grid;gap:6px}.home-controls-line{display:flex;gap:6px}.home-controls-line .btn{flex:1;min-width:0;white-space:normal;font-size:11px;padding:8px 5px;min-height:37px}.home-controls-line .btn:disabled{opacity:.45}
+.nudge-controls .btn{font-size:18px;line-height:1;padding:6px 3px}.home-room-card .mini-note{margin:0;line-height:1.4;min-height:28px}
+.home-room-card #roomObjectSelect option{font-size:14px}
+.star-product .shop-art.home-product{height:116px}
+@media(max-width:350px){.home-room-toolbar{grid-template-columns:1fr}.home-crew-toggle{max-width:none}}
+
 </style>
 </head>
 <body>
@@ -240,7 +258,7 @@ nav span{font-size:20px;margin-bottom:3px}
 <section id="dreamPage" class="hidden"><button class="btn back" onclick="showPage('home')">← Dashboard</button><div class="sectionhead"><h3>✧ Dream Board</h3></div><div class="card"><form id="dreamForm"><label>Dream or idea</label><input class="input" id="dreamTitle" maxlength="100" placeholder="Something I'd love to do…" required><label>Why it matters / first step</label><textarea id="dreamDetails" maxlength="1500" placeholder="Add a little inspiration…"></textarea><button class="btn primary">＋ Add to my board</button></form></div><div class="card" id="dreamList"></div></section>
 <section id="arcadePage" class="hidden"><button class="btn back" onclick="showPage('home')">← Dashboard</button>
 <div class="sectionhead"><h3>✦ Cosmic Arcade</h3><span class="pill">Play · Earn · Customize</span></div>
-<div class="card arcade-hero"><div class="row"><div class="grow"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h2 style="margin:7px 0">Welcome to the arcade</h2><p class="notice">Play games to earn stars, unlock outfits, collect pets and decorate your cosmic home.</p></div><div class="star-count">⭐ <b id="arcadeStars">0</b></div></div><div class="cosmic-quick"><button class="btn" onclick="document.getElementById('playGames').scrollIntoView({behavior:'smooth'})">▶ Games</button><button class="btn" onclick="selectShop('outfits',true)">✦ Star shop</button><button class="btn" onclick="document.getElementById('petCollection').scrollIntoView({behavior:'smooth'})">🐾 My pets</button></div></div>
+<div class="card arcade-hero"><div class="row"><div class="grow"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h2 style="margin:7px 0">Welcome to the arcade</h2><p class="notice">Play games to earn stars, unlock outfits, collect pets and decorate your cosmic home.</p></div><div class="star-count">⭐ <b id="arcadeStars">0</b></div></div><div class="cosmic-quick"><button class="btn" onclick="document.getElementById('playGames').scrollIntoView({behavior:'smooth'})">▶ Games</button><button class="btn" onclick="selectShop('outfits',true)">✦ Star shop</button><button class="btn" onclick="document.getElementById('petCollection').scrollIntoView({behavior:'smooth'})">🐾 My pets</button><button class="btn" onclick="document.getElementById('homeRoomSection').scrollIntoView({behavior:'smooth'})">🏡 My room</button></div></div>
 <div class="sectionhead"><h3>👽 Your alien</h3><span class="pill">Alien studio</span></div>
 <div class="card alien-card"><div class="alien-stage"><div id="alienPreview" class="alien-avatar" role="img" aria-label="Your customized cartoon alien"><canvas class="alien-costume back" id="alienOutfitBack" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume alien-body-art" id="alienBodyArt" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume front" id="alienOutfit" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-head-art" id="alienHeadArt" width="450" height="594" aria-hidden="true"></canvas><canvas class="alien-head-art alien-accessory-art" id="alienAccessoryArt" width="450" height="594" aria-hidden="true"></canvas></div><div style="flex:1;min-width:0"><b id="alienNameLabel">Nova</b><div class="alien-speech" id="alienSpeech" aria-live="polite">Hi! I'm so happy you're here! ✨</div></div></div><div class="alien-actions"><button class="btn" onclick="alienPlay('pet')">💚 Pet</button><button class="btn" onclick="alienPlay('play')">🪀 Play</button><button class="btn" onclick="alienPlay('snack')">🍓 Treat</button></div><div class="alien-hint">Your little companion reacts when you interact. Try all three!</div>
 <label for="alienName">Alien name</label><input class="input" id="alienName" maxlength="18" placeholder="Name your alien" oninput="updateAlienName()">
@@ -251,6 +269,24 @@ nav span{font-size:20px;margin-bottom:3px}
 <label for="petSelect">Your collected pets</label><select id="petSelect" onchange="choosePet()"></select>
 <label for="petName">Pet name</label><div class="pet-name-row"><input class="input" id="petName" maxlength="24" placeholder="Name your pet"><button class="btn" onclick="savePetName()">Save</button></div>
 <button class="btn primary" onclick="selectShop('pets',true)">Explore pet collection</button></div>
+<div class="sectionhead" id="homeRoomSection"><h3>🏡 Your galaxy home</h3><span class="pill" id="homeDecorCount">2 / 18</span></div>
+<div class="card home-room-card">
+ <div class="home-room-heading"><div><b>Cosmic observation lounge</b><small id="homeRoomThemeLabel">Emerald nebula</small></div><button class="btn" onclick="selectShop('decor',true)">Decor shop</button></div>
+ <div class="home-scene-frame"><canvas id="homeRoomArt" width="1440" height="1080" role="img" aria-label="Your customizable galaxy observation room"></canvas></div>
+ <div class="home-room-toolbar">
+   <div><label for="roomTheme">Room atmosphere</label><select id="roomTheme" onchange="changeRoomTheme()"><option value="emerald">Emerald nebula</option><option value="violet">Violet stardust</option><option value="lunar">Lunar blue</option></select></div>
+   <label class="home-crew-toggle"><input type="checkbox" id="roomCrew" onchange="changeRoomCrew()" checked> Show alien &amp; pet</label>
+ </div>
+ <label for="roomObjectSelect">Arrange your decorations</label>
+ <select id="roomObjectSelect" onchange="selectRoomItem(this.value)" aria-label="Select a decoration"></select>
+ <div class="home-edit-panel" id="homeEditPanel">
+  <div class="home-controls-line"><button class="btn" id="roomSmaller" onclick="resizeRoomItem(-.1)" disabled>− Size</button><button class="btn" id="roomLarger" onclick="resizeRoomItem(.1)" disabled>+ Size</button><button class="btn" id="roomToggleItem" onclick="toggleRoomItem()" disabled>Store</button></div>
+  <div class="home-controls-line"><button class="btn" id="roomBack" onclick="layerRoomItem(-1)" disabled>Send back</button><button class="btn" id="roomFront" onclick="layerRoomItem(1)" disabled>Bring front</button></div>
+  <div class="home-controls-line nudge-controls" role="group" aria-label="Move selected decoration"><button class="btn" id="roomLeft" onclick="nudgeRoomItem(-12,0)" disabled aria-label="Move left">←</button><button class="btn" id="roomUp" onclick="nudgeRoomItem(0,-12)" disabled aria-label="Move up">↑</button><button class="btn" id="roomDown" onclick="nudgeRoomItem(0,12)" disabled aria-label="Move down">↓</button><button class="btn" id="roomRight" onclick="nudgeRoomItem(12,0)" disabled aria-label="Move right">→</button></div>
+ </div>
+ <p class="mini-note" id="homeRoomStatus" aria-live="polite">Tap or drag a decoration to arrange it. Changes save automatically.</p>
+ <div class="home-controls-line"><button class="btn primary" onclick="selectShop('decor',true)">Unlock more decor</button><button class="btn" onclick="resetHomeRoom()">Reset layout</button></div>
+</div>
 <div class="sectionhead" id="playGames"><h3>🕹️ Cosmic games</h3></div>
 <div class="card game-card arcade-game" id="starCatchCard">
  <div class="game-mast star-mast"><div><span class="game-kind">REFLEX</span><h3>Star Catch</h3><p>Catch falling stars and comets. Chain catches for bonus points.</p></div><span class="game-emblem"><i class="cosmic-gem g5"></i></span></div>
@@ -291,8 +327,8 @@ nav span{font-size:20px;margin-bottom:3px}
 </div>
 <div class="sectionhead" id="cosmicShop"><h3>✦ Cosmic star shop</h3></div><div class="card"><div class="shop-head"><div><b>Unlock your favorites</b><div class="mini-note">Earn stars in the arcade.</div></div><span class="shop-balance">★ <b id="shopStars">0</b></span></div>
 <div class="shop-tabs" role="group" aria-label="Shop collections"><button class="btn" data-shop-tab="outfits" aria-pressed="true" onclick="selectShop('outfits')">👚 Outfits</button><button class="btn" data-shop-tab="accessories" aria-pressed="false" onclick="selectShop('accessories')">✧ Accessories</button><button class="btn" data-shop-tab="pets" aria-pressed="false" onclick="selectShop('pets')">🐾 Pets</button><button class="btn" data-shop-tab="decor" aria-pressed="false" onclick="selectShop('decor')">🏡 Home decor</button></div>
-<div class="decor-preview hidden" id="decorPreview">🌌 ✨ 🌙 ✨</div><div id="starShopGrid" class="star-shop-grid"></div><p class="shop-status" id="shopStatus" aria-live="polite"></p></div>
-<p class="notice">Your stars, outfits, accessories, pets and decorations are saved on this device. Stars are earned through play and have no cash value.</p></section>
+<button class="btn hidden" id="decorPreview" onclick="document.getElementById('homeRoomSection').scrollIntoView({behavior:'smooth'})" style="width:100%;margin-bottom:9px">🏡 Arrange your room</button><div id="starShopGrid" class="star-shop-grid"></div><p class="shop-status" id="shopStatus" aria-live="polite"></p></div>
+<p class="notice">Your stars, outfits, accessories, pets, decorations and room layout are saved on this device. Stars are earned through play and have no cash value.</p></section>
 </main>
 <nav><button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button><button data-page="all" onclick="showPage('all')"><span>▤</span>Activity</button><button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button></nav>
 <script>
@@ -383,7 +419,48 @@ const STAR_PETS=[
  {id:'dragon',name:'Comet dragon',cost:28},
  {id:'jelly',name:'Orbit jelly',cost:24}
 ];
-const DECORS=[{id:'moon',name:'Moon fountain',icon:'🌙',cost:8},{id:'crystal',name:'Emerald crystals',icon:'💎',cost:12},{id:'planet',name:'Tiny planet',icon:'🪐',cost:15},{id:'aurora',name:'Aurora lights',icon:'🌈',cost:18},{id:'comet',name:'Comet lamp',icon:'☄️',cost:20},{id:'garden',name:'Stardust garden',icon:'🌸',cost:25}];
+// The home collection is entirely cosmetic and purchased with fixed earned-star prices.
+const ROOM_W=720,ROOM_H=540;
+const ROOM_THEMES={
+ emerald:{name:'Emerald nebula',wall:'#21475a',edge:'#68bfc4',floor:'#22495a',glow:'#61d9bc',space:'#1d806c'},
+ violet:{name:'Violet stardust',wall:'#3b345f',edge:'#b49cde',floor:'#413d69',glow:'#b697ee',space:'#7757b1'},
+ lunar:{name:'Lunar blue',wall:'#223f66',edge:'#8bbde2',floor:'#29466b',glow:'#82c5ff',space:'#396eab'}
+};
+const DECORS=[
+ {id:'rug',name:'Stardust rug',cost:0,w:325,x:345,y:443,z:0},
+ {id:'cushion',name:'Moon cushion',cost:0,w:125,x:238,y:462,z:31},
+ {id:'moon',name:'Moon fountain',cost:8,w:145,x:120,y:330,z:23},
+ {id:'crystal',name:'Emerald crystals',cost:12,w:103,x:420,y:473,z:32},
+ {id:'planet',name:'Tiny planet',cost:15,w:123,x:562,y:217,z:15},
+ {id:'aurora',name:'Aurora lights',cost:18,w:235,x:355,y:90,z:4},
+ {id:'comet',name:'Comet lamp',cost:20,w:86,x:648,y:345,z:22},
+ {id:'garden',name:'Stardust garden',cost:25,w:145,x:83,y:468,z:30},
+ {id:'sofa',name:'Nebula sofa',cost:18,w:263,x:310,y:352,z:17},
+ {id:'bed',name:'Crescent moon bed',cost:26,w:247,x:249,y:374,z:18},
+ {id:'shelf',name:'Constellation bookshelf',cost:16,w:120,x:81,y:251,z:12},
+ {id:'telescope',name:'Deep-space telescope',cost:20,w:145,x:580,y:329,z:25},
+ {id:'holo',name:'Hologram projector',cost:19,w:110,x:405,y:390,z:28},
+ {id:'aquarium',name:'Lunar aquarium',cost:25,w:170,x:566,y:378,z:20},
+ {id:'terrarium',name:'Galaxy terrarium',cost:17,w:113,x:194,y:251,z:14},
+ {id:'swing',name:'Orbit swing chair',cost:23,w:154,x:483,y:305,z:19},
+ {id:'desk',name:'Cosmic workstation',cost:24,w:211,x:347,y:307,z:16},
+ {id:'mobile',name:'Starfall hanging mobile',cost:12,w:120,x:143,y:117,z:7}
+];
+function homeItem(id){return DECORS.find(d=>d.id===id)}
+function defaultRoomPlacement(id){
+ const d=homeItem(id);return {x:d.x,y:d.y,scale:1,z:d.z,visible:true};
+}
+function normalizeRoom(raw,owned){
+ const r=raw&&typeof raw==='object'?raw:{},items={};
+ const number=(n,fallback,min,max)=>typeof n==='number'&&Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
+ for(const id of owned){
+  const d=homeItem(id);if(!d)continue;
+  const p=r.items?.[id],base=defaultRoomPlacement(id);
+  items[id]={x:number(p?.x,base.x,0,ROOM_W),y:number(p?.y,base.y,0,ROOM_H),scale:number(p?.scale,1,.55,1.45),z:number(p?.z,base.z,-100,1000),visible:p?.visible!==false};
+ }
+ return {theme:Object.hasOwn(ROOM_THEMES,r.theme)?r.theme:'emerald',showCrew:r.showCrew!==false,items};
+}
+
 const COLLECTIONS={outfits:STAR_OUTFITS,accessories:STAR_ACCESSORIES,pets:STAR_PETS,decor:DECORS};
 const defaultArcade={stars:0,alien:{name:'Nova',color:'mint',clothes:'none',accessory:'✦'},decor:[],unlocks:{outfits:[],accessories:[],pets:['bunny']},pet:{active:'bunny',names:{}}};
 function normalizeArcade(data){
@@ -399,12 +476,14 @@ function normalizeArcade(data){
  if(!['mint','lavender','sky','peach','lime'].includes(a.alien.color))a.alien.color='mint';
  if(!a.unlocks.pets.includes(a.pet.active))a.pet.active='bunny';
  if(typeof a.alien.name!=='string')a.alien.name='Nova';
+ a.decor=[...new Set(['rug','cushion',...a.decor])];
+ a.room=normalizeRoom(d.room,a.decor);
  return a;
 }
 let arcade=(()=>{try{return normalizeArcade(JSON.parse(localStorage.getItem(ARCADEKEY)||'{}'))}catch{return normalizeArcade({})}})();
 let shopTab='outfits',petExpression='idle',petTimer=null;
 function isOwned(cat,id){return cat==='decor'?arcade.decor.includes(id):arcade.unlocks[cat].includes(id)}
-function saveArcade(resetAlien=false){localStorage.setItem(ARCADEKEY,JSON.stringify(arcade));renderArcade(resetAlien)}
+function saveArcade(resetAlien=false){arcade=normalizeArcade(arcade);localStorage.setItem(ARCADEKEY,JSON.stringify(arcade));renderArcade(resetAlien)}
 function fillOwnedSelect(id,base,cat,selected){
  const el=document.getElementById(id);
  const choices=[...base,...COLLECTIONS[cat].filter(d=>isOwned(cat,d.id)).map(d=>[d.id,d.name])];
@@ -422,8 +501,7 @@ function renderArcade(resetAlien=true){
  fillOwnedSelect('alienClothes',BASE_CLOTHES,'outfits',clothesValue);
  fillOwnedSelect('alienAccessory',BASE_ACCESSORIES,'accessories',accessoryValue);
  updateAlien();updateAlienName();
- document.getElementById('decorPreview').textContent=arcade.decor.length?arcade.decor.map(id=>DECORS.find(d=>d.id===id)?.icon||'✦').join('  '):'🌌 ✨ 🌙 ✨';
- renderPet();renderStarShop();
+ renderPet();renderHomeRoom();renderStarShop();
 }
 function selectShop(cat,scroll=false){
  if(!COLLECTIONS[cat])return;
@@ -434,7 +512,7 @@ function isEquipped(cat,id){
  if(cat==='outfits')return arcade.alien.clothes===id;
  if(cat==='accessories')return arcade.alien.accessory===id;
  if(cat==='pets')return arcade.pet.active===id;
- return isOwned(cat,id);
+ return !!arcade.room.items[id]?.visible;
 }
 function renderStarShop(){
  const group=COLLECTIONS[shopTab],grid=document.getElementById('starShopGrid');
@@ -442,9 +520,9 @@ function renderStarShop(){
  document.querySelectorAll('[data-shop-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shopTab===shopTab)));
  grid.innerHTML=group.map(item=>{
    const own=isOwned(shopTab,item.id),active=isEquipped(shopTab,item.id);
-   const visual=shopTab==='decor'?'<div class="shop-art decor-icon">'+item.icon+'</div>':'<canvas class="shop-art" width="300" height="264" data-shop-art="'+item.id+'" aria-hidden="true"></canvas>';
-   const label=own?(active?(shopTab==='pets'?'With you':shopTab==='decor'?'Unlocked':'Equipped'):(shopTab==='pets'?'Choose pet':'Equip')):('Unlock · '+item.cost+' ★');
-   const fn=own?'equipShop':'unlockShop',disabled=own&&active;
+   const visual='<canvas class="shop-art '+(shopTab==='decor'?'home-product':'')+'" width="300" height="264" data-shop-art="'+item.id+'" aria-hidden="true"></canvas>';
+   const label=own?(shopTab==='decor'?(active?'Arrange · Owned':'Place · Owned'):(active?(shopTab==='pets'?'With you':'Equipped'):(shopTab==='pets'?'Choose pet':'Equip'))):('Unlock · '+item.cost+' ★');
+   const fn=own?'equipShop':'unlockShop',disabled=own&&active&&shopTab!=='decor';
    return '<article class="star-product">'+visual+'<b>'+item.name+'</b><button class="btn '+(own?'':'primary')+'" '+(disabled?'disabled':'')+' onclick="'+fn+'(\''+shopTab+'\',\''+item.id+'\')">'+label+'</button></article>';
  }).join('');
  grid.querySelectorAll('[data-shop-art]').forEach(canvas=>drawShopPreview(canvas,shopTab,canvas.dataset.shopArt));
@@ -454,7 +532,7 @@ function unlockShop(cat,id){
  const status=document.getElementById('shopStatus');
  if(arcade.stars<item.cost){status.textContent='You need '+(item.cost-arcade.stars)+' more stars to unlock '+item.name+'.';return}
  arcade.stars-=item.cost;
- if(cat==='decor')arcade.decor.push(id);else arcade.unlocks[cat].push(id);
+ if(cat==='decor'){arcade.decor.push(id);arcade.room.items[id]=defaultRoomPlacement(id)}else arcade.unlocks[cat].push(id);
  saveArcade();status.textContent=item.name+' unlocked! '+(cat==='decor'?'It is now in your cosmic home.':'Choose it any time from your collection.');
 }
 function equipShop(cat,id){
@@ -462,6 +540,7 @@ function equipShop(cat,id){
  if(cat==='outfits'){arcade.alien.clothes=id;document.getElementById('alienClothes').value=id}
  if(cat==='accessories'){arcade.alien.accessory=id;document.getElementById('alienAccessory').value=id}
  if(cat==='pets'){arcade.pet.active=id;petExpression='idle'}
+ if(cat==='decor'){placeHomeItem(id,true);return}
  saveArcade();document.getElementById('shopStatus').textContent=(COLLECTIONS[cat].find(x=>x.id===id)?.name||'Item')+' selected.';
 }
 function buyDecor(id){unlockShop('decor',id)}
@@ -1005,6 +1084,7 @@ function drawGalaxyPet(canvas,id,expression='idle'){
 function drawShopPreview(canvas,cat,id){
  const c=canvas.getContext('2d');
  c.clearRect(0,0,canvas.width,canvas.height);
+ if(cat==='decor'){drawDecorPreview(canvas,id);return}
  const make=(height)=>{const el=document.createElement('canvas');el.width=450;el.height=height;return el};
  if(cat==='pets'){
    const pet=make(522);drawGalaxyPet(pet,id);c.drawImage(pet,30,0,240,264);return;
@@ -1021,6 +1101,351 @@ function drawShopPreview(canvas,cat,id){
    const x=50,y=32,w=200,h=232;
    c.drawImage(back,x,y,w,h);c.drawImage(body,x,y,w,h);c.drawImage(front,x,y,w,h);c.drawImage(head,x,0,w,264);
  }
+}
+
+// Art for the observation lounge. All sprites use original canvas paths and gradients.
+function roomTools(c){
+ const path=(d,fill,stroke=null,w=1.4)=>{let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}};
+ const grad=(x0,y0,x1,y1,stops)=>{let g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach(([n,col])=>g.addColorStop(n,col));return g};
+ const radial=(x,y,r,stops)=>{let g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(([n,col])=>g.addColorStop(n,col));return g};
+ const ellipse=(x,y,rx,ry,fill,stroke=null,w=1.3)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}};
+ const rr=(x,y,w,h,r,fill,stroke=null,sw=1.3)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=sw;c.stroke()}};
+ const star=(x,y,r,fill,stroke=null,w=.8)=>{let p=new Path2D();for(let j=0;j<8;j++){let a=-Math.PI/2+j*Math.PI/4,rr=j%2?r*.29:r,xx=x+Math.cos(a)*rr,yy=y+Math.sin(a)*rr;j?p.lineTo(xx,yy):p.moveTo(xx,yy)}p.closePath();if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}};
+ return {path,grad,radial,ellipse,rr,star};
+}
+function drawDecorArt(canvas,id){
+ const c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,180,180);c.lineJoin='round';c.lineCap='round';
+ const {path,grad,radial,ellipse,rr,star}=roomTools(c);
+ const dark='#263952',teal='#76dece',gold='#ffe5a3',violet='#bda4ef';
+ const metal=grad(24,45,155,165,[[0,'#d7eff0'],[.32,'#77b9c1'],[.65,'#456e92'],[1,'#2f486e']]);
+ const wood=grad(30,30,155,165,[[0,'#63728f'],[.5,'#405172'],[1,'#283853']]);
+ const purple=grad(25,29,153,163,[[0,'#dbc5ff'],[.46,'#a18bdc'],[1,'#5b4c97']]);
+ const water=grad(30,100,150,160,[[0,'#9dfff1'],[.5,'#68c9dd'],[1,'#456dae']]);
+ const shadow=(x=90,y=166,rx=65,ry=6)=>ellipse(x,y,rx,ry,'#08112466');
+ const moon=(x,y,r,fill)=>{path(`M${x+r*.15} ${y-r} C${x-r*1.3} ${y-r*.8} ${x-r*1.35} ${y+r*.86} ${x-r*.05} ${y+r} C${x+r*.55} ${y+r*1.12} ${x+r*.95} ${y+r*.6} ${x+r} ${y+r*.1} C${x+r*.18} ${y+r*.72} ${x-r*.54} ${y-r*.15} ${x+r*.15} ${y-r} Z`,fill,'#a9845b',1.1)};
+ const gem=(x,y,w,h,col)=>{path(`M${x} ${y-h} L${x+w*.5} ${y-h*.55} L${x+w*.36} ${y} L${x-w*.35} ${y} L${x-w*.5} ${y-h*.55} Z`,col,'#2d6971',1);path(`M${x} ${y-h} L${x} ${y} L${x-w*.5} ${y-h*.55} Z`,'#d9fff771');path(`M${x} ${y-h} L${x+w*.5} ${y-h*.55} L${x} ${y} Z`,'#2d859e80')};
+ const pot=(x,y,w,h,fill)=>{path(`M${x-w/2} ${y} L${x+w/2} ${y} L${x+w*.36} ${y+h} Q${x} ${y+h+8} ${x-w*.36} ${y+h} Z`,fill,dark,1.2);ellipse(x,y,w/2,5,'#253b53','#7d9fb1',1)};
+ const leaf=(x,y,dx,dy,col)=>path(`M${x} ${y} Q${x+dx*.1} ${y+dy*.8} ${x+dx} ${y+dy} Q${x+dx*.8} ${y+dy*.1} ${x} ${y} Z`,col,'#3a7d80',.8);
+ const plant=(x,y,scale=1,hue='#e0a5df')=>{
+   c.save();c.translate(x,y);c.scale(scale,scale);
+   path('M0 0 Q-4 -24 0 -45 M0 -8 Q14 -19 18 -32 M-1 -13 Q-13 -22 -17 -34',null,'#56ac9f',2);
+   leaf(0,-13,-20,-9,'#72c4ac');leaf(0,-23,17,-6,'#89d8bb');leaf(18,-26,8,-4,'#72c4ac');
+   for(const [xx,yy,r] of [[0,-45,8],[18,-32,6],[-17,-34,6]]){for(let i=0;i<5;i++){let a=i*Math.PI*2/5;ellipse(xx+Math.cos(a)*r*.66,yy+Math.sin(a)*r*.66,r*.67,r*.62,hue,'#996d9e',.5)}ellipse(xx,yy,r*.42,r*.42,gold,'#bb9659',.55)}
+   c.restore();
+ };
+ switch(id){
+ case 'rug':{
+   ellipse(90,95,83,36,'#17233b66');
+   ellipse(90,90,83,35,grad(10,56,168,128,[[0,'#708ab8'],[.45,'#426f8d'],[1,'#6b57a0']]),'#d2c2f1',1.8);
+   ellipse(90,90,72,28,null,'#98e0da',1.2);ellipse(90,90,63,23,'#29455c55','#537b9a',.8);
+   path('M29 90 Q58 64 93 90 Q125 114 150 90',null,'#e1cdfd',1);path('M35 103 Q70 78 112 99 Q129 107 145 100',null,'#78dbc6',1);
+   for(const [x,y,r] of [[35,92,4],[57,77,3],[89,91,6],[116,78,3],[140,92,4],[68,104,2.6],[106,104,2.8]])star(x,y,r,gold);
+   for(let i=0;i<11;i++){const x=18+i*14;path(`M${x} 118 l-2 7`,null,'#b5a7db',1.2)}break;
+ }
+ case 'cushion':{
+   shadow(90,133,60,6);path('M41 65 Q83 43 139 70 Q160 83 145 115 Q90 142 37 117 Q22 89 41 65 Z',purple,'#564778',1.8);
+   path('M42 72 Q87 54 136 76 Q151 86 138 111 Q90 130 43 112 Q31 90 42 72 Z',null,'#e8d6ff',1.3);
+   moon(87,91,20,gold);star(112,80,5,'#fff4d0');star(65,104,3.5,'#e6ffff');break;
+ }
+ case 'moon':{
+   shadow(90,165,69,7);ellipse(90,147,64,20,metal,'#345879',1.7);path('M27 126 Q27 155 90 158 Q153 155 153 126 Z',metal,'#345879',1.3);
+   ellipse(90,126,64,18,'#b1dedf','#4f7a99',1.8);ellipse(90,125,52,12,water,'#4f9eb2',1.4);
+   ellipse(90,126,34,7,null,'#defcffb0',1.1);ellipse(90,126,18,4,null,'#defcffb0',1);
+   rr(77,98,26,28,6,metal,dark);moon(90,73,42,grad(50,26,127,113,[[0,'#fff2c9'],[.5,'#e3c594'],[1,'#af826d']]));
+   path('M103 88 Q132 96 127 123 M101 93 Q116 103 114 126 M79 97 Q57 107 62 124',null,'#d5ffffc9',2.6);
+   star(118,49,6,'#fff4cc');star(65,32,4,'#d1fff5');break;
+ }
+ case 'crystal':{
+   shadow(90,158,66,6);ellipse(90,150,58,13,'#4e7893','#243f5c',1.2);
+   gem(47,151,38,70,'#45bfa8');gem(135,151,35,85,'#64cccf');gem(88,153,49,124,'#6ee0c1');gem(66,153,31,55,'#bb9ade');gem(112,153,29,63,'#7ab7e4');
+   star(77,40,5,'#d7fff5');star(145,73,5,'#eefff7');break;
+ }
+ case 'planet':{
+   shadow(90,166,45,5);ellipse(90,157,43,9,metal,dark);rr(82,128,16,29,5,metal,dark);
+   ellipse(90,76,50,50,radial(70,54,90,[[0,'#fff3c8'],[.3,'#c9b7ed'],[.64,'#7a83d1'],[1,'#4c548e']]),'#566d9c',1.8);
+   c.save();c.translate(90,76);c.rotate(-.31);ellipse(0,0,79,18,null,'#cfe3f3a8',5);ellipse(0,0,79,18,null,'#f8e6ff',1.2);c.restore();
+   path('M59 56 Q81 35 104 46 M49 66 Q68 48 86 49',null,'#e6e5ff9c',2.2);
+   star(133,30,4,'#fff2bd');break;
+ }
+ case 'aurora':{
+   rr(9,43,162,94,15,grad(9,43,171,134,[[0,'#344966'],[1,'#2d254e']]),'#93cbdc',1.8);
+   rr(15,49,150,82,11,'#10243b','#527495',1);
+   for(const [col,w,d] of [['#80edd8',5,'M20 101 Q54 56 92 86 T160 76'],['#b9a2ff',4,'M20 112 Q55 70 95 97 T160 85'],['#7cbafa',3,'M20 89 Q55 48 96 75 T160 65']]){c.shadowColor=col;c.shadowBlur=8;path(d,null,col,w);c.shadowBlur=0}
+   star(40,61,3,'#e9ffff');star(129,109,4,'#ffdca2');break;
+ }
+ case 'comet':{
+   shadow(90,164,42,5);ellipse(90,158,41,10,wood,dark);ellipse(90,154,36,7,metal,dark);
+   path('M86 153 L86 53 Q86 30 113 30 L133 30',null,'#91b9ca',7);path('M86 151 L86 53 Q86 30 113 30 L133 30',null,'#e0ffff88',1.4);
+   ellipse(134,40,29,29,radial(134,40,29,[[0,'#ffe2a56e'],[1,'#ffe5a300']]));
+   star(133,43,22,grad(113,19,151,65,[[0,'#fff6c7'],[.5,'#ffd68b'],[1,'#b78b6b']]),'#b78a62',1.2);
+   rr(80,105,12,15,4,'#b1c7dc',dark);break;
+ }
+ case 'garden':{
+   shadow(90,158,75,7);path('M15 112 L165 112 L149 152 Q90 166 31 152 Z',wood,dark,1.5);ellipse(90,112,75,13,'#263f50','#89b6bb',1.4);
+   for(const [x,y,s,hue] of [[38,113,.85,'#c6b5ff'],[68,110,1.25,'#f0aadf'],[104,111,1.1,'#9fe7f0'],[138,114,.9,'#e7baee']])plant(x,y,s,hue);
+   path('M28 135 Q90 148 152 135',null,'#80d3c1',2);for(let i=0;i<5;i++)star(53+i*18,143,2.3,'#d3fafa');break;
+ }
+ case 'sofa':{
+   shadow(90,155,78,8);rr(19,133,143,22,7,'#2f3d60',dark);
+   rr(16,53,148,85,27,grad(18,52,159,140,[[0,'#d3befd'],[.4,'#9284c8'],[1,'#5d5c9b']]),'#52477d',1.6);
+   rr(22,63,136,52,21,'#b1a0e5','#7466b2',1.4);
+   path('M90 65 L90 111',null,'#8c7ac5',1.5);path('M26 96 Q56 84 89 96 Q121 84 154 96 L153 131 L26 131 Z',purple,'#594d94',1.4);
+   rr(8,91,34,49,14,purple,'#55477d',1.45);rr(138,91,34,49,14,purple,'#55477d',1.45);
+   rr(32,119,116,22,10,'#7a6eb6','#514a83',1.2);
+   for(const x of [39,142])ellipse(x,151,11,4,metal,dark);
+   c.save();c.translate(58,97);c.rotate(-.25);rr(-19,-18,38,33,8,'#78c8ca','#4e8c9f');star(0,-2,7,gold);c.restore();
+   c.save();c.translate(118,96);c.rotate(.22);rr(-18,-16,36,31,8,'#d0b5ee','#8d78c6');moon(0,0,9,'#ffe6a3');c.restore();break;
+ }
+ case 'bed':{
+   shadow(90,159,77,7);rr(16,129,150,21,10,wood,dark,1.4);rr(23,139,12,16,4,metal,dark);rr(146,139,12,16,4,metal,dark);
+   rr(11,44,40,97,18,metal,'#38536f',1.6);moon(32,72,18,gold);
+   rr(21,91,146,44,16,'#d5e5e7','#65829e',1.6);rr(34,94,38,33,11,'#f5e2ff','#a78fcf',1.2);
+   path('M68 92 Q119 83 159 94 Q171 98 168 126 L165 142 Q116 150 68 140 Z',purple,'#60569e',1.5);
+   path('M74 102 Q118 94 160 102 M74 134 Q119 143 159 135',null,'#d8c8ff',1.4);
+   for(const [x,y,r] of [[88,111,4],[108,126,4],[130,108,6],[150,124,3]])star(x,y,r,gold);
+   break;
+ }
+ case 'shelf':{
+   shadow(90,166,58,5);rr(36,13,108,149,12,wood,'#263956',1.8);
+   rr(43,21,94,135,7,'#192f48','#839ec0',1.1);
+   for(const y of [61,107,151])rr(42,y,96,7,2,metal,dark,.9);
+   for(const [x,y,w,h,col] of [[49,35,12,25,'#8fb8da'],[64,30,10,30,'#c3a0de'],[77,38,17,22,'#72c7b5'],[112,27,16,33,'#d7a6a9'],[50,79,14,27,'#d8c6ac'],[69,77,12,29,'#98b9ef'],[113,78,16,28,'#83d5c7']]){
+    rr(x,y,w,h,2,col,'#42546d',.7);path(`M${x+3} ${y+5} h${w-6}`,null,'#ffffff8a',.7);
+   }
+   star(104,46,10,gold);gem(94,106,17,25,'#60cfb5');
+   pot(63,137,31,13,metal);leaf(64,135,-17,-17,'#84d8bb');leaf(64,135,15,-21,'#8fe8d2');ellipse(115,138,12,12,'#a98ad3','#d1bbff',1);break;
+ }
+ case 'telescope':{
+   shadow(90,164,65,5);path('M91 105 L48 164 M91 105 L133 164 M91 105 L91 164',null,'#a7cbd3',6);path('M91 105 L48 164 M91 105 L133 164 M91 105 L91 164',null,'#426983',2);
+   ellipse(91,109,11,10,metal,dark);
+   c.save();c.translate(90,79);c.rotate(-.52);
+   rr(-49,-19,108,37,11,metal,dark,1.5);rr(-62,-13,20,26,6,'#698cad','#2e4469');rr(43,-25,21,50,9,'#91c5d2','#3f5d7f',1.8);
+   ellipse(60,0,12,23,'#273b64','#b0ddeb',2.5);ellipse(63,0,8,18,radial(61,-6,21,[[0,'#b4f3ff'],[.6,'#5b98cb'],[1,'#334d8a']]));
+   path('M-38 -12 L34 -12',null,'#e0fffe',2);rr(-4,-29,35,14,5,'#53799b',dark);c.restore();break;
+ }
+ case 'holo':{
+   shadow(90,159,60,7);ellipse(90,147,57,15,metal,dark,1.8);path('M33 142 L43 157 Q90 169 137 157 L147 142 Z',metal,dark,1.4);ellipse(90,142,57,15,'#496f8f','#9be9d7',1.2);
+   ellipse(90,140,40,9,'#61e8dc55','#a1fff0',1);
+   path('M60 138 L42 37 L138 37 L120 138 Z',grad(60,40,110,142,[[0,'#6cead300'],[.7,'#6cead32c'],[1,'#6cead385']]));
+   ellipse(90,72,42,42,'#4cadbd33','#8ffbe6',1.6);ellipse(90,72,18,42,null,'#8ffbe6a6',1);ellipse(90,72,42,14,null,'#8ffbe6b0',1);path('M48 72 H132 M90 30 V114',null,'#8ffbe6b0',.85);
+   c.save();c.translate(90,72);c.rotate(.32);ellipse(0,0,62,13,null,'#b7c9ff',1.5);c.restore();star(129,31,4,'#e1fffa');star(50,109,3,'#e1fffa');break;
+ }
+ case 'aquarium':{
+   shadow(90,166,73,6);rr(18,143,144,19,7,metal,dark);
+   rr(12,41,156,106,20,grad(12,41,168,147,[[0,'#426f92'],[.45,'#408da0'],[1,'#2e587e']]),'#bedfe7',2);
+   rr(20,49,140,88,15,'#27556d','#a3dae4',1.2);
+   path('M21 65 Q58 59 87 66 Q124 72 159 62 L158 128 Q86 141 22 126 Z','#54b1c96d');
+   for(const [x,y,r] of [[40,65,4],[45,78,2.5],[122,64,3.5],[134,83,2.5],[101,92,2]])ellipse(x,y,r,r,null,'#c2fbf2bb',1);
+   for(const [x,y] of [[61,91],[121,103]]){ellipse(x,y,12,7,'#ffc3b2','#b67686',1);path(`M${x+10} ${y} l12 -8 v16 Z`,'#f7a7c5','#a86f91',.8);ellipse(x-5,y,1.5,1.5,'#384761')}
+   for(const x of [36,47,138,148]){path(`M${x} 127 Q${x-8} 112 ${x+2} 101`,null,'#83dcb9',2.6);leaf(x,122,-8,-10,'#7bcfab')}
+   rr(18,38,144,12,6,metal,dark);path('M29 57 Q42 49 63 51 M31 61 L31 90',null,'#e5ffffa0',1.7);break;
+ }
+ case 'terrarium':{
+   shadow(90,164,56,6);ellipse(90,147,56,16,wood,dark);
+   path('M37 142 L37 78 Q37 22 90 22 Q143 22 143 78 L143 142 Z',grad(37,22,143,145,[[0,'#c6fbff35'],[.55,'#4f89a44d'],[1,'#80d2d34d']]),'#b6e2ea',2);
+   path('M40 137 Q90 123 140 137 L140 145 L40 145 Z','#546958','#6f9c7d',1);
+   plant(76,139,.96,'#d9b4ff');plant(110,140,.65,'#ffc2e6');gem(47,141,23,43,'#8de9d0');
+   path('M45 78 Q46 38 77 31 M48 92 L48 117',null,'#e3fffaaa',2);rr(78,13,24,12,5,metal,dark);break;
+ }
+ case 'swing':{
+   shadow(90,166,64,6);ellipse(90,158,61,10,wood,dark);path('M31 158 L31 44 Q31 13 67 13 H105 Q138 13 138 44 L138 158',null,'#90b8ca',6.8);path('M31 158 L31 44 Q31 13 67 13 H105 Q138 13 138 44 L138 158',null,'#d0eef2',1.1);
+   path('M73 15 L73 44 M104 15 L104 44',null,'#c7d9e6',2);
+   ellipse(89,89,50,57,wood,'#b2d3df',2.5);ellipse(89,89,41,48,'#212b4b','#7199be',1.6);
+   rr(50,103,78,28,14,purple,'#6b5b9a',1.5);rr(65,74,49,37,13,'#80bfc9','#588eaa',1.3);moon(90,93,13,gold);break;
+ }
+ case 'desk':{
+   shadow(90,166,79,5);rr(19,97,142,12,5,metal,dark);rr(27,107,11,53,3,wood,dark);rr(143,107,10,53,3,wood,dark);
+   rr(121,110,30,48,6,wood,dark);for(let y=121;y<=143;y+=11)path(`M128 ${y} H144`,null,'#8dbdcc',1.5);
+   rr(38,29,104,62,9,metal,dark,1.5);rr(44,35,92,50,5,'#152c49','#b4e3e8',1.1);
+   ellipse(91,59,19,19,'#53779f','#92dcca',1);ellipse(91,59,30,6,null,'#bcaaf5',1.6);star(63,43,3,'#d3f8ee');star(124,74,4,'#ffe7a4');
+   rr(83,91,14,7,2,metal,dark);rr(65,98,48,5,2,'#8aa9bc',dark);
+   path('M50 104 H118 L127 114 H42 Z','#a3b9cb',dark,1);for(let x=52;x<117;x+=9)path(`M${x} 107 h5`,null,'#44617e',1);
+   pot(31,87,18,10,metal);leaf(31,86,-10,-13,'#8ad6bc');leaf(31,86,11,-18,'#a4edd9');break;
+ }
+ case 'mobile':{
+   rr(28,21,124,9,4,metal,dark);path('M90 8 V21 M43 30 V65 M66 30 V87 M90 30 V111 M114 30 V71 M138 30 V90',null,'#b8c9e2',1.25);
+   star(43,75,13,gold,'#a88a61');moon(65,96,13,'#d1c2f3');star(90,123,17,'#ffe7ac','#b18f62');ellipse(114,81,12,12,'#88d6cb','#5a9ea6',1);c.save();c.translate(114,81);c.rotate(-.28);ellipse(0,0,18,5,null,'#fff0c5',1.4);c.restore();
+   star(138,102,12,'#d6c0f4','#8c78b1');break;
+ }
+ }
+}
+
+const roomSpriteCache=new Map(),roomCrewCache=new Map();
+let roomBackdropCanvas=null,roomBackdropTheme=null;
+let roomSelected='',roomDrag=null;
+function makeCanvas(w,h){const el=document.createElement('canvas');el.width=w;el.height=h;return el}
+function roomSprite(id){
+ if(roomSpriteCache.has(id))return roomSpriteCache.get(id);
+ const art=makeCanvas(360,360);drawDecorArt(art,id);
+ const pixels=art.getContext('2d').getImageData(0,0,360,360).data;
+ let left=360,top=360,right=-1,bottom=-1;
+ for(let y=0;y<360;y++)for(let x=0;x<360;x++)if(pixels[(y*360+x)*4+3]>9){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y)}
+ if(right<0){left=top=0;right=bottom=359}
+ left=Math.max(0,left-2);top=Math.max(0,top-2);right=Math.min(359,right+2);bottom=Math.min(359,bottom+2);
+ const sprite=makeCanvas(right-left+1,bottom-top+1);sprite.getContext('2d').drawImage(art,left,top,sprite.width,sprite.height,0,0,sprite.width,sprite.height);
+ roomSpriteCache.set(id,sprite);return sprite;
+}
+function drawRoomBackdrop(c,theme){
+ const {path,grad,radial,ellipse,rr,star}=roomTools(c),t=ROOM_THEMES[theme]||ROOM_THEMES.emerald;
+ c.fillStyle=grad(0,0,720,540,[[0,'#111e37'],[.44,t.wall],[1,'#131e35']]);c.fillRect(0,0,720,540);
+ // Rounded observation deck walls, softly illuminated seams and built-in floor trim.
+ path('M0 0 H720 V338 H0 Z',grad(0,0,0,338,[[0,'#101b32'],[.58,t.wall],[1,'#26364c']]));
+ path('M0 0 H104 L83 337 H0 Z',grad(0,50,104,300,[[0,'#1b2c47'],[.55,t.wall],[1,'#15253c']]),'#101d31',1.6);
+ path('M720 0 H616 L637 337 H720 Z',grad(720,50,616,300,[[0,'#192a43'],[.55,t.wall],[1,'#142139']]),'#101d31',1.6);
+ for(let y of [74,200,312]){path(`M0 ${y} L86 ${y+7} M720 ${y} L634 ${y+7}`,null,t.edge+'46',1.8)}
+ for(const x of [18,680]){rr(x,93,21,113,8,'#0f283b',t.edge+'83',1.3);rr(x+5,103,11,93,5,t.glow+'55',null)}
+ // Large panoramic port, dark space outside.
+ const port='M124 287 L124 124 Q124 41 209 41 H511 Q596 41 596 124 V287 Q596 310 571 310 H149 Q124 310 124 287 Z';
+ path(port,'#0a1326',t.edge,7);
+ c.save();c.clip(new Path2D(port));
+ c.fillStyle=grad(128,48,603,307,[[0,'#08152e'],[.52,'#222448'],[1,'#0b1025']]);c.fillRect(116,32,489,286);
+ // Color-banked galaxy clouds and a distant spiral; procedural, no external assets.
+ for(const [x,y,r,col] of [[210,122,160,t.space],[416,188,180,'#7355aa'],[535,98,118,t.space],[300,245,120,'#486e99']])ellipse(x,y,r,r*.66,radial(x,y,r,[[0,col+'a6'],[.5,col+'42'],[1,col+'00']]));
+ c.save();c.translate(310,156);c.rotate(-.42);for(let i=0;i<7;i++){ellipse(0,0,118-i*11,35-i*3.5,null,['#ddccf7','#94dcdf','#bf92ed'][i%3]+'50',3+i*.5)}ellipse(0,0,28,11,radial(0,0,27,[[0,'#fff5d5d1'],[1,'#fbd4ff00']]));c.restore();
+ let seed=41;const next=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<135;i++){let x=123+next()*474,y=41+next()*269,r=.4+next()*1.4;ellipse(x,y,r,r,['#d7eeffb0','#c2fff6af','#ffcfe5a0'][i%3]);if(i%21===0)star(x,y,4.2,'#f2f7ffc9')}
+ ellipse(501,203,49,49,radial(483,185,85,[[0,'#d9eaff'],[.38,'#73bdbc'],[.72,'#4b6696'],[1,'#2d3a69']]),'#afdae8',1.2);
+ c.save();c.translate(501,203);c.rotate(-.38);ellipse(0,0,74,16,null,'#b4d2e2b0',4);ellipse(0,0,74,16,null,'#e4f0f7aa',1);c.restore();
+ c.restore();
+ path(port,null,'#8da9bd',2.4);path('M360 43 V309 M127 270 H593',null,t.edge+'63',3.6);
+ path('M135 115 Q141 55 208 54 H511 Q580 55 585 112',null,'#dbecf566',2.5);
+ rr(110,309,500,14,6,grad(110,309,610,323,[[0,'#6b889d'],[.5,'#afcbd4'],[1,'#587990']]),'#17283e',1.3);
+ // The floor: quiet perspective tiles with luminous shelf trim and light from the window.
+ path('M0 337 H720 V540 H0 Z',grad(0,337,0,540,[[0,'#172b40'],[.4,t.floor],[1,'#14273d']]));
+ path('M0 337 H720',null,t.glow+'b0',3.1);path('M0 343 H720',null,'#0d2033',3);
+ for(const x of [-380,-100,130,360,590,820,1100])path(`M360 337 L${x} 540`,null,t.edge+'27',1.3);
+ for(const y of [368,408,460,528])path(`M0 ${y} H720`,null,t.edge+'25',1);
+ ellipse(365,408,277,93,radial(365,408,277,[[0,t.glow+'26'],[1,t.glow+'00']]));
+ rr(8,351,704,5,2,'#d9f6ef22');
+}
+function roomRect(id,p=arcade.room.items[id]){
+ const s=roomSprite(id),width=homeItem(id).w*p.scale,height=width*s.height/s.width;
+ return {x:p.x-width/2,y:p.y-height/2,w:width,h:height,s};
+}
+function constrainRoom(id,p){
+ const r=roomRect(id,p);
+ p.x=Math.max(r.w/2+3,Math.min(ROOM_W-r.w/2-3,p.x));
+ p.y=Math.max(r.h/2+3,Math.min(ROOM_H-r.h/2-3,p.y));
+}
+function sortedRoomItems(){
+ return arcade.decor.filter(id=>arcade.room.items[id]?.visible).sort((a,b)=>arcade.room.items[a].z-arcade.room.items[b].z||DECORS.findIndex(x=>x.id===a)-DECORS.findIndex(x=>x.id===b));
+}
+function crewArt(){
+ const a=arcade.alien,pet=arcade.pet.active,key=[a.color,a.clothes,a.accessory,pet].join('|');
+ if(roomCrewCache.has(key))return roomCrewCache.get(key);
+ const body=makeCanvas(450,522),front=makeCanvas(450,522),back=makeCanvas(450,522),head=makeCanvas(450,594),acc=makeCanvas(450,594);
+ drawAlienBody(a.color,a.clothes,body);drawAlienClothes(a.clothes,front,back);drawAlienFace(a.color,'idle',false,head);drawAlienAccessory(a.accessory,acc);
+ const alien=makeCanvas(450,594),c=alien.getContext('2d');c.drawImage(back,0,72);c.drawImage(body,0,72);c.drawImage(front,0,72);c.drawImage(head,0,0);c.drawImage(acc,0,0);
+ const animal=makeCanvas(450,522);drawGalaxyPet(animal,pet);
+ const crew={alien,animal};roomCrewCache.clear();roomCrewCache.set(key,crew);return crew;
+}
+function getRoomBackdrop(theme){
+ if(roomBackdropCanvas&&roomBackdropTheme===theme)return roomBackdropCanvas;
+ const canvas=makeCanvas(1440,1080),c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round';
+ drawRoomBackdrop(c,theme);roomBackdropCanvas=canvas;roomBackdropTheme=theme;return canvas;
+}
+function drawHomeRoom(){
+ const canvas=document.getElementById('homeRoomArt'),c=canvas.getContext('2d');
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,ROOM_W,ROOM_H);c.lineCap='round';c.lineJoin='round';
+ c.drawImage(getRoomBackdrop(arcade.room.theme),0,0,ROOM_W,ROOM_H);
+ for(const id of sortedRoomItems()){
+  const p=arcade.room.items[id];constrainRoom(id,p);const r=roomRect(id,p);
+  c.drawImage(r.s,r.x,r.y,r.w,r.h);
+ }
+ if(arcade.room.showCrew){const crew=crewArt();c.drawImage(crew.alien,474,349,114,150.5);c.drawImage(crew.animal,585,412,79,91.6)}
+ if(roomSelected&&arcade.room.items[roomSelected]?.visible){
+  const r=roomRect(roomSelected);c.save();c.strokeStyle='#d4ffef';c.lineWidth=1.8;c.setLineDash([7,5]);c.strokeRect(r.x-3,r.y-3,r.w+6,r.h+6);c.setLineDash([]);c.fillStyle='#d4ffef';for(const [x,y] of [[r.x-3,r.y-3],[r.x+r.w+3,r.y-3],[r.x-3,r.y+r.h+3],[r.x+r.w+3,r.y+r.h+3]])c.fillRect(x-2,y-2,4,4);c.restore();
+ }
+}
+function renderHomeRoom(){
+ if(roomSelected&&!arcade.room.items[roomSelected])roomSelected='';
+ document.getElementById('roomTheme').value=arcade.room.theme;document.getElementById('roomCrew').checked=arcade.room.showCrew;
+ document.getElementById('homeRoomThemeLabel').textContent=ROOM_THEMES[arcade.room.theme].name;
+ document.getElementById('homeDecorCount').textContent=arcade.decor.length+' / '+DECORS.length;
+ const select=document.getElementById('roomObjectSelect');
+ select.replaceChildren(new Option('Select a decoration',''),...DECORS.filter(x=>arcade.decor.includes(x.id)).map(d=>new Option(d.name+(arcade.room.items[d.id]?.visible?'':' (stored)'),d.id)));
+ select.value=roomSelected;refreshRoomControls();drawHomeRoom();
+}
+function refreshRoomControls(){
+ const p=arcade.room.items[roomSelected],visible=!!p?.visible;
+ document.getElementById('roomToggleItem').disabled=!p;document.getElementById('roomToggleItem').textContent=p&&!visible?'Place':'Store';
+ for(const id of ['roomSmaller','roomLarger','roomBack','roomFront','roomLeft','roomRight','roomUp','roomDown'])document.getElementById(id).disabled=!visible;
+ if(visible){document.getElementById('roomSmaller').disabled=p.scale<=.55;document.getElementById('roomLarger').disabled=p.scale>=1.45}
+}
+function saveHomeRoom(redrawShop=false){
+ localStorage.setItem(ARCADEKEY,JSON.stringify(arcade));renderHomeRoom();
+ if(redrawShop&&shopTab==='decor')renderStarShop();
+}
+function roomNotice(msg){document.getElementById('homeRoomStatus').textContent=msg}
+function selectRoomItem(id){
+ roomSelected=arcade.room.items[id]?id:'';
+ document.getElementById('roomObjectSelect').value=roomSelected;refreshRoomControls();drawHomeRoom();
+ if(roomSelected)roomNotice(homeItem(roomSelected).name+(arcade.room.items[roomSelected].visible?' selected. Drag to move or use the controls.':' is stored. Tap Place to display it.'));
+ else roomNotice('Tap or drag a decoration to arrange it. Changes save automatically.');
+}
+function placeHomeItem(id,scroll=false){
+ if(!arcade.decor.includes(id))return;
+ if(!arcade.room.items[id])arcade.room.items[id]=defaultRoomPlacement(id);
+ arcade.room.items[id].visible=true;roomSelected=id;saveHomeRoom(true);roomNotice(homeItem(id).name+' is in your room. Drag it to arrange.');
+ if(scroll)document.getElementById('homeRoomSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toggleRoomItem(){
+ const p=arcade.room.items[roomSelected];if(!p)return;p.visible=!p.visible;
+ saveHomeRoom(true);roomNotice(homeItem(roomSelected).name+(p.visible?' placed.':' stored. You still own it.'));
+}
+function resizeRoomItem(delta){
+ const p=arcade.room.items[roomSelected];if(!p?.visible)return;
+ p.scale=Math.round(Math.max(.55,Math.min(1.45,p.scale+delta))*100)/100;constrainRoom(roomSelected,p);saveHomeRoom();
+}
+function nudgeRoomItem(dx,dy){
+ const p=arcade.room.items[roomSelected];if(!p?.visible)return;
+ p.x+=dx;p.y+=dy;constrainRoom(roomSelected,p);saveHomeRoom();
+}
+function layerRoomItem(direction){
+ const p=arcade.room.items[roomSelected];if(!p?.visible)return;
+ const ids=sortedRoomItems().filter(id=>id!==roomSelected);
+ if(direction>0)ids.push(roomSelected);else ids.unshift(roomSelected);
+ ids.forEach((id,index)=>arcade.room.items[id].z=index*3);saveHomeRoom();
+ roomNotice(homeItem(roomSelected).name+(direction>0?' brought to front.':' sent to back.'));
+}
+function changeRoomTheme(){const theme=document.getElementById('roomTheme').value;if(!Object.hasOwn(ROOM_THEMES,theme))return;arcade.room.theme=theme;saveHomeRoom();roomNotice('Room atmosphere saved.')}
+function changeRoomCrew(){arcade.room.showCrew=document.getElementById('roomCrew').checked;saveHomeRoom()}
+function resetHomeRoom(){
+ if(!confirm('Reset decoration positions and sizes? Your purchased items, stars, and selected atmosphere will stay.'))return;
+ for(const id of arcade.decor){const visible=arcade.room.items[id]?.visible!==false;arcade.room.items[id]={...defaultRoomPlacement(id),visible}}
+ roomSelected='';saveHomeRoom(true);roomNotice('Room layout reset. All unlocks are safe.');
+}
+function roomPoint(ev){const r=document.getElementById('homeRoomArt').getBoundingClientRect();return {x:(ev.clientX-r.left)*ROOM_W/r.width,y:(ev.clientY-r.top)*ROOM_H/r.height}}
+function pickRoomItem(x,y){
+ for(const id of sortedRoomItems().reverse()){
+  const r=roomRect(id);if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)continue;
+  const sx=Math.max(0,Math.min(r.s.width-1,Math.floor((x-r.x)*r.s.width/r.w))),sy=Math.max(0,Math.min(r.s.height-1,Math.floor((y-r.y)*r.s.height/r.h)));
+  if(r.s.getContext('2d').getImageData(sx,sy,1,1).data[3]>12)return id;
+ }
+ return '';
+}
+function roomPointerDown(ev){
+ if(roomDrag||ev.button>0)return;
+ const pos=roomPoint(ev),id=pickRoomItem(pos.x,pos.y);selectRoomItem(id);if(!id)return;
+ const p=arcade.room.items[id];roomDrag={id,pointerId:ev.pointerId,dx:pos.x-p.x,dy:pos.y-p.y};
+ document.getElementById('homeRoomArt').setPointerCapture?.(ev.pointerId);ev.preventDefault?.();
+}
+function roomPointerMove(ev){
+ if(!roomDrag||ev.pointerId!==roomDrag.pointerId)return;
+ const pos=roomPoint(ev),p=arcade.room.items[roomDrag.id];if(!p)return;
+ p.x=pos.x-roomDrag.dx;p.y=pos.y-roomDrag.dy;constrainRoom(roomDrag.id,p);drawHomeRoom();ev.preventDefault?.();
+}
+function roomPointerEnd(ev){
+ if(!roomDrag||ev.pointerId!==roomDrag.pointerId)return;
+ const id=roomDrag.id;roomDrag=null;saveHomeRoom();roomNotice(homeItem(id).name+' position saved.');
+}
+function initHomeRoom(){
+ const el=document.getElementById('homeRoomArt');el.addEventListener('pointerdown',roomPointerDown);el.addEventListener('pointermove',roomPointerMove);el.addEventListener('pointerup',roomPointerEnd);el.addEventListener('pointercancel',roomPointerEnd);el.addEventListener('lostpointercapture',roomPointerEnd);
+}
+function drawDecorPreview(canvas,id){
+ const c=canvas.getContext('2d'),s=roomSprite(id);
+ c.clearRect(0,0,canvas.width,canvas.height);const scale=Math.min(262/s.width,236/s.height);
+ const w=s.width*scale,h=s.height*scale;c.drawImage(s,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
 }
 
 function updateAlien(){
@@ -1292,6 +1717,7 @@ function initArcadeGames(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseStarGame()});
 }
 initArcadeGames();
+initHomeRoom();
 
 renderArcade();
 function scheduleAlienBlink(){

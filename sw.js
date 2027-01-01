@@ -1,4 +1,4 @@
-const CACHE = 'mycosmos-v23-arcade-remastered';
+const CACHE = 'mycosmos-v24-galaxy-home';
 const FILES = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 
 self.addEventListener('install', event => {
