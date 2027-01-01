@@ -215,6 +215,29 @@ nav span{font-size:20px;margin-bottom:3px}
 .star-product .shop-art.home-product{height:116px}
 @media(max-width:350px){.home-room-toolbar{grid-template-columns:1fr}.home-crew-toggle{max-width:none}}
 
+#adventureSection,#achievementSection{scroll-margin-top:15px}
+.adventure-card{display:grid;gap:8px;padding:12px;border-color:#638fa2}
+.adventure-library{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:5px}
+.adventure-choice{display:flex;align-items:center;gap:7px;text-align:left;padding:8px 6px;border:1px solid #52738b;background:linear-gradient(145deg,#18354b,#202448);border-radius:12px;min-width:0;cursor:pointer;color:#e6f8fa;min-height:58px}
+.adventure-choice[aria-pressed="true"]{background:linear-gradient(145deg,#225f67,#514a82);border-color:#a9eed4;box-shadow:inset 0 0 16px #9ee8de1a}
+.adventure-choice .adv-icon{font-size:22px;display:grid;place-items:center;width:33px;height:33px;flex:0 0 33px;border-radius:10px;background:#15223999}
+.adventure-choice b{font-size:11px;line-height:1.25;display:block;overflow-wrap:anywhere}.adventure-choice small{font-size:9px;color:#b6cfdb;display:block;margin-top:3px}
+.adventure-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px 0}.adventure-heading small{letter-spacing:.12em;font-size:10px;color:#9bdcd0;font-weight:700}.adventure-heading h3{margin:3px 0;font-size:20px;line-height:1.1}
+.adventure-sound{display:flex;align-items:center;gap:6px;color:#cde6e9;font-size:11px;white-space:nowrap}.adventure-sound input{width:17px;height:17px;accent-color:#68daba}
+.adv-description{font-size:12px;color:#c0d6df;margin:0;line-height:1.4}.adv-hud{margin:3px 0}
+.adv-hud b{font-size:16px}.adv-canvas-frame{border-radius:15px;overflow:hidden;border:1px solid #79b5c5;background:#09152a;box-shadow:0 6px 24px #0005}
+#adventureCanvas{display:block;width:100%;height:auto;aspect-ratio:20/21;touch-action:none}
+.adv-objective{font-size:11px;line-height:1.4;color:#d2b9f2;padding:6px 7px;background:#28354b;border:1px solid #6d79a66b;border-radius:9px}
+.adv-move-row{display:flex;gap:7px}.adv-move-row button{flex:1;min-width:0;min-height:48px;touch-action:none}
+.adv-actions .btn{font-size:11px;padding:8px 6px;min-height:42px}.adv-actions{gap:5px}.adventure-card .game-message{margin:1px 0;min-height:30px}
+.achievement-grid{display:grid;grid-template-columns:1fr;gap:7px}
+.achievement-row{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #52648b;border-radius:13px;background:linear-gradient(145deg,#172943,#1c1d36)}
+.achievement-row.earned{border-color:#82cbb6;background:linear-gradient(145deg,#235454,#37305c)}
+.achievement-seal{height:46px;width:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:25px;background:radial-gradient(circle at 30% 25%,#f0d3a1,#ab7f50 42%,#6a5273 75%);border:1px solid #ffe3aa;box-shadow:0 0 12px #f0ca8f28}
+.achievement-row:not(.earned) .achievement-seal{filter:saturate(.5);opacity:.7}.achievement-text{flex:1;min-width:0}.achievement-text b{font-size:12px;display:block}.achievement-text small{color:#b8cbdc;display:block;margin-top:3px;font-size:10px;line-height:1.35}.achievement-row .btn{padding:8px;min-width:54px;font-size:10px}
+.achievement-card{padding:12px}.reward-badge{font-size:10px;color:#f0d5a4}
+@media(max-width:350px){.adventure-choice .adv-icon{width:27px;height:29px;flex-basis:27px;font-size:19px}.adventure-choice{gap:5px}.adv-actions .btn{padding:6px 4px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -287,7 +310,7 @@ nav span{font-size:20px;margin-bottom:3px}
  <p class="mini-note" id="homeRoomStatus" aria-live="polite">Tap or drag a decoration to arrange it. Changes save automatically.</p>
  <div class="home-controls-line"><button class="btn primary" onclick="selectShop('decor',true)">Unlock more decor</button><button class="btn" onclick="resetHomeRoom()">Reset layout</button></div>
 </div>
-<div class="sectionhead" id="playGames"><h3>🕹️ Cosmic games</h3></div>
+<div class="sectionhead" id="playGames"><h3>🕹️ Cosmic games</h3><button class="btn" onclick="document.getElementById('adventureSection').scrollIntoView({behavior:'smooth'})">7 new adventures ✦</button></div>
 <div class="card game-card arcade-game" id="starCatchCard">
  <div class="game-mast star-mast"><div><span class="game-kind">REFLEX</span><h3>Star Catch</h3><p>Catch falling stars and comets. Chain catches for bonus points.</p></div><span class="game-emblem"><i class="cosmic-gem g5"></i></span></div>
  <div class="game-hud"><div><small>Score</small><b id="starScore">0</b></div><div><small>Time</small><b><span id="starTime">30</span>s</b></div><div><small>Best</small><b id="starBest">0</b></div></div>
@@ -325,6 +348,22 @@ nav span{font-size:20px;margin-bottom:3px}
  <p class="game-message" id="memoryStatus" aria-live="polite">Five patterns, each a little longer.</p>
  <div class="game-actions"><button class="btn primary" id="memoryStart" onclick="startMemoryGame()">Start game</button><button class="btn" id="memoryReplay" onclick="replayMemory()" disabled>Replay lights</button></div>
 </div>
+<div class="sectionhead" id="adventureSection"><h3>✦ Cosmic adventures</h3><button class="btn" onclick="document.getElementById('achievementSection').scrollIntoView({behavior:'smooth'})">Trophies</button></div>
+<div class="card adventure-card">
+ <div class="adventure-library" id="adventureLibrary" role="group" aria-label="Choose an adventure"></div>
+ <div class="adventure-heading"><div><small id="advKind">FLIGHT</small><h3 id="advTitle">Nebula Voyager</h3></div><label class="adventure-sound"><input type="checkbox" id="advSound" onchange="toggleAdventureSound()"> Sound FX</label></div>
+ <p class="adv-description" id="advDescription"></p>
+ <div class="game-hud adv-hud"><div><small>Score</small><b id="advScore">0</b></div><div><small id="advMetricLabel">Time</small><b id="advMetric">35s</b></div><div><small>Best</small><b id="advBest">0</b></div></div>
+ <div class="adv-canvas-frame"><canvas id="adventureCanvas" width="800" height="840" tabindex="0" role="img" aria-label="Cosmic adventure play area"></canvas></div>
+ <div class="adv-objective" id="advObjective"></div>
+ <p class="game-message" id="advStatus" aria-live="polite">Choose Start to play.</p>
+ <div class="adv-move-row hidden" id="advMoveRow"><button class="btn" id="advLeft" aria-label="Move left">◀</button><button class="btn primary" id="advAction" onclick="adventureAction()">Jump</button><button class="btn" id="advRight" aria-label="Move right">▶</button></div>
+ <div class="game-actions adv-actions"><button class="btn primary" id="advStart" onclick="startAdventure()">Start game</button><button class="btn" id="advPause" onclick="toggleAdventurePause()" disabled>Pause</button><button class="btn hidden" id="advExtra" onclick="adventureAction()">Action</button><button class="btn" id="advEnd" onclick="endAdventureEarly()" disabled>End</button></div>
+ <p class="mini-note">Earn stars and permanent challenge rewards by playing. No paid currency.</p>
+</div>
+<div class="sectionhead" id="achievementSection"><h3>🏆 Adventure achievements</h3><span class="pill" id="achievementCount">0 / 7</span></div>
+<div class="card achievement-card"><div id="achievementGrid" class="achievement-grid"></div></div>
+
 <div class="sectionhead" id="cosmicShop"><h3>✦ Cosmic star shop</h3></div><div class="card"><div class="shop-head"><div><b>Unlock your favorites</b><div class="mini-note">Earn stars in the arcade.</div></div><span class="shop-balance">★ <b id="shopStars">0</b></span></div>
 <div class="shop-tabs" role="group" aria-label="Shop collections"><button class="btn" data-shop-tab="outfits" aria-pressed="true" onclick="selectShop('outfits')">👚 Outfits</button><button class="btn" data-shop-tab="accessories" aria-pressed="false" onclick="selectShop('accessories')">✧ Accessories</button><button class="btn" data-shop-tab="pets" aria-pressed="false" onclick="selectShop('pets')">🐾 Pets</button><button class="btn" data-shop-tab="decor" aria-pressed="false" onclick="selectShop('decor')">🏡 Home decor</button></div>
 <button class="btn hidden" id="decorPreview" onclick="document.getElementById('homeRoomSection').scrollIntoView({behavior:'smooth'})" style="width:100%;margin-bottom:9px">🏡 Arrange your room</button><div id="starShopGrid" class="star-shop-grid"></div><p class="shop-status" id="shopStatus" aria-live="polite"></p></div>
@@ -400,17 +439,32 @@ renderCommand();
 const ARCADEKEY='mycosmos.arcade.v1';
 const BASE_CLOTHES=[['none','No outfit'],['suit','Starlight space suit'],['hoodie','Galaxy hoodie'],['dress','Comet dress'],['overalls','Planet overalls'],['cape','Moon cape']];
 const BASE_ACCESSORIES=[['✦','Star sparkle'],['👑','Tiny crown'],['🎀','Space bow'],['🪐','Planet halo'],['🧢','Cosmic cap'],['moonclip','Moon hair clip'],['headphones','Stardust headphones'],['none','No accessory']];
+const ADVENTURES=[
+ {id:'voyager',name:'Nebula Voyager',mark:'🚀',kind:'FLIGHT',desc:'Steer through a moving starfield, collect stars, and avoid asteroids.',goal:'Survive all 35 seconds.',reward:'Voyager flight suit',category:'outfits',item:'voyagerSuit'},
+ {id:'cascade',name:'Crystal Cascade',mark:'💎',kind:'PUZZLE',desc:'Trace chains of three or more matching crystals, then collect them.',goal:'Earn 100 points in 12 chains.',reward:'Prism tiara',category:'accessories',item:'prismTiara'},
+ {id:'builder',name:'Planet Builder',mark:'🪐',kind:'CREATE',desc:'Tap orbiting resources to build a planet layer by layer.',goal:'Complete all four planet layers.',reward:'Orbital sculpture',category:'decor',item:'orbitSculpture'},
+ {id:'guardian',name:'Meteor Guardian',mark:'☄️',kind:'REFLEX',desc:'Tap incoming meteors to gently deflect them away from your world.',goal:'Survive 30 seconds and deflect 12 meteors.',reward:'Guardian star cap',category:'accessories',item:'guardianCap'},
+ {id:'petquest',name:'Cosmic Pet Adventure',mark:'🐾',kind:'ADVENTURE',desc:'Guide your selected pet over floating islands, collect stars and reach the portal.',goal:'Reach the final portal with any collected pet.',reward:'Trailblazer trophy',category:'decor',item:'trailTrophy'},
+ {id:'constellation',name:'Constellation Creator',mark:'🌟',kind:'DISCOVERY',desc:'Connect the numbered lights and reveal three original constellations.',goal:'Complete all three constellations.',reward:'Constellation mural',category:'decor',item:'starMural'},
+ {id:'gardenquest',name:'Lunar Garden',mark:'🌙',kind:'GARDEN',desc:'Plant, water, and discover six magical space flowers.',goal:'Collect all six flowers.',reward:'Lunar gardener overalls',category:'outfits',item:'gardenOveralls'}
+];
+function adventureById(id){return ADVENTURES.find(g=>g.id===id)}
+
 const STAR_OUTFITS=[
  {id:'auroraGown',name:'Aurora ball gown',cost:20},
  {id:'moonPjs',name:'Moonbeam pajamas',cost:12},
  {id:'starJacket',name:'Nova explorer jacket',cost:16},
- {id:'sailor',name:'Starlight sailor dress',cost:18}
+ {id:'sailor',name:'Starlight sailor dress',cost:18},
+ {id:'voyagerSuit',name:'Voyager flight suit',cost:0,challenge:'voyager'},
+ {id:'gardenOveralls',name:'Lunar gardener overalls',cost:0,challenge:'gardenquest'}
 ];
 const STAR_ACCESSORIES=[
  {id:'crystalTiara',name:'Crystal tiara',cost:15},
  {id:'novaGoggles',name:'Nova pilot goggles',cost:12},
  {id:'auroraBeanie',name:'Aurora beanie',cost:10},
- {id:'starflower',name:'Starflower headpiece',cost:14}
+ {id:'starflower',name:'Starflower headpiece',cost:14},
+ {id:'prismTiara',name:'Prism tiara',cost:0,challenge:'cascade'},
+ {id:'guardianCap',name:'Guardian star cap',cost:0,challenge:'guardian'}
 ];
 const STAR_PETS=[
  {id:'bunny',name:'Moon bunny',cost:0},
@@ -444,7 +498,10 @@ const DECORS=[
  {id:'terrarium',name:'Galaxy terrarium',cost:17,w:113,x:194,y:251,z:14},
  {id:'swing',name:'Orbit swing chair',cost:23,w:154,x:483,y:305,z:19},
  {id:'desk',name:'Cosmic workstation',cost:24,w:211,x:347,y:307,z:16},
- {id:'mobile',name:'Starfall hanging mobile',cost:12,w:120,x:143,y:117,z:7}
+ {id:'mobile',name:'Starfall hanging mobile',cost:12,w:120,x:143,y:117,z:7},
+ {id:'orbitSculpture',name:'Orbital sculpture',cost:0,challenge:'builder',w:130,x:430,y:300,z:20},
+ {id:'trailTrophy',name:'Trailblazer trophy',cost:0,challenge:'petquest',w:100,x:145,y:260,z:15},
+ {id:'starMural',name:'Constellation mural',cost:0,challenge:'constellation',w:200,x:360,y:112,z:5}
 ];
 function homeItem(id){return DECORS.find(d=>d.id===id)}
 function defaultRoomPlacement(id){
@@ -469,6 +526,10 @@ function normalizeArcade(data){
  const a={...defaultArcade,...d,stars:Number.isFinite(Number(d.stars))?Math.max(0,Math.floor(Number(d.stars))):0,
  alien:{...defaultArcade.alien,...(d.alien||{})},decor:Array.isArray(d.decor)?[...new Set(d.decor.filter(id=>DECORS.some(x=>x.id===id)))]:[],
  unlocks:{outfits:owned('outfits'),accessories:owned('accessories'),pets:[...new Set(['bunny',...owned('pets')])]},pet:{...defaultArcade.pet,...(d.pet||{}),names:{...(d.pet?.names||{})}}};
+ a.achievements=[...new Set((Array.isArray(d.achievements)?d.achievements:[]).filter(id=>ADVENTURES.some(g=>g.id===id)))];
+ a.adventureBest={};for(const g of ADVENTURES){const n=d.adventureBest?.[g.id];if(typeof n==='number'&&Number.isFinite(n)&&n>=0)a.adventureBest[g.id]=Math.floor(n)}
+ a.effectsSound=d.effectsSound===true;
+ for(const g of ADVENTURES)if(a.achievements.includes(g.id)){const ownedList=g.category==='decor'?a.decor:a.unlocks[g.category];if(!ownedList.includes(g.item))ownedList.push(g.item)}
  let legacy={'✧':'suit','♢':'suit','☾':'cape','★':'hoodie','♡':'hoodie'};
  a.alien.clothes=legacy[a.alien.clothes]||a.alien.clothes;
  if(!BASE_CLOTHES.some(x=>x[0]===a.alien.clothes)&&!a.unlocks.outfits.includes(a.alien.clothes))a.alien.clothes='none';
@@ -501,7 +562,7 @@ function renderArcade(resetAlien=true){
  fillOwnedSelect('alienClothes',BASE_CLOTHES,'outfits',clothesValue);
  fillOwnedSelect('alienAccessory',BASE_ACCESSORIES,'accessories',accessoryValue);
  updateAlien();updateAlienName();
- renderPet();renderHomeRoom();renderStarShop();
+ renderPet();renderHomeRoom();renderStarShop();renderAchievements();renderAdventureLibrary();
 }
 function selectShop(cat,scroll=false){
  if(!COLLECTIONS[cat])return;
@@ -521,15 +582,17 @@ function renderStarShop(){
  grid.innerHTML=group.map(item=>{
    const own=isOwned(shopTab,item.id),active=isEquipped(shopTab,item.id);
    const visual='<canvas class="shop-art '+(shopTab==='decor'?'home-product':'')+'" width="300" height="264" data-shop-art="'+item.id+'" aria-hidden="true"></canvas>';
-   const label=own?(shopTab==='decor'?(active?'Arrange · Owned':'Place · Owned'):(active?(shopTab==='pets'?'With you':'Equipped'):(shopTab==='pets'?'Choose pet':'Equip'))):('Unlock · '+item.cost+' ★');
-   const fn=own?'equipShop':'unlockShop',disabled=own&&active&&shopTab!=='decor';
+   const label=own?(shopTab==='decor'?(active?'Arrange · Owned':'Place · Owned'):(active?(shopTab==='pets'?'With you':'Equipped'):(shopTab==='pets'?'Choose pet':'Equip'))):(item.challenge?'Play challenge':'Unlock · '+item.cost+' ★');
+   const fn=own?'equipShop':item.challenge?'openRewardChallenge':'unlockShop',disabled=own&&active&&shopTab!=='decor';
    return '<article class="star-product">'+visual+'<b>'+item.name+'</b><button class="btn '+(own?'':'primary')+'" '+(disabled?'disabled':'')+' onclick="'+fn+'(\''+shopTab+'\',\''+item.id+'\')">'+label+'</button></article>';
  }).join('');
  grid.querySelectorAll('[data-shop-art]').forEach(canvas=>drawShopPreview(canvas,shopTab,canvas.dataset.shopArt));
 }
+function openRewardChallenge(cat,id){const item=COLLECTIONS[cat]?.find(x=>x.id===id);if(item?.challenge)selectAdventure(item.challenge,true)}
 function unlockShop(cat,id){
  const item=COLLECTIONS[cat]?.find(x=>x.id===id);if(!item||isOwned(cat,id))return;
  const status=document.getElementById('shopStatus');
+ if(item.challenge){openRewardChallenge(cat,id);return}
  if(arcade.stars<item.cost){status.textContent='You need '+(item.cost-arcade.stars)+' more stars to unlock '+item.name+'.';return}
  arcade.stars-=item.cost;
  if(cat==='decor'){arcade.decor.push(id);arcade.room.items[id]=defaultRoomPlacement(id)}else arcade.unlocks[cat].push(id);
@@ -599,7 +662,7 @@ function alienArt(ctx,dy=0){
   return {path,gradient,radial,ellipse,star};
 }
 function drawAlienBody(color,outfit,target){
-  outfit={auroraGown:'dress',moonPjs:'suit',starJacket:'hoodie',sailor:'dress'}[outfit]||outfit;
+  outfit={auroraGown:'dress',moonPjs:'suit',starJacket:'hoodie',sailor:'dress',voyagerSuit:'suit',gardenOveralls:'overalls'}[outfit]||outfit;
   const c=(target||document.getElementById('alienBodyArt')).getContext('2d');
   const {path,gradient,radial,ellipse}=alienArt(c);
   const [light,base,mid,shade,edge,shine]=ALIEN_PALETTES[color]||ALIEN_PALETTES.mint;
@@ -793,6 +856,38 @@ function drawAlienClothes(outfit,frontTarget,backTarget){
       line(front,'M49 111 Q46 122 49 130 M101 111 Q104 122 101 130','#784e9f',.9);
       break;
     }
+    case 'voyagerSuit': {
+      const cloth=grad(front,44,90,103,155,[[0,'#e2fff0'],[.4,'#8fdfc2'],[1,'#479c9c']]);
+      const sleeve=grad(front,31,90,50,128,[[0,'#e3fff3'],[1,'#63b8aa']]);
+      const boot=grad(front,51,151,99,172,[[0,'#6abdab'],[.55,'#307c87'],[1,'#245065']]);
+      shape(front,'M54 155 L73 155 L74 164 Q74 169 69 171 L57 171 Q50 170 50 165 Q50 161 54 155 Z',boot,'#30545a');
+      shape(front,'M77 155 L96 155 Q100 161 100 165 Q100 170 93 171 L81 171 Q76 169 76 164 Z',boot,'#30545a');
+      line(front,'M53 167 Q62 170 71 167 M79 167 Q88 170 97 167','#c5dcea',1.1);
+      const glove=grad(front,28,118,122,136,[[0,'#c6e1ef'],[.5,'#92b6d5'],[1,'#557da8']]);
+      shape(front,'M31 115 L44 119 Q45 125 42 129 Q39 134 34 133 Q28 132 28 127 Q28 124 31 115 Z',glove,'#245065');
+      shape(front,'M119 115 L106 119 Q105 125 108 129 Q111 134 116 133 Q122 132 122 127 Q122 124 119 115 Z',glove,'#245065');
+      line(front,'M35 126 L36 130 M115 126 L114 130','#48678b',.8);
+      shape(front,pants,cloth,'#48678b');
+      shape(front,'M52 158 Q64 162 74 158 L74 165 Q63 168 52 165 Z','#5179a2','#245065',1);
+      shape(front,'M76 158 Q87 162 98 158 L98 165 Q87 168 76 165 Z','#5179a2','#245065',1);
+      shape(front,leftSleeve,sleeve,'#48678b');shape(front,rightSleeve,sleeve,'#48678b');
+      shape(front,'M31 112 L45 116 L42 123 Q35 125 28 120 Z','#658bb4','#245065',.9);
+      shape(front,'M119 112 L105 116 L108 123 Q115 125 122 120 Z','#658bb4','#245065',.9);
+      shape(front,shirt,cloth,'#48678b');
+      shape(front,'M45 99 Q47 91 57 90 L62 97 L58 109 L48 106 Z','#719bc2','#496e98',.8);
+      shape(front,'M105 99 Q103 91 93 90 L88 97 L92 109 L102 106 Z','#719bc2','#496e98',.8);
+      shape(front,'M61 90 Q75 99 89 90 L88 96 Q75 104 62 96 Z','#456d9c','#30545a',.8);
+      line(front,'M75 101 L75 136','#54779e',1.4);line(front,'M77 102 L77 135','#fff',.8);
+      shape(front,'M80 108 Q80 106 83 106 L96 106 Q99 106 99 109 L99 121 Q99 124 96 124 L83 124 Q80 124 80 121 Z','#3d648b','#244767',1);
+      dot(front,85,111,1.6,'#98f9d8');dot(front,91,111,1.6,'#ffdc80');line(front,'M84 116 H95 M84 119 H92','#b4d8eb',.8);
+      star(front,61,113,4,gold);
+      shape(front,'M44 137 Q75 140 106 137 L106 145 Q75 150 44 145 Z','#27626c','#30545a',.9);
+      shape(front,'M70 137 H80 V145 H70 Z','#ffde98','#9e8657',.9);
+      line(front,'M56 149 L55 157 M94 149 L95 157','#6b8eaf',.9);
+      shape(front,'M82 106 L91 106 L94 116 L86 120 L78 116 Z','#20485d','#437d80',.8);star(front,86,113,4.5,'#ffdd93');
+      line(front,'M48 130 L57 134 M102 130 L93 134','#d7fff0',1.8);line(front,'M54 158 H73 M77 158 H96','#ffd78c',1.5);
+      break;
+    }
     case 'suit': {
       const cloth=grad(front,44,90,103,155,[[0,'#f5faff'],[.4,'#d8e8f7'],[1,'#97b5d6']]);
       const sleeve=grad(front,31,90,50,128,[[0,'#f3f8ff'],[1,'#a7c4e0']]);
@@ -837,6 +932,27 @@ function drawAlienClothes(outfit,frontTarget,backTarget){
       shape(front,'M75 121 Q61 111 61 121 Q61 130 75 123 Q89 130 89 121 Q89 111 75 121 Z','#f8c1e1','#a85b96',.9);
       dot(front,75,122,3.2,'#ffe8b0','#b58463');
       line(front,shirtCollar,'#fff0f7',1.8);star(front,75,108,4.8,'#fff1bf');
+      break;
+    }
+    case 'gardenOveralls': {
+      let tee=grad(front,36,89,106,145,[[0,'#ffe0ef'],[.65,'#eab8cd'],[1,'#b287a2']]);
+      let denim=grad(front,48,92,101,163,[[0,'#b1e7bf'],[.35,'#69b99c'],[1,'#3b857b']]);
+      shape(front,leftSleeve,tee,'#a56f8d');shape(front,rightSleeve,tee,'#a56f8d');
+      shape(front,'M49 90 Q58 86 64 89 Q75 101 86 89 Q92 86 101 90 Q106 98 105 111 L103 129 Q102 134 96 136 L54 136 Q48 134 47 129 L45 111 Q44 98 49 90 Z',tee,'#a56f8d');
+      line(front,shirtCollar,'#fff0fa',1.5);
+      shape(front,'M51 132 Q75 137 99 132 L99 153 Q99 160 94 161 L80 161 Q76 160 76 155 L75 149 L74 155 Q74 160 70 161 L56 161 Q51 160 51 153 Z',denim,'#367a70');
+      shape(front,'M51 120 Q54 113 57 111 L59 99 Q75 104 91 99 L93 111 Q96 113 99 120 L100 141 Q75 148 50 141 Z',denim,'#367a70');
+      shape(front,'M51 89 L59 90 L65 106 L59 110 Q56 102 51 89 Z',denim,'#367a70',.9);
+      shape(front,'M99 89 L91 90 L85 106 L91 110 Q94 102 99 89 Z',denim,'#367a70',.9);
+      dot(front,61,107,2.3,gold,'#8c723d');dot(front,89,107,2.3,gold,'#8c723d');
+      shape(front,'M65 111 H85 L84 123 Q75 129 66 123 Z','#83c9ae','#377a71',.9);
+      line(front,'M67 114 H83 M67 121 Q75 126 83 121','#e0d5b0',.65);
+      line(front,'M55 127 Q60 129 62 134 M95 127 Q90 129 88 134 M75 143 V151','#c6d9ef',.9);
+      line(front,'M53 151 H73 M77 151 H97','#aac6de',.8);
+      shape(front,'M52 155 H74 V161 Q63 163 52 160 Z','#a6dec3','#367a70',.8);
+      shape(front,'M76 155 H98 V160 Q87 163 76 161 Z','#a6dec3','#367a70',.8);
+      shape(front,'M75 122 Q73 115 77 110 M76 117 Q70 112 69 115 Q70 119 76 119 M76 116 Q82 110 83 113 Q82 117 76 118',null,'#edf9cd',1.4);
+      for(const a of [0,1,2,3,4])dot(front,77+Math.cos(a*1.257)*2.6,110+Math.sin(a*1.257)*2.6,1.8,'#ffc5e4');dot(front,77,110,1.5,'#ffdf96');star(front,57,138,2.8,'#fff1bf');star(front,94,138,2.3,'#fff1bf');
       break;
     }
     case 'overalls': {
@@ -893,6 +1009,18 @@ function drawAlienAccessory(accessory,target){
   };
   const gleam=(x,y,r)=>{ellipse(x,y,r*1.8,r*1.8,radial(x,y,r*1.8,[[0,'#fff5c499'],[1,'#fff5c400']]));star(x,y,r,'#fff9db')};
   switch(accessory){
+    case 'prismTiara':{
+      path('M41 20 Q75 7 109 20 L106 25 Q75 16 44 25 Z',metal,goldEdge,1);
+      for(const [x,y,r,col] of [[47,15,4,'#f8b0e6'],[59,8,7,'#8cddff'],[75,0,13,'#d9acff'],[91,8,7,'#8cf5c5'],[103,15,4,'#ffcf9d']]){jewel(x,y,r,col);gleam(x-1,y-2,1.5)}
+      gleam(75,-15,3);break;
+    }
+    case 'guardianCap':{
+      const fabric=gradient(27,-9,123,30,[[0,'#8ce5d1'],[.5,'#458a9c'],[1,'#294961']]);
+      path('M28 24 Q26 8 42 -3 Q75 -14 108 -3 Q125 8 122 24 Q75 15 28 24 Z',fabric,'#305365',1.4);
+      path('M28 21 Q75 12 122 21 Q125 27 106 29 Q75 24 43 29 Z','#24475c','#c2b37c',1.1);
+      path('M65 3 Q75 -2 85 3 L84 15 Q80 21 75 23 Q70 21 66 15 Z',metal,'#896741',.85);
+      fiveStar(75,10,5,'#fff5ce','#aa794b');gleam(51,1,2);break;
+    }
     case 'crystalTiara':{
       path('M44 16 Q75 2 106 16 L103 22 Q75 12 47 22 Z',metal,goldEdge,1);
       for(const [x,y,r] of [[51,13,4],[62,8,6],[75,3,10],[88,8,6],[99,13,4]]){jewel(x,y,r,'#9eeadf');star(x-1,y-2,1.7,'#faffed')}
@@ -1134,6 +1262,28 @@ function drawDecorArt(canvas,id){
    c.restore();
  };
  switch(id){
+ case 'orbitSculpture':{
+   shadow();rr(49,151,82,12,5,metal,dark);rr(84,109,12,44,4,metal,dark);
+   ellipse(90,69,49,49,radial(74,48,75,[[0,'#c3ffdf'],[.45,'#65c7b5'],[1,'#344f87']]),'#c2f5de',1.7);
+   path('M48 50 Q81 58 73 76 Q66 86 91 94 Q115 98 122 81 M98 23 Q112 47 133 49',null,'#5b8caa',5.5);
+   for(const angle of [-.42,.55]){c.save();c.translate(90,69);c.rotate(angle);ellipse(0,0,76,14,null,gold,2.8);ellipse(61,0,6,6,'#d6a7f5','#fae9ff',1);c.restore()}
+   star(143,24,7,gold);star(35,109,4,'#e8fffa');break;
+ }
+ case 'trailTrophy':{
+   shadow();rr(41,145,98,20,5,wood,dark);rr(51,129,78,17,4,metal,dark);
+   path('M81 129 L83 102 H97 L99 129 Z',metal,dark);
+   path('M47 47 Q25 42 27 63 Q29 86 57 86 M133 47 Q155 42 153 63 Q151 86 123 86',null,'#e4bd6a',7);
+   path('M44 36 H136 Q135 94 90 110 Q45 94 44 36 Z',grad(42,36,136,108,[[0,'#fff5c6'],[.45,'#e6bd6d'],[1,'#9f714d']]),'#bc9351',2);
+   ellipse(90,42,45,7,'#fef0b5','#a77f4d',1.25);ellipse(90,70,22,19,'#416c80','#fff2ba',1.5);
+   ellipse(90,75,10,8,'#fff1c5');for(const [x,y] of [[76,64],[84,57],[96,57],[104,64]])ellipse(x,y,4.5,5.3,'#fff1c5');star(135,25,6,'#fff2c8');break;
+ }
+ case 'starMural':{
+   rr(10,25,160,121,11,metal,dark,2);rr(17,32,146,107,7,grad(17,32,163,139,[[0,'#1c344e'],[.6,'#383067'],[1,'#255c68']]),'#ceebea',1);
+   const pts=[[33,99],[59,70],[85,81],[106,46],[126,80],[148,65]];path('M33 99 L59 70 L85 81 L106 46 L126 80 L148 65',null,'#aff1e1',1.6);
+   for(const [x,y] of pts){ellipse(x,y,9,9,radial(x,y,9,[[0,'#fff4bf88'],[1,'#fff4bf00']]));star(x,y,5,gold)}
+   for(const [x,y] of [[42,46],[71,115],[140,122],[122,105],[51,92],[95,124]])star(x,y,2.2,'#b3d6fc');
+   break;
+ }
  case 'rug':{
    ellipse(90,95,83,36,'#17233b66');
    ellipse(90,90,83,35,grad(10,56,168,128,[[0,'#708ab8'],[.45,'#426f8d'],[1,'#6b57a0']]),'#d2c2f1',1.8);
@@ -1511,7 +1661,7 @@ function scSpawn(){
 }
 function scCatch(item){
  if(!sc.running||sc.paused||item.done||!sc.targets.includes(item))return;
- item.done=true;sc.combo++;let points=item.points+(sc.combo%4===0?2:0);sc.score+=points;
+ item.done=true;sc.combo++;adventureSound("pick");let points=item.points+(sc.combo%4===0?2:0);sc.score+=points;
  const score=document.createElement('span');score.className='star-float-score';score.textContent='+'+points;score.style.left=item.el.style.left;score.style.top=item.el.style.top;
  G('starTargets').appendChild(score);setTimeout(()=>score.remove(),600);item.el.remove();sc.targets=sc.targets.filter(x=>x!==item);
  if(sc.combo%4===0)G('starGameStatus').textContent='Streak bonus! '+sc.combo+' catches in a row.';
@@ -1624,7 +1774,7 @@ function ppSwap(a,b){
 }
 function ppResolve(matches,epoch){
  if(epoch!==ppEpoch||!ppPlaying)return;
- ppChain++;let count=matches.size;ppScore+=count*10*Math.min(ppChain,4)+(count>=4?10:0);ppMatchSet=matches;ppFallSet.clear();
+ ppChain++;adventureSound("pick");let count=matches.size;ppScore+=count*10*Math.min(ppChain,4)+(count>=4?10:0);ppMatchSet=matches;ppFallSet.clear();
  G('planetPopStatus').textContent=ppChain>1?'Cascade ×'+ppChain+'! '+count+' jewels cleared.':count+' jewels matched!';ppRender();
  setTimeout(()=>{
    if(epoch!==ppEpoch||!ppPlaying)return;
@@ -1695,7 +1845,7 @@ function memoryGuess(id){
  if(memPhase!=='input')return;id=Number(id);
  const epoch=memEpoch;memLight(id,true);setTimeout(()=>{if(epoch===memEpoch)memLight(id,false)},180);
  if(id!==memPattern[memInput.length]){memFinish(false);return}
- memInput.push(id);memHud();
+ memInput.push(id);adventureSound('tap');memHud();
  if(memInput.length===memPattern.length){
   memPhase='between';memCleared++;const earned=2+(memCleared===5?3:0);memEarned+=earned;
   if(memCleared>memBest){memBest=memCleared;setArcadeBest('mycosmos.cosmicmemory.best',memBest)}
@@ -1716,8 +1866,379 @@ function initArcadeGames(){
  const board=G('planetPopBoard');board.addEventListener('pointerdown',ppPointerDown);board.addEventListener('pointerup',ppPointerUp);board.addEventListener('pointercancel',()=>ppPointer=null);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseStarGame()});
 }
+// Seven original, skill-based games share one small, mobile-first canvas console.
+const ADV_W=400,ADV_H=420;
+const AEL=id=>document.getElementById(id);
+const ADV_COLOR=['#85f5cf','#91c5ff','#fde4a1','#ea94c5','#b4a0ff','#ffbc94'];
+const ADV_MATERIALS=['Core ore','Ocean ice','Atmosphere gas','Ring dust'];
+const ADV_CONSTELLATIONS=[
+ {name:'Starflower',points:[[200,72],[274,144],[321,238],[255,315],[200,256],[145,315],[79,238],[126,144],[200,72]]},
+ {name:'Lunar kite',points:[[200,56],[306,171],[246,275],[201,330],[156,275],[94,171],[200,56]]},
+ {name:'Comet crown',points:[[66,306],[112,176],[157,237],[200,95],[243,237],[288,176],[334,306],[66,306]]}
+];
+// Last point returns to the start; repeated position is drawn as a single target when needed.
+const ADV_ISLANDS=[{x:0,w:255,y:351},{x:318,w:192,y:326},{x:576,w:184,y:285},{x:825,w:205,y:329},{x:1092,w:198,y:290},{x:1350,w:260,y:350}];
+const ADV_FLIGHT_LANES=[58,146,254,342,100,300,205,68,325,170];
+const advClamp=(n,l,h)=>Math.max(l,Math.min(h,n));
+const dist=(x,y,a,b)=>Math.hypot(x-a,y-b);
+let activeAdventure='voyager',adv=null,advTimer=null,advDrag=false,advLastPointer=null,advEffects=[],advBg=null,advPetSprite=null,advAudio=null,advDown={left:false,right:false},advSelection=-1;
+function adventureSound(type='pick'){
+ if(!arcade.effectsSound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!advAudio)advAudio=new AC();if(advAudio.state==='suspended')advAudio.resume().catch(()=>{});
+  const t=advAudio.currentTime,osc=advAudio.createOscillator(),gain=advAudio.createGain();
+  osc.type=type==='miss'?'triangle':'sine';let from=type==='win'?740:type==='miss'?165:type==='tap'?400:560,to=type==='miss'?90:type==='win'?1170:850;
+  osc.frequency.setValueAtTime(from,t);osc.frequency.exponentialRampToValueAtTime(to,t+.11);gain.gain.setValueAtTime(.045,t);gain.gain.exponentialRampToValueAtTime(.001,t+.14);
+  osc.connect(gain);gain.connect(advAudio.destination);osc.start(t);osc.stop(t+.15);
+ }catch{}
+}
+function toggleAdventureSound(){arcade.effectsSound=AEL('advSound').checked;localStorage.setItem(ARCADEKEY,JSON.stringify(arcade));adventureSound('tap')}
+function renderAchievements(){
+ AEL('achievementCount').textContent=arcade.achievements.length+' / '+ADVENTURES.length;AEL('advSound').checked=arcade.effectsSound;
+ AEL('achievementGrid').innerHTML=ADVENTURES.map(g=>{const won=arcade.achievements.includes(g.id);return '<div class="achievement-row '+(won?'earned':'')+'"><div class="achievement-seal" aria-hidden="true">'+g.mark+'</div><div class="achievement-text"><b>'+g.name+'</b><small>'+g.goal+'</small><span class="reward-badge">'+(won?'✓ Unlocked: ':'Reward: ')+g.reward+'</span></div><button class="btn" onclick="selectAdventure(\''+g.id+'\',true)">'+(won?'Replay':'Play')+'</button></div>'}).join('');
+}
+function renderAdventureLibrary(){
+ AEL('adventureLibrary').innerHTML=ADVENTURES.map(g=>'<button class="adventure-choice" aria-pressed="'+(g.id===activeAdventure)+'" onclick="selectAdventure(\''+g.id+'\')"><span class="adv-icon">'+g.mark+'</span><span><b>'+g.name+'</b><small>'+g.kind+(arcade.achievements.includes(g.id)?' · ✓':'')+'</small></span></button>').join('');
+}
+function selectAdventure(id,scroll=false){
+ const def=adventureById(id);if(!def)return;
+ if(activeAdventure!==id&&adv&&['playing','paused'].includes(adv.phase)){if(!confirm('End this adventure and bank its earned stars?'))return;finishAdventure(false)}
+ if(activeAdventure!==id||!adv){activeAdventure=id;adv=makeAdventure(id,'ready');advEffects=[];advDown={left:false,right:false};advSelection=-1;AEL('advStatus').textContent='Choose Start to play.'}
+ renderAdventureLibrary();AEL('advTitle').textContent=def.name;AEL('advKind').textContent=def.kind;AEL('advDescription').textContent=def.desc;
+ AEL('adventureCanvas').setAttribute('aria-label',def.name+' play area. '+def.desc);AEL('advObjective').textContent=def.goal+' Reward: '+def.reward;
+ configureAdventureControls();updateAdventureHud();drawAdventure();if(scroll)AEL('adventureSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function makeAdventure(id,phase='playing'){
+ const a={id,phase,score:0,elapsed:0,last:performance.now(),message:'Ready to explore!',result:'',awarded:false};
+ if(id==='voyager')Object.assign(a,{x:200,shield:3,objects:[],next:0,serial:0,travel:0,hurt:0});
+ if(id==='guardian')Object.assign(a,{shield:3,objects:[],next:0,serial:0,deflected:0});
+ if(id==='cascade')Object.assign(a,{board:makeCrystalBoard(),chain:[],moves:12,lastClear:0});
+ if(id==='builder')Object.assign(a,{stage:0,materialCount:0,collected:0,orbs:Array.from({length:8},(_,i)=>({type:i%4,angle:i*Math.PI/4,cool:0}))});
+ if(id==='petquest'){
+  const pet=makeCanvas(450,522);drawGalaxyPet(pet,arcade.pet.active);advPetSprite=pet;
+  Object.assign(a,{x:62,y:ADV_ISLANDS[0].y,vy:0,ground:0,checkpoint:0,cam:0,coins:ADV_ISLANDS.flatMap((p,i)=>[{x:p.x+p.w*.38,y:p.y-65,taken:false},{x:p.x+p.w*.72,y:p.y-78,taken:false}]),falls:0});
+ }
+ if(id==='constellation')Object.assign(a,{stage:0,step:0,glow:0});
+ if(id==='gardenquest')Object.assign(a,{plots:Array.from({length:6},()=>({stage:0,watered:0})),bloomed:0});
+ return a;
+}
+function configureAdventureControls(){
+ const moving=['voyager','petquest'].includes(activeAdventure);AEL('advMoveRow').classList.toggle('hidden',!moving);
+ AEL('advAction').textContent=activeAdventure==='petquest'?'Jump':'Center';
+ const extras={cascade:'Collect chain',builder:'Gather next',guardian:'Deflect',constellation:'Hint',gardenquest:'Tend next'};
+ AEL('advExtra').classList.toggle('hidden',!extras[activeAdventure]);AEL('advExtra').textContent=extras[activeAdventure]||'Action';
+}
+function updateAdventureHud(){
+ if(!adv)return;const playing=adv.phase==='playing',running=playing||adv.phase==='paused';
+ AEL('advScore').textContent=adv.score;AEL('advBest').textContent=arcade.adventureBest[adv.id]||0;
+ let label='Progress',metric='0';
+ if(adv.id==='voyager'){label='Time';metric=Math.max(0,Math.ceil(35-adv.elapsed))+'s · '+Math.max(0,adv.shield)+' ♥'}
+ if(adv.id==='guardian'){label='Time';metric=Math.max(0,Math.ceil(30-adv.elapsed))+'s · '+Math.max(0,adv.shield)+' ♥'}
+ if(adv.id==='cascade'){label='Chains left';metric=adv.moves}
+ if(adv.id==='builder'){label='Layers';metric=Math.min(4,adv.stage)+'/4'}
+ if(adv.id==='petquest'){label='Distance';metric=Math.min(100,Math.floor(adv.x/15.5))+'%'}
+ if(adv.id==='constellation'){label='Patterns';metric=Math.min(3,adv.stage)+'/3'}
+ if(adv.id==='gardenquest'){label='Flowers';metric=adv.bloomed+'/6'}
+ AEL('advMetricLabel').textContent=label;AEL('advMetric').textContent=metric;
+ AEL('advStart').disabled=running;AEL('advStart').textContent=adv.phase==='done'?'Play again':'Start game';
+ AEL('advPause').disabled=!running;AEL('advPause').textContent=adv.phase==='paused'?'Resume':'Pause';
+ AEL('advEnd').disabled=!running;for(const id of ['advExtra','advAction','advLeft','advRight'])AEL(id).disabled=!playing;
+}
+function advMessage(text){if(adv)adv.message=text;if(AEL('advStatus').textContent!==text)AEL('advStatus').textContent=text}
+function startAdventure(){
+ if(adv&&['playing','paused'].includes(adv.phase))return;
+ clearInterval(advTimer);adv=makeAdventure(activeAdventure);advEffects=[];advDown={left:false,right:false};advSelection=-1;
+ configureAdventureControls();advMessage(adventureById(activeAdventure).desc);updateAdventureHud();drawAdventure();adventureSound('tap');
+ adv.last=performance.now();advTimer=setInterval(adventureTick,32);
+}
+function pauseAdventure(){
+ if(!adv||adv.phase!=='playing')return;adv.phase='paused';clearInterval(advTimer);advTimer=null;advDown={left:false,right:false};advDrag=false;
+ advMessage('Paused. Resume when you are ready.');updateAdventureHud();drawAdventure();
+}
+function toggleAdventurePause(){
+ if(!adv)return;if(adv.phase==='playing'){pauseAdventure();return}
+ if(adv.phase==='paused'){adv.phase='playing';adv.last=performance.now();advMessage(adventureById(adv.id).desc);advTimer=setInterval(adventureTick,32);updateAdventureHud();drawAdventure()}
+}
+function endAdventureEarly(){if(adv&&['playing','paused'].includes(adv.phase))finishAdventure(false)}
+function finishAdventure(won){
+ if(!adv||!['playing','paused'].includes(adv.phase)||adv.awarded)return;
+ adv.awarded=true;adv.phase='done';clearInterval(advTimer);advTimer=null;advDown={left:false,right:false};advDrag=false;
+ const g=adventureById(adv.id),earned=Math.min(20,Math.floor(adv.score/10))+(won?4:0);
+ arcade.stars+=earned;arcade.adventureBest[adv.id]=Math.max(arcade.adventureBest[adv.id]||0,adv.score);
+ const newAward=won&&!arcade.achievements.includes(g.id);
+ if(newAward)arcade.achievements.push(g.id);
+ adv.result=(won?'Challenge complete!':'Adventure complete')+' · '+earned+' stars';
+ advMessage(adv.result+(newAward?' · '+g.reward+' unlocked!':'.'));
+ saveArcade();renderAdventureLibrary();updateAdventureHud();drawAdventure();adventureSound(won?'win':'tap');
+}
+function burst(x,y,color='#d7fff3',count=12){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let i=0;i<(reduce?3:count);i++){const angle=i*Math.PI*2/count+(Math.random()-.5)*.35,v=25+Math.random()*100;advEffects.push({x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,color,life:.58+Math.random()*.3})}
+}
+function updateAdventureEffects(dt){for(const p of advEffects){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=25*dt;p.life-=dt}advEffects=advEffects.filter(p=>p.life>0).slice(-150)}
+function adventureTick(){
+ if(!adv||adv.phase!=='playing')return;
+ if(document.hidden||AEL('arcadePage').classList.contains('hidden')){pauseAdventure();return}
+ const now=performance.now(),dt=advClamp((now-adv.last)/1000,0,.08);adv.last=now;adv.elapsed+=dt;
+ if(adv.id==='voyager')tickVoyager(dt);
+ else if(adv.id==='guardian')tickGuardian(dt);
+ else if(adv.id==='builder')for(const orb of adv.orbs){orb.angle+=dt*.5;orb.cool=Math.max(0,orb.cool-dt)}
+ else if(adv.id==='petquest')tickPetQuest(dt);
+ else if(adv.id==='gardenquest'){for(const p of adv.plots)if(p.stage===2&&adv.elapsed-p.watered>=2){p.stage=3;burst(p.x||200,p.y||200,'#ffe3b8',9);adventureSound('pick')}}
+ updateAdventureEffects(dt);updateAdventureHud();drawAdventure();
+}
+// Voyager flight: dodge and collect; time and pickups determine the reward.
+function tickVoyager(dt){
+ const a=adv,axis=Number(advDown.right)-Number(advDown.left);a.x=advClamp(a.x+axis*220*dt,27,373);a.hurt=Math.max(0,a.hurt-dt);
+ if(a.elapsed>=a.next){const i=a.serial++,lane=ADV_FLIGHT_LANES[i%ADV_FLIGHT_LANES.length],good=i%3===0||i%7===0;
+   a.objects.push({x:lane,y:-25,r:good?12:18,good,speed:(good?108:122)+a.elapsed*2,angle:i*.9});a.next=a.elapsed+.58}
+ for(const o of a.objects){o.y+=o.speed*dt;o.angle+=dt;if(o.done||dist(o.x,o.y,a.x,350)>o.r+20)continue;o.done=true;if(o.good){a.score+=5;burst(o.x,o.y,'#ffeab3');adventureSound('pick')}else if(!a.hurt){a.shield--;a.hurt=.8;burst(a.x,350,'#a4d9ff');advMessage('Shield deflected an asteroid. '+a.shield+' shields left.');adventureSound('miss')}}
+ a.objects=a.objects.filter(o=>!o.done&&o.y<460);const reached=Math.floor(a.elapsed);if(reached>a.travel){a.score+=reached-a.travel;a.travel=reached}
+ if(a.shield<=0)finishAdventure(false);else if(a.elapsed>=35)finishAdventure(true);
+}
+// Guardian: touch meteors or use the deflect-nearest button.
+function tickGuardian(dt){
+ const a=adv;if(a.elapsed>=a.next){const i=a.serial++,x=26+(i*97%348);a.objects.push({x,y:-22,r:17+(i%3)*2,vx:(200-x)*.17,speed:78+a.elapsed*2.55,angle:i*.6});a.next=a.elapsed+Math.max(.43,.95-a.elapsed*.012)}
+ for(const o of a.objects){o.x+=o.vx*dt;o.y+=o.speed*dt;o.angle+=dt;if(o.y>357&&!o.done){o.done=true;a.shield--;burst(o.x,o.y,'#8acffa');adventureSound('miss');advMessage('A shield absorbed a meteor. '+Math.max(0,a.shield)+' shields left.')}}
+ a.objects=a.objects.filter(o=>!o.done);if(a.shield<=0)finishAdventure(false);else if(a.elapsed>=30)finishAdventure(a.deflected>=12);
+}
+function deflectMeteor(o){if(!o||o.done)return;o.done=true;adv.deflected++;adv.score+=5;burst(o.x,o.y,'#ffd8b5',15);adventureSound('pick');advMessage('Meteor deflected! '+adv.deflected+' cleared.');adv.objects=adv.objects.filter(x=>!x.done)}
+// Crystal Cascade: orthogonal chain of equal colors, gravity, fresh gems and free hints.
+function crystalNeighbors(i){return [i%6?i-1:-1,i%6<5?i+1:-1,i>=6?i-6:-1,i<30?i+6:-1].filter(n=>n>=0)}
+function findCrystalChain(board){
+ for(let i=0;i<36;i++)for(const j of crystalNeighbors(i)){if(board[i]!==board[j])continue;for(const k of crystalNeighbors(j))if(k!==i&&board[k]===board[i])return [i,j,k]}
+ return null;
+}
+function makeCrystalBoard(){
+ for(let attempt=0;attempt<60;attempt++){const b=Array.from({length:36},()=>Math.floor(Math.random()*5));if(findCrystalChain(b))return b}
+ return Array.from({length:36},(_,i)=>Math.floor(i/3)%5);
+}
+function crystalAt(x,y){const col=Math.floor((x-27)/58),row=Math.floor((y-29)/58);return col>=0&&col<6&&row>=0&&row<6?row*6+col:-1}
+function crystalCenter(i){return {x:56+(i%6)*58,y:58+Math.floor(i/6)*58}}
+function pickCrystal(i,drag=false){
+ if(i<0||i>=36)return;const a=adv,chain=a.chain,last=chain[chain.length-1];
+ if(last===i)return;
+ if(chain.length>=2&&chain[chain.length-2]===i){chain.pop();return}
+ if(!chain.length){a.chain=[i];adventureSound('tap');return}
+ if(crystalNeighbors(last).includes(i)&&a.board[i]===a.board[last]&&!chain.includes(i)){chain.push(i);adventureSound('tap');return}
+ if(!drag){a.chain=[i];advMessage('Connect adjacent crystals of the same color.')}
+}
+function collectCrystalChain(){
+ const a=adv;if(a.chain.length<3){advMessage('Connect at least 3 matching crystals first.');return}
+ const count=a.chain.length,v=a.board[a.chain[0]];for(const i of a.chain){const p=crystalCenter(i);burst(p.x,p.y,ADV_COLOR[v],6);a.board[i]=-1}
+ for(let c=0;c<6;c++){const keep=[];for(let r=5;r>=0;r--){const v=a.board[r*6+c];if(v>=0)keep.push(v)}for(let r=5;r>=0;r--)a.board[r*6+c]=keep[5-r]??Math.floor(Math.random()*5)}
+ a.score+=count*4+(count>=5?8:0);a.chain=[];a.moves--;a.lastClear=a.elapsed;
+ adventureSound('pick');advMessage(count+' crystals collected!');
+ if(a.score>=100){finishAdventure(true);return}if(a.moves<=0){finishAdventure(false);return}
+ if(!findCrystalChain(a.board)){a.board=makeCrystalBoard();advMessage('Fresh crystals — no chain spent.')}
+}
+// Planet builder: four visible material phases.
+function orbPosition(orb){return {x:200+Math.cos(orb.angle)*141,y:195+Math.sin(orb.angle)*141}}
+function collectOrbit(orb){
+ if(!orb||orb.cool>0)return;
+ if(orb.type!==adv.stage){advMessage('Look for '+ADV_MATERIALS[adv.stage]+'.');return}
+ const p=orbPosition(orb);orb.cool=1;adv.materialCount++;adv.collected++;adv.score+=5;burst(p.x,p.y,ADV_COLOR[orb.type],12);adventureSound('pick');
+ if(adv.materialCount===3){adv.materialCount=0;adv.stage++;burst(200,195,ADV_COLOR[(adv.stage-1)%4],22);if(adv.stage===4){finishAdventure(true);return}}
+ advMessage('Collect '+ADV_MATERIALS[adv.stage]+' · '+adv.materialCount+'/3');
+}
+// Pet platform adventure: gentle checkpoint respawns, a finish portal and your actual equipped pet.
+function tickPetQuest(dt){
+ const a=adv,axis=Number(advDown.right)-Number(advDown.left);
+ a.x=advClamp(a.x+axis*184*dt,28,1580);
+ if(a.ground>=0){const p=ADV_ISLANDS[a.ground];if(a.x<p.x+5||a.x>p.x+p.w-5)a.ground=-1}
+ if(a.ground<0){const previous=a.y;a.vy+=760*dt;a.y+=a.vy*dt;if(a.vy>=0)for(let i=0;i<ADV_ISLANDS.length;i++){const p=ADV_ISLANDS[i];if(a.x>=p.x+4&&a.x<=p.x+p.w-4&&previous<=p.y&&a.y>=p.y){a.y=p.y;a.vy=0;a.ground=i;a.checkpoint=Math.max(a.checkpoint,i);break}}}
+ if(a.y>ADV_H+50){const p=ADV_ISLANDS[a.checkpoint];a.x=p.x+35;a.y=p.y;a.vy=0;a.ground=a.checkpoint;a.falls++;advMessage('Back at your checkpoint. Keep exploring!')}
+ for(const coin of a.coins)if(!coin.taken&&dist(a.x,a.y-26,coin.x,coin.y)<34){coin.taken=true;a.score+=6;burst(coin.x-a.cam,coin.y,'#ffe8a8');adventureSound('pick')}
+ a.cam=advClamp(a.x-145,0,1210);
+ if(a.x>=1544&&a.ground===ADV_ISLANDS.length-1){a.score+=10;finishAdventure(true)}
+}
+function jumpPet(){if(adv.ground>=0){adv.vy=-365;adv.ground=-1;adventureSound('tap');burst(adv.x-adv.cam,adv.y,'#d5e8ff',7)}}
+// Constellations: connect a sequence, including the final closing point.
+function traceStar(x,y){
+ const shape=ADV_CONSTELLATIONS[adv.stage];if(!shape)return;const p=shape.points[adv.step];
+ if(!p||dist(x,y,p[0],p[1])>28){advMessage('Connect the numbered lights in order.');return}
+ adv.step++;adv.score+=3;burst(p[0],p[1],'#c6f9ff',9);adventureSound('pick');
+ if(adv.step>=shape.points.length){adv.stage++;adv.step=0;burst(200,195,'#ffebb3',25);if(adv.stage>=3){finishAdventure(true);return}advMessage(shape.name+' discovered! Next: '+ADV_CONSTELLATIONS[adv.stage].name)}
+}
+function gardenPosition(i){return {x:78+(i%3)*122,y:122+Math.floor(i/3)*174}}
+function tendPlot(i){
+ if(i<0||i>=6)return;const p=adv.plots[i],pos=gardenPosition(i);p.x=pos.x;p.y=pos.y;
+ if(p.stage===0){p.stage=1;advMessage('Seed planted! Tap it again to water.');adventureSound('tap')}
+ else if(p.stage===1){p.stage=2;p.watered=adv.elapsed;burst(pos.x,pos.y,'#a1e7ff',10);advMessage('Watered! Give it a moment to bloom.');adventureSound('pick')}
+ else if(p.stage===3){p.stage=4;adv.bloomed++;adv.score+=10;burst(pos.x,pos.y-25,ADV_COLOR[i%6],18);adventureSound('pick');advMessage('Flower discovered! '+adv.bloomed+'/6.');if(adv.bloomed===6)finishAdventure(true)}
+}
+function adventureAction(){
+ if(!adv||adv.phase!=='playing')return;
+ if(adv.id==='voyager')adv.x=200;
+ else if(adv.id==='petquest')jumpPet();
+ else if(adv.id==='cascade')collectCrystalChain();
+ else if(adv.id==='guardian')deflectMeteor(adv.objects.filter(o=>!o.done).sort((a,b)=>b.y-a.y)[0]);
+ else if(adv.id==='builder')collectOrbit(adv.orbs.find(o=>o.type===adv.stage&&o.cool===0));
+ else if(adv.id==='constellation'){adv.glow=adv.elapsed+1.4;advMessage('The highlighted light is the next star.')}
+ else if(adv.id==='gardenquest'){let i=adv.plots.findIndex(p=>p.stage===3);if(i<0)i=adv.plots.findIndex(p=>p.stage===0||p.stage===1);tendPlot(i)}
+ updateAdventureHud();drawAdventure();
+}
+function adventurePoint(ev){const r=AEL('adventureCanvas').getBoundingClientRect();return{x:(ev.clientX-r.left)*ADV_W/r.width,y:(ev.clientY-r.top)*ADV_H/r.height}}
+function advPointerDown(ev){
+ if(!adv||adv.phase!=='playing'||ev.button>0)return;const p=adventurePoint(ev);advDrag=true;advLastPointer=p;advSelection=adv.id==='cascade'?crystalAt(p.x,p.y):-1;
+ AEL('adventureCanvas').setPointerCapture?.(ev.pointerId);ev.preventDefault?.();
+ if(adv.id==='voyager')adv.x=advClamp(p.x,27,373);
+ else if(adv.id==='guardian'){const o=adv.objects.filter(o=>!o.done&&dist(p.x,p.y,o.x,o.y)<o.r+12).sort((a,b)=>dist(p.x,p.y,a.x,a.y)-dist(p.x,p.y,b.x,b.y))[0];deflectMeteor(o)}
+ else if(adv.id==='cascade')pickCrystal(advSelection);
+ else if(adv.id==='builder'){const o=adv.orbs.find(o=>{const q=orbPosition(o);return o.cool===0&&dist(p.x,p.y,q.x,q.y)<26});collectOrbit(o)}
+ else if(adv.id==='petquest')jumpPet();
+ else if(adv.id==='constellation')traceStar(p.x,p.y);
+ else if(adv.id==='gardenquest'){let i=adv.plots.findIndex((_,i)=>{const q=gardenPosition(i);return dist(p.x,p.y,q.x,q.y)<61});tendPlot(i)}
+ updateAdventureHud();drawAdventure();
+}
+function advPointerMove(ev){
+ if(!advDrag||!adv||adv.phase!=='playing')return;const p=adventurePoint(ev);
+ if(adv.id==='voyager')adv.x=advClamp(p.x,27,373);
+ if(adv.id==='cascade'){let idx=crystalAt(p.x,p.y);if(idx!==advSelection){advSelection=idx;pickCrystal(idx,true)}}
+ updateAdventureHud();drawAdventure();ev.preventDefault?.();
+}
+function advPointerUp(ev){if(!advDrag)return;advDrag=false;advSelection=-1;advLastPointer=null}
+function initAdventures(){
+ const canvas=AEL('adventureCanvas');canvas.addEventListener('pointerdown',advPointerDown);canvas.addEventListener('pointermove',advPointerMove);canvas.addEventListener('pointerup',advPointerUp);canvas.addEventListener('pointercancel',advPointerUp);canvas.addEventListener('lostpointercapture',advPointerUp);
+ for(const [id,key] of [['advLeft','left'],['advRight','right']]){const el=AEL(id);el.addEventListener('pointerdown',e=>{if(adv?.phase==='playing'){advDown[key]=true;el.setPointerCapture?.(e.pointerId);e.preventDefault?.()}});['pointerup','pointercancel','lostpointercapture'].forEach(event=>el.addEventListener(event,()=>advDown[key]=false));el.addEventListener('keydown',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();advDown[key]=true}});el.addEventListener('keyup',()=>advDown[key]=false)}
+ canvas.addEventListener('keydown',e=>{if(adv?.phase!=='playing')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){advDown[e.key==='ArrowLeft'?'left':'right']=true;e.preventDefault()}if(e.key===' '||e.key==='ArrowUp'){adventureAction();e.preventDefault()}});
+ canvas.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')advDown[e.key==='ArrowLeft'?'left':'right']=false});
+ canvas.addEventListener('blur',()=>advDown={left:false,right:false});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAdventure()});
+ selectAdventure('voyager');
+}
+
+function advBackground(){
+ if(advBg)return advBg;const canvas=makeCanvas(800,840),c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);const {grad,radial,ellipse,star}=roomTools(c);
+ c.fillStyle=grad(0,0,400,420,[[0,'#08172c'],[.48,'#252047'],[1,'#101f37']]);c.fillRect(0,0,400,420);
+ for(const [x,y,r,col] of [[45,105,138,'#428c90'],[330,180,160,'#7459af'],[160,385,132,'#3f798e']])ellipse(x,y,r,r,radial(x,y,r,[[0,col+'86'],[1,col+'00']]));
+ let seed=92;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<90;i++){const x=rand()*400,y=rand()*420,r=.4+rand()*1.1;ellipse(x,y,r,r,['#d7ecffd0','#a9f9dfb0','#cfc5ffa0'][i%3]);if(i%19===0)star(x,y,3.6,'#e9fff1b0')}
+ advBg=canvas;return canvas;
+}
+function advText(c,txt,x,y,size=13,color='#e0f9f2',align='center',weight='600'){
+ c.font=weight+' '+size+'px system-ui,sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.fillText(txt,x,y);
+}
+function advCrystal(c,x,y,r,v){
+ const {path,grad,star}=roomTools(c),col=ADV_COLOR[v%ADV_COLOR.length];
+ path(`M${x} ${y-r} L${x+r*.87} ${y-r*.45} L${x+r*.69} ${y+r*.55} L${x} ${y+r} L${x-r*.69} ${y+r*.55} L${x-r*.87} ${y-r*.45} Z`,grad(x-r,y-r,x+r,y+r,[[0,'#fff9ed'],[.45,col],[1,'#576c9d']]),'#b8dbe5',.9);
+ path(`M${x} ${y-r} L${x} ${y+r} L${x-r*.87} ${y-r*.45} Z`,col+'85');
+ path(`M${x} ${y-r} L${x+r*.87} ${y-r*.45} L${x} ${y+r*.15} L${x-r*.87} ${y-r*.45} Z`,'#ebfff44a');
+ star(x-r*.27,y-r*.31,r*.17,'#ffffffdf');
+}
+function advMeteor(c,x,y,r,angle,tail=true){
+ const {path,grad,ellipse}=roomTools(c);c.save();c.translate(x,y);
+ if(tail){path(`M${-r*.8} 0 Q${-r*.8} ${-r*2} 0 ${-r*3.4} Q${r*.7} ${-r*2} ${r*.8} 0 Z`,grad(0,-r*3.4,0,0,[[0,'#ffbd8c00'],[.55,'#d78caf55'],[1,'#ffbc9177']]))}
+ c.rotate(angle);path(`M${-r*.87} ${-r*.1} L${-r*.42} ${-r*.85} L${r*.52} ${-r*.79} L${r} ${-r*.05} L${r*.65} ${r*.76} L${-r*.26} ${r} L${-r*.89} ${r*.45} Z`,grad(-r,-r,r,r,[[0,'#f2c2a5'],[.45,'#b17e9a'],[1,'#5c557f']]),'#e9bcba',1);
+ ellipse(-r*.22,-r*.25,r*.22,r*.17,'#765d88','#d8adab',.7);ellipse(r*.32,r*.26,r*.16,r*.12,'#826687');c.restore();
+}
+function drawVoyager(c,a){
+ const {path,grad,ellipse,star}=roomTools(c);
+ for(let i=0;i<15;i++){const x=(i*73)%400,y=(i*47+a.elapsed*95)%420;path(`M${x} ${y} v${7+i%8}`,null,'#bde6ff35',1.1)}
+ for(const o of a.objects){if(o.good){ellipse(o.x,o.y,23,23,roomTools(c).radial(o.x,o.y,23,[[0,'#ffdf9566'],[1,'#ffe6a300']]));star(o.x,o.y,13,'#ffe9a6','#d6aa71',.75)}else advMeteor(c,o.x,o.y,o.r,o.angle,true)}
+ c.save();c.translate(a.x,350);
+ path('M-10 17 Q0 46 10 17 Z',grad(0,17,0,46,[[0,'#d5fff1'],[.45,'#6adbd5'],[1,'#9a8bff00']]));
+ path('M0 -35 Q15 -25 17 4 L32 20 L12 16 L0 23 L-12 16 L-32 20 L-17 4 Q-15 -25 0 -35 Z',grad(-25,-24,25,25,[[0,'#dcefff'],[.48,'#8fbecf'],[1,'#526a9a']]),'#bcdde7',1.5);
+ path('M0 -26 Q12 -19 10 -3 L-10 -3 Q-12 -19 0 -26 Z','#243f70','#8be3dc',1.2);
+ path('M-17 5 L-25 15 L-11 10 M17 5 L25 15 L11 10',null,'#81e2d1',2);
+ ellipse(0,10,5,4,'#ffdba1');if(a.hurt>0)ellipse(0,0,38,38,null,'#a5eaffaa',2);
+ c.restore();advText(c,'SHIELDS '+a.shield,13,18,12,'#d4f6ef','left');advText(c,'Drag to steer',386,18,11,'#b2d3dd','right');
+}
+function drawGuardian(c,a){
+ const {path,grad,radial,ellipse,star}=roomTools(c);
+ ellipse(200,447,156,156,radial(170,340,160,[[0,'#d0ffe1'],[.35,'#68c9bc'],[.76,'#4e79a7'],[1,'#334267']]),'#b4f1e1',2);
+ path('M65 365 Q110 301 200 304 Q290 301 335 365',null,'#a2e9e6ba',3);
+ path('M103 366 Q141 337 166 348 L192 373 L149 402 Z M244 350 Q269 356 291 383 L266 397 L242 370 Z','#75bd98aa');
+ for(const o of a.objects)advMeteor(c,o.x,o.y,o.r,o.angle,true);
+ for(let i=0;i<3;i++){let x=166+i*34;ellipse(x,397,13,13,i<a.shield?'#4fd5bd88':'#122840','#a0dce2',1);star(x,397,8,i<a.shield?'#f4fff0':'#60758b')}
+ advText(c,'DEFLECTED '+a.deflected,12,20,12,'#f3e4c6','left');
+}
+function drawCascade(c,a){
+ const {rr,path,ellipse}=roomTools(c);rr(22,24,356,356,16,'#0a1834c9','#7390aa',1.4);
+ for(let i=0;i<36;i++){
+  const p=crystalCenter(i),selected=a.chain.includes(i);
+  rr(p.x-25,p.y-25,50,50,10,selected?'#448c8e88':'#25384eaa',selected?'#d7ffef':'#58778d',selected?1.8:.9);
+  advCrystal(c,p.x,p.y,18,a.board[i]);
+ }
+ if(a.chain.length){c.beginPath();for(let i=0;i<a.chain.length;i++){let p=crystalCenter(a.chain[i]);i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)}c.strokeStyle='#dcfff599';c.lineWidth=3.5;c.stroke();for(const i of a.chain){const p=crystalCenter(i);ellipse(p.x,p.y,22,22,null,'#e0fff6',1.4)}}
+ advText(c,a.chain.length+' linked · '+a.moves+' chains left',200,402,13,'#d7f9eb');
+}
+function drawBuilder(c,a){
+ const {path,grad,radial,ellipse,star}=roomTools(c);
+ ellipse(200,195,141,141,null,'#91bbcf60',1.3);ellipse(200,195,115,115,null,'#d2c5f644',1);
+ const st=a.stage,planet=radial(170,162,118,[[0,st===0?'#fbc9a0':'#c6ffdd'],[.4,st<2?'#d39d90':'#83cbbf'],[.75,st<3?'#806b94':'#4f86ad'],[1,'#283a64']]);
+ ellipse(200,195,78,78,planet,'#d4eaed',1.5);
+ if(st===0){path('M148 167 L181 132 L207 162 L246 142 L266 190 L225 207 L242 243 L184 264 L172 218 L136 208 Z','#e7a98980','#f4c18b88',1)}
+ if(st>=1){path('M148 164 Q182 136 204 166 Q220 189 185 201 Q201 229 168 244 Q136 218 148 164 Z','#57a9bd9b');path('M239 155 Q271 178 262 215 L237 230 L220 194 Z','#78c9bd')}
+ if(st>=2){ellipse(200,195,83,83,null,'#a4f2dc80',5);path('M134 190 Q163 161 194 182 T264 187',null,'#f0fff5a5',6)}
+ if(st>=3){c.save();c.translate(200,195);c.rotate(-.32);ellipse(0,0,120,22,null,'#e8c9ffbb',5);ellipse(0,0,120,22,null,'#fff1c6',1.1);c.restore()}
+ for(const o of a.orbs){if(o.cool>0)continue;const p=orbPosition(o);ellipse(p.x,p.y,23,23,'#10233caa',o.type===st?'#e1fff1':'#8cacc5',o.type===st?2:1);advCrystal(c,p.x,p.y,15,o.type)}
+ advText(c,st<4?ADV_MATERIALS[st]+' · '+a.materialCount+'/3':'Planet complete',200,393,14,'#e6f8ec');
+ for(let i=0;i<4;i++)ellipse(182+i*12,412,3.5,3.5,i<st?'#b7f9d1':'#3c5066','#90b9c7',.8);
+}
+function drawPetAdventure(c,a){
+ const {path,grad,ellipse,rr,star}=roomTools(c);const cam=a.cam;
+ // Parallax stars and gentle floating islands.
+ for(let i=0;i<9;i++){let x=((i*139-cam*.25)%450+450)%450-25;ellipse(x,93+i%3*43,26+i%3*8,10,'#a8c3e41b')}
+ for(const p of ADV_ISLANDS){const x=p.x-cam;if(x+p.w<-20||x>420)continue;path(`M${x} ${p.y} H${x+p.w} L${x+p.w-25} ${p.y+37} L${x+p.w*.56} ${p.y+57} L${x+21} ${p.y+33} Z`,grad(x,p.y,x,p.y+65,[[0,'#77d5bc'],[.38,'#526e9b'],[1,'#3b416d']]),'#8fbacb',1.3);path(`M${x} ${p.y} H${x+p.w}`,null,'#b0f4cc',4.2);for(let i=0;i<p.w;i+=42)ellipse(x+i+11,p.y+13,4,2,'#d8fae55d')}
+ for(const coin of a.coins)if(!coin.taken&&coin.x-cam>-20&&coin.x-cam<420){let y=coin.y+Math.sin(a.elapsed*3+coin.x)*3;star(coin.x-cam,y,12,'#ffe8a5','#d29f64',.85)}
+ const portalX=1549-cam;if(portalX>-40&&portalX<440){ellipse(portalX,309,27,38,'#618fc944','#9fe5da',3);ellipse(portalX,309,20,30,'#b2a4ff44','#d5f3ff',1.7);star(portalX,309,12,'#ffefd0')}
+ if(advPetSprite){let px=a.x-cam;ellipse(px,a.y+3,23,4,'#07162d70');c.drawImage(advPetSprite,px-32,a.y-69,64,74)}
+ advText(c,'PORTAL →',383,18,11,'#d2e7f6','right');advText(c,'Checkpoint '+(a.checkpoint+1),13,18,11,'#baf5d9','left');
+}
+function drawConstellation(c,a){
+ const {path,ellipse,radial,star}=roomTools(c);const s=ADV_CONSTELLATIONS[Math.min(a.stage,ADV_CONSTELLATIONS.length-1)],points=s.points,count=a.stage>=3?points.length:a.step;
+ if(count>1){c.beginPath();for(let i=0;i<count;i++){const p=points[i];i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.strokeStyle='#b4f5e8';c.lineWidth=2.8;c.shadowColor='#b4f5e8';c.shadowBlur=10;c.stroke();c.shadowBlur=0}
+ for(let i=0;i<points.length;i++){
+  if(i===points.length-1&&count<points.length-1)continue;if(i===0&&count===points.length-1)continue;
+  let [x,y]=points[i],next=i===count,lit=i<count;
+  ellipse(x,y,next?26:19,next?26:19,radial(x,y,next?26:19,[[0,lit||next?'#8bebe677':'#8198d944'],[1,'#bdeeff00']]));
+  star(x,y,next?11:8,lit?'#dcfff4':next?'#ffe5ae':'#a9b9e8','#8fa4cb',.65);
+  if(!lit)advText(c,String(i+1),x,y+19,11,next?'#fff2c4':'#c2d7ee');
+  if(next&&a.glow>a.elapsed)ellipse(x,y,25,25,null,'#fff0b3',2);
+ }
+ advText(c,s.name+' · '+Math.min(count,points.length)+'/'+points.length,200,399,14,'#d4fff1');
+}
+function drawLunarGarden(c,a){
+ const {path,ellipse,rr,grad,radial,star}=roomTools(c);
+ for(let i=0;i<6;i++){
+  const p=a.plots[i],q=gardenPosition(i),x=q.x,y=q.y,col=ADV_COLOR[i];
+  ellipse(x,y+45,54,8,'#07152c88');path(`M${x-44} ${y+9} H${x+44} L${x+32} ${y+43} Q${x} ${y+55} ${x-32} ${y+43} Z`,grad(x-44,y+9,x+44,y+49,[[0,'#7ba3ab'],[.52,'#4a698b'],[1,'#384368']]),'#9ac4cf',1.3);
+  ellipse(x,y+8,44,10,'#263d4e','#a5c8d2',1.2);
+  if(p.stage>=1)ellipse(x,y+5,7,4,'#cfad88','#f2ccaa',.7);
+  if(p.stage>=2){
+   const growth=p.stage>=3?1:advClamp((a.elapsed-p.watered)/2,.08,1),h=59*growth;
+   path(`M${x} ${y+4} Q${x-7} ${y-h*.45} ${x} ${y-h}`,null,'#83d6ac',3);
+   path(`M${x} ${y-h*.29} Q${x-20*growth} ${y-h*.7} ${x-31*growth} ${y-h*.36} Q${x-14*growth} ${y-h*.16} ${x} ${y-h*.29} Z`,'#77bdad','#b1e9c9',.75);
+   path(`M${x} ${y-h*.45} Q${x+20*growth} ${y-h*.8} ${x+28*growth} ${y-h*.59} Q${x+15*growth} ${y-h*.35} ${x} ${y-h*.45} Z`,'#8edfc3','#d2f8d6',.75);
+   const cy=y-h;ellipse(x,cy,31*growth,31*growth,radial(x,cy,31*growth,[[0,col+'66'],[1,col+'00']]));
+   for(let j=0;j<6;j++){let t=j*Math.PI/3;ellipse(x+Math.cos(t)*13*growth,cy+Math.sin(t)*13*growth,10*growth,10*growth,col,'#d7e7ec',.68)}
+   ellipse(x,cy,7*growth,7*growth,'#ffe4a3','#bd9771',.8);star(x,cy,4*growth,'#fff6d4');
+  }
+  if(p.stage===4)star(x+31,y-48,6,'#ffeab0');
+  advText(c,['Plant','Water','Growing…','Collect','Discovered ✓'][p.stage],x,y+66,11,p.stage===4?'#b8ffe0':'#d8e8f4');
+ }
+ for(let j=0;j<8;j++){let x=25+(j*137)%350+Math.sin(a.elapsed*1.6+j)*8,y=27+(j*73)%355+Math.cos(a.elapsed+j)*9;star(x,y,2.4,'#e8ffcf9e')}
+}
+function drawAdventure(){
+ if(!adv)return;const canvas=AEL('adventureCanvas'),c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,400,420);c.lineJoin='round';c.lineCap='round';c.drawImage(advBackground(),0,0,400,420);
+ const {path,ellipse,star,rr}=roomTools(c);
+ const renderers={voyager:drawVoyager,guardian:drawGuardian,cascade:drawCascade,builder:drawBuilder,petquest:drawPetAdventure,constellation:drawConstellation,gardenquest:drawLunarGarden};
+ renderers[adv.id]?.(c,adv);
+ for(const p of advEffects){c.save();c.globalAlpha=advClamp(p.life*2,0,1);star(p.x,p.y,3.6,p.color);c.restore()}
+ if(adv.phase!=='playing'){
+  rr(38,149,324,116,18,'#0d1c35e6','#a1cccf',1.4);
+  let title=adv.phase==='paused'?'Paused':adv.phase==='done'?(adv.result.startsWith('Challenge')?'Challenge complete!':'Adventure complete'):'Ready for adventure?';
+  advText(c,title,200,181,22,'#e5fff2');
+  if(adv.phase==='done'){advText(c,adv.result.split(' · ')[1]||'Stars saved',200,213,15,'#ffe4a3');advText(c,'Play again anytime',200,240,12,'#c4dbe7')}
+  else advText(c,adv.phase==='paused'?'Resume when ready':'Tap Start game',200,220,14,'#bddde5');
+ }
+}
+
 initArcadeGames();
 initHomeRoom();
+initAdventures();
 
 renderArcade();
 function scheduleAlienBlink(){
