@@ -1,5 +1,41 @@
-const CACHE = 'mycosmos-v13-alien-wardrobe';
-const FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
-self.addEventListener('install', event => { self.skipWaiting(); event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); });
-self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('mycosmos-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', event => { if (event.request.method !== 'GET') return; event.respondWith(caches.open(CACHE).then(async cache => { if (event.request.mode === 'navigate') { try { const response = await fetch(event.request); if (response.ok) await cache.put(event.request, response.clone()); return response; } catch { return (await cache.match(event.request)) || (await cache.match('./index.html')) || (await cache.match('./')); } } const cached = await cache.match(event.request); if (cached) return cached; const response = await fetch(event.request); if (response.ok) await cache.put(event.request, response.clone()); return response; })); });
+const CACHE = 'mycosmos-v17-service-worker-fix';
+const FILES = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.add('./index.html');
+    await Promise.allSettled(FILES.slice(1).map(file => cache.add(file)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('mycosmos-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (request.mode === 'navigate') {
+      try {
+        const response = await fetch(request, {cache: 'no-store'});
+        if (response.ok) await cache.put('./index.html', response.clone());
+        return response;
+      } catch {
+        return (await cache.match('./index.html')) || Response.error();
+      }
+    }
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  })());
+});
