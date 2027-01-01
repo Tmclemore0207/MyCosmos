@@ -257,23 +257,48 @@ function drawAlienBody(color,outfit){
   const skin=gradient(33,88,111,164,[[0,light],[.29,base],[.7,mid],[1,shade]]);
   const foot=gradient(53,143,75,173,[[0,base],[.6,mid],[1,shade]]);
   ellipse(75,170,40,3.4,'#02091960');
-  // Tiny round feet stay visible below the dress and the space suit.
-  path('M54 139 Q64 135 74 141 L74 157 Q74 169 64 170 Q53 171 51 162 Q49 153 54 139 Z',foot,edge);
-  path('M76 141 Q86 135 96 139 Q101 153 99 162 Q97 171 86 170 Q76 169 76 157 Z',foot,edge);
-  for(const x of [60,90])ellipse(x,163,4,2,light+'8c');
-  // Dress rig: its shoulders and arms follow the puff sleeves and its hands rest by the skirt.
-  if(outfit==='dress'){
-    path('M48 91 Q37 96 36 107 L35 119 Q34 125 37 129 Q40 132 44 128 L47 118 L52 99 Z',skin,edge);
-    path('M102 91 Q113 96 114 107 L115 119 Q116 125 113 129 Q110 132 106 128 L103 118 L98 99 Z',skin,edge);
-    path('M54 84 Q75 80 96 84 Q101 96 99 110 Q96 117 96 124 Q104 139 98 147 Q75 154 52 147 Q46 139 54 124 Q54 117 51 110 Q49 96 54 84 Z',skin,edge);
-  }else{
-    path('M48 89 Q39 85 34 94 Q25 107 26 120 Q25 129 31 133 Q38 137 43 131 Q48 125 48 115 L55 98 Z',skin,edge);
-    path('M102 89 Q111 85 116 94 Q125 107 124 120 Q125 129 119 133 Q112 137 107 131 Q102 125 102 115 L95 98 Z',skin,edge);
-    path('M54 84 Q75 79 96 84 Q104 89 106 103 Q109 124 107 138 Q106 151 91 153 L59 153 Q44 151 43 138 Q41 124 44 103 Q46 89 54 84 Z',skin,edge);
-    if(outfit==='none'||outfit==='cape'){
-      ellipse(75,123,21,23,radial(67,113,39,[[0,light+'b0'],[.65,base+'90'],[1,base+'00']]));
-      path('M31 127 Q34 129 36 127 M114 127 Q117 129 119 127',null,edge+'88',.9);
-    }
+  // Each costume has a matching pose and concealed torso/limb anchor points.
+  // The face and the default (no outfit) creature remain unchanged.
+  const feet={
+    hoodie:['M55 140 Q64 137 73 141 L73 157 Q73 169 64 170 Q53 171 52 162 Q50 153 55 140 Z','M77 141 Q86 137 95 140 Q100 153 98 162 Q97 171 86 170 Q77 169 77 157 Z'],
+    suit:['M56 139 Q64 137 72 141 L72 158 Q72 166 64 167 Q55 168 54 160 Z','M78 141 Q86 137 94 139 L96 160 Q95 168 86 167 Q78 166 78 158 Z'],
+    overalls:['M55 140 Q64 137 73 141 L73 158 Q73 169 64 170 Q54 171 53 162 Z','M77 141 Q86 137 95 140 L97 162 Q96 171 86 170 Q77 169 77 158 Z']
+  };
+  const selectedFeet=feet[outfit]||['M54 139 Q64 135 74 141 L74 157 Q74 169 64 170 Q53 171 51 162 Q49 153 54 139 Z','M76 141 Q86 135 96 139 Q101 153 99 162 Q97 171 86 170 Q76 169 76 157 Z'];
+  for(const d of selectedFeet)path(d,foot,edge);
+  if(outfit!=='suit')for(const x of [60,90])ellipse(x,163,4,2,light+'8c');
+  // Outfit-matched silhouettes; the visible portion of each arm begins at the sleeve opening.
+  const rigs={
+    dress:[
+      'M48 91 Q37 96 36 107 L35 119 Q34 125 37 129 Q40 132 44 128 L47 118 L52 99 Z',
+      'M102 91 Q113 96 114 107 L115 119 Q116 125 113 129 Q110 132 106 128 L103 118 L98 99 Z',
+      'M54 84 Q75 80 96 84 Q101 96 99 110 Q96 117 96 124 Q104 139 98 147 Q75 154 52 147 Q46 139 54 124 Q54 117 51 110 Q49 96 54 84 Z'],
+    hoodie:[
+      'M48 91 Q41 91 38 98 L32 116 Q29 123 31 129 Q33 133 38 132 Q43 130 43 124 L48 109 L51 98 Z',
+      'M102 91 Q109 91 112 98 L118 116 Q121 123 119 129 Q117 133 112 132 Q107 130 107 124 L102 109 L99 98 Z',
+      'M55 88 Q75 83 95 88 Q101 94 101 107 L103 135 Q103 143 94 144 L56 144 Q47 143 47 135 L49 107 Q49 94 55 88 Z'],
+    suit:[
+      'M48 91 Q41 91 38 98 L33 116 Q31 123 33 128 Q37 132 41 128 L47 109 L51 98 Z',
+      'M102 91 Q109 91 112 98 L117 116 Q119 123 117 128 Q113 132 109 128 L103 109 L99 98 Z',
+      'M55 88 Q75 83 95 88 Q101 94 101 107 L103 135 Q103 143 94 144 L56 144 Q47 143 47 135 L49 107 Q49 94 55 88 Z'],
+    overalls:[
+      'M48 91 Q41 91 38 98 L32 116 Q30 121 31 126 Q32 133 37 134 Q42 134 44 128 L47 111 L51 98 Z',
+      'M102 91 Q109 91 112 98 L118 116 Q120 121 119 126 Q118 133 113 134 Q108 134 106 128 L103 111 L99 98 Z',
+      'M55 88 Q75 83 95 88 Q101 94 101 107 L98 135 Q98 142 90 143 L60 143 Q52 142 52 135 L49 107 Q49 94 55 88 Z'],
+    cape:[
+      'M48 89 Q39 86 34 96 Q29 105 30 116 Q30 125 35 129 Q40 132 44 127 Q47 123 47 114 L53 99 Z',
+      'M102 89 Q111 86 116 96 Q121 105 120 116 Q120 125 115 129 Q110 132 106 127 Q103 123 103 114 L97 99 Z',
+      'M56 84 Q75 80 94 84 Q102 90 104 103 Q106 125 103 138 Q101 150 90 151 L60 151 Q49 150 47 138 Q44 125 46 103 Q48 90 56 84 Z'],
+    none:[
+      'M48 89 Q39 85 34 94 Q25 107 26 120 Q25 129 31 133 Q38 137 43 131 Q48 125 48 115 L55 98 Z',
+      'M102 89 Q111 85 116 94 Q125 107 124 120 Q125 129 119 133 Q112 137 107 131 Q102 125 102 115 L95 98 Z',
+      'M54 84 Q75 79 96 84 Q104 89 106 103 Q109 124 107 138 Q106 151 91 153 L59 153 Q44 151 43 138 Q41 124 44 103 Q46 89 54 84 Z']
+  };
+  for(const d of rigs[outfit]||rigs.none)path(d,skin,edge);
+  if(outfit==='none'||outfit==='cape'){
+    ellipse(75,123,21,23,radial(67,113,39,[[0,light+'b0'],[.65,base+'90'],[1,base+'00']]));
+    const marks=outfit==='cape'?'M35 123 Q38 126 40 123 M110 123 Q112 126 115 123':'M31 127 Q34 129 36 127 M114 127 Q117 129 119 127';
+    path(marks,null,edge+'88',.9);
   }
 }
 function drawAlienFace(color,expression='idle',blink=false){
@@ -357,6 +382,14 @@ function drawAlienClothes(outfit){
     case 'suit': {
       const cloth=grad(front,44,90,103,155,[[0,'#f5faff'],[.4,'#d8e8f7'],[1,'#97b5d6']]);
       const sleeve=grad(front,31,90,50,128,[[0,'#f3f8ff'],[1,'#a7c4e0']]);
+      const boot=grad(front,51,151,99,172,[[0,'#93b4d5'],[.55,'#5e85b0'],[1,'#3d5d84']]);
+      shape(front,'M54 155 L73 155 L74 164 Q74 169 69 171 L57 171 Q50 170 50 165 Q50 161 54 155 Z',boot,'#365779');
+      shape(front,'M77 155 L96 155 Q100 161 100 165 Q100 170 93 171 L81 171 Q76 169 76 164 Z',boot,'#365779');
+      line(front,'M53 167 Q62 170 71 167 M79 167 Q88 170 97 167','#c5dcea',1.1);
+      const glove=grad(front,28,118,122,136,[[0,'#c6e1ef'],[.5,'#92b6d5'],[1,'#557da8']]);
+      shape(front,'M31 115 L44 119 Q45 125 42 129 Q39 134 34 133 Q28 132 28 127 Q28 124 31 115 Z',glove,'#3d5d84');
+      shape(front,'M119 115 L106 119 Q105 125 108 129 Q111 134 116 133 Q122 132 122 127 Q122 124 119 115 Z',glove,'#3d5d84');
+      line(front,'M35 126 L36 130 M115 126 L114 130','#48678b',.8);
       shape(front,pants,cloth,'#48678b');
       shape(front,'M52 158 Q64 162 74 158 L74 165 Q63 168 52 165 Z','#5179a2','#3d5d84',1);
       shape(front,'M76 158 Q87 162 98 158 L98 165 Q87 168 76 165 Z','#5179a2','#3d5d84',1);
@@ -396,9 +429,9 @@ function drawAlienClothes(outfit){
       let tee=grad(front,36,89,106,145,[[0,'#fff3c9'],[.65,'#e8d6ab'],[1,'#b9a580']]);
       let denim=grad(front,48,92,101,163,[[0,'#8dc7ec'],[.35,'#5c99cc'],[1,'#366caa']]);
       shape(front,leftSleeve,tee,'#aa9778');shape(front,rightSleeve,tee,'#aa9778');
-      shape(front,shirt,tee,'#aa9778');
+      shape(front,'M49 90 Q58 86 64 89 Q75 101 86 89 Q92 86 101 90 Q106 98 105 111 L103 129 Q102 134 96 136 L54 136 Q48 134 47 129 L45 111 Q44 98 49 90 Z',tee,'#aa9778');
       line(front,shirtCollar,'#fff9e6',1.5);
-      shape(front,pants,denim,'#345b90');
+      shape(front,'M51 132 Q75 137 99 132 L99 153 Q99 160 94 161 L80 161 Q76 160 76 155 L75 149 L74 155 Q74 160 70 161 L56 161 Q51 160 51 153 Z',denim,'#345b90');
       shape(front,'M51 120 Q54 113 57 111 L59 99 Q75 104 91 99 L93 111 Q96 113 99 120 L100 141 Q75 148 50 141 Z',denim,'#345b90');
       shape(front,'M51 89 L59 90 L65 106 L59 110 Q56 102 51 89 Z',denim,'#345b90',.9);
       shape(front,'M99 89 L91 90 L85 106 L91 110 Q94 102 99 89 Z',denim,'#345b90',.9);
@@ -406,9 +439,9 @@ function drawAlienClothes(outfit){
       shape(front,'M65 111 H85 L84 123 Q75 129 66 123 Z','#639fd2','#315e94',.9);
       line(front,'M67 114 H83 M67 121 Q75 126 83 121','#e0d5b0',.65);
       line(front,'M55 127 Q60 129 62 134 M95 127 Q90 129 88 134 M75 143 V151','#c6d9ef',.9);
-      line(front,'M53 155 H73 M77 155 H97','#aac6de',.8);
-      shape(front,'M52 159 H74 V165 Q63 167 52 164 Z','#83b5de','#345b90',.8);
-      shape(front,'M76 159 H98 V164 Q87 167 76 165 Z','#83b5de','#345b90',.8);
+      line(front,'M53 151 H73 M77 151 H97','#aac6de',.8);
+      shape(front,'M52 155 H74 V161 Q63 163 52 160 Z','#83b5de','#345b90',.8);
+      shape(front,'M76 155 H98 V160 Q87 163 76 161 Z','#83b5de','#345b90',.8);
       break;
     }
     case 'cape': {
@@ -417,7 +450,9 @@ function drawAlienClothes(outfit){
       line(back,'M56 93 Q47 129 39 160 M94 93 Q103 129 111 160 M67 98 Q62 139 56 165 M83 98 Q88 139 94 165','#4e337a',1.5);
       line(back,'M54 96 Q49 126 43 143 M96 96 Q101 126 107 143','#ceb5f6',1);
       [[35,151,2],[46,158,2.5],[110,153,2.2],[116,163,1.6],[53,165,1.3],[97,157,1.7]].forEach(([x,y,r])=>star(back,x,y,r,'#eddbff'));
-      shape(front,'M51 90 Q60 89 68 94 L75 98 L82 94 Q90 89 99 90 L95 99 Q84 103 75 102 Q66 103 55 99 Z','#8760bd','#503577',1);
+      const collar=grad(front,34,90,115,112,[[0,'#b2a0ef'],[.48,'#8760bd'],[1,'#604594']]);
+      shape(front,'M48 88 Q59 86 68 94 L75 98 L82 94 Q91 86 102 88 Q111 91 114 101 Q110 106 103 107 L95 101 Q85 105 75 104 Q65 105 55 101 L47 107 Q40 106 36 101 Q39 91 48 88 Z',collar,'#503577',1);
+      line(front,'M40 101 Q45 103 48 103 L55 98 Q65 101 75 100 Q85 101 95 98 L102 103 Q105 103 110 101','#d9c2fb',.85);
       dot(front,75,100,5,gold,'#a9824d');star(front,75,100,3,'#fff6c8');
       break;
     }
