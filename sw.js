@@ -1,10 +1,10 @@
-const CACHE = 'mycosmos-v17-service-worker-fix';
+const CACHE = 'mycosmos-v18-fitted-wardrobe';
 const FILES = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.add('./index.html');
+    await cache.add(new Request('./index.html', {cache: 'reload'}));
     await Promise.allSettled(FILES.slice(1).map(file => cache.add(file)));
     await self.skipWaiting();
   })());
