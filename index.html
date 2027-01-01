@@ -119,6 +119,84 @@ nav span{font-size:20px;margin-bottom:3px}
 .star-product .btn{font-size:11px;padding:8px 3px;min-height:38px;white-space:normal;width:100%;margin-top:auto}.star-product .btn:disabled{opacity:.75}
 .decor-preview.hidden{display:none}.shop-status{min-height:18px;color:#c5f4e0;font-size:12px;margin:10px 0 3px}.pet-count{white-space:nowrap}
 @media(max-width:345px){.pet-stage canvas{width:112px;height:130px;flex-basis:112px}.pet-info .alien-speech{font-size:11px}.star-product .shop-art{height:95px}}
+/* Cosmic Arcade: distinct, touch-friendly game consoles. */
+#playGames{scroll-margin-top:15px}
+.arcade-game{padding:12px;overflow:hidden;margin-bottom:14px;gap:0;display:block;border-color:#4b6f8a}
+.game-mast{position:relative;display:flex;align-items:center;justify-content:space-between;gap:9px;overflow:hidden;padding:14px 12px;border-radius:15px;min-height:100px;background:radial-gradient(ellipse at 85% 20%,#4b639a80,transparent 70%),linear-gradient(145deg,#174053,#18183f);border:1px solid #adabed24}
+.star-mast{background:radial-gradient(ellipse at 92% 35%,#a1875966,transparent 68%),linear-gradient(145deg,#204b60,#25234c)}
+.planet-mast{background:radial-gradient(ellipse at 90% 30%,#799bd16b,transparent 68%),linear-gradient(145deg,#164f60,#242458)}
+.memory-mast{background:radial-gradient(ellipse at 90% 30%,#ba83d66b,transparent 68%),linear-gradient(145deg,#233768,#382356)}
+.game-mast>div{position:relative;z-index:1;min-width:0}
+.game-kind{color:#bceadf;font-weight:700;font-size:9px;letter-spacing:.13em}
+.game-mast h3{margin:2px 0 5px;font-size:22px;line-height:1.05;color:#f0f8ff}
+.game-mast p{font-size:11px;color:#d0dce9;line-height:1.35;margin:0}
+.game-emblem{flex:0 0 65px;height:65px;display:grid;place-items:center;border-radius:22px;background:radial-gradient(circle,#d0e6fb44,#182f4e66 68%);border:1px solid #bad9ff42;box-shadow:inset 0 0 16px #cbe4ff26;transform:rotate(9deg)}
+.game-emblem .cosmic-gem{width:46px;height:46px}
+.game-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 8px}
+.game-hud>div{min-width:0;text-align:center;background:linear-gradient(150deg,#102738,#10192a);border:1px solid #46617a99;border-radius:10px;padding:8px 3px}
+.game-hud small{display:block;font-size:10px;color:#9bb9ce;margin-bottom:2px}
+.game-hud b{font-size:19px;line-height:1.1;color:#e4fff4;font-variant-numeric:tabular-nums}
+.arcade-meter{height:6px;background:#102337;border-radius:8px;overflow:hidden;border:1px solid #54738a55;margin:0 0 6px}
+.arcade-meter>i{height:100%;display:block;background:linear-gradient(90deg,#58dbba,#98c6ff,#e4b9fc);box-shadow:0 0 8px #90eed4;transition:width .18s linear}
+.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;color:#b7cddc;font-size:11px}
+.field-head b{color:#e5fff2;font-variant-numeric:tabular-nums}
+.game-message{color:#cde4e8;min-height:32px;line-height:1.4;font-size:12px;margin:9px 0 6px}
+.game-actions{display:flex;gap:7px}.game-actions .btn{min-height:43px;font-size:12px;padding:10px 8px;white-space:normal}.game-actions .primary{flex:1}
+.game-actions .btn:disabled{opacity:.48}
+.cosmic-gem{width:32px;height:32px;display:inline-block;position:relative;flex:none;filter:drop-shadow(0 2px 3px #020514aa);pointer-events:none}
+.cosmic-gem.g0{clip-path:polygon(50% 0,94% 30%,87% 73%,50% 100%,13% 73%,6% 30%);background:conic-gradient(from 20deg at 50% 40%,#b9fff3 0 43deg,#6be3d2 44deg 91deg,#2e9d9b 92deg 140deg,#4bd5b3 141deg 189deg,#216e85 190deg 240deg,#9ef1ce 241deg 300deg,#e5fff3 301deg)}
+.cosmic-gem.g0:after{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,100% 33%,50% 76%,0 33%);background:linear-gradient(160deg,#e5fff5bb,#6ae9cd25)}
+.cosmic-gem.g1:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e1f3ff,#8fbdff 30%,#5978cc 65%,#3c417f);box-shadow:inset -4px -5px 8px #24325a77}
+.cosmic-gem.g1:after{content:"";position:absolute;left:-3%;top:36%;width:105%;height:29%;border:3px solid #c2e5ff;border-top-color:#a1bded77;border-radius:50%;transform:rotate(-23deg);box-shadow:0 0 4px #c5e5ff88}
+.cosmic-gem.g2{border-radius:50%;background:radial-gradient(circle at 65% 25%,transparent 0 48%,#ffedb4 49% 65%,#eeb966 82%,#a9713f 100%);clip-path:circle(49% at 50% 50%);transform:rotate(26deg)}
+.cosmic-gem.g2:after{content:"";position:absolute;left:20%;bottom:20%;width:14%;height:14%;border-radius:50%;background:#fff2c6b0;box-shadow:5px -8px 0 -1px #fff2c688}
+.cosmic-gem.g3:before{content:"";position:absolute;left:0;top:5%;width:95%;height:38%;border-radius:90% 5% 20% 70%;background:linear-gradient(90deg,transparent,#ff9fc8,#ffc0a6);transform:rotate(43deg);filter:blur(.4px)}
+.cosmic-gem.g3:after{content:"";position:absolute;right:3%;bottom:2%;width:65%;height:65%;border-radius:46% 50% 42% 50%;background:radial-gradient(circle at 33% 25%,#fff1cf,#ff9cac 35%,#de6298 70%,#9b427e);box-shadow:inset -2px -2px 4px #96375d55,0 0 9px #ff9bba77}
+.cosmic-gem.g4{border-radius:50%;background:radial-gradient(circle at 30% 27%,#fcf1ff,#d3affc 19%,#a37ae4 42%,#6c50ab 72%,#473d82);box-shadow:inset -4px -4px 6px #3c2e7544}
+.cosmic-gem.g4:before{content:"";position:absolute;inset:15%;border-radius:50%;border:2px solid #d2b8fbaa;border-left-color:transparent;transform:rotate(-35deg)}
+.cosmic-gem.g4:after{content:"";position:absolute;left:25%;top:18%;width:22%;height:17%;border-radius:50%;background:#ffffffb0;transform:rotate(-25deg)}
+.cosmic-gem.g5{clip-path:polygon(50% 0,61% 34%,98% 36%,70% 58%,80% 96%,50% 74%,20% 96%,30% 58%,2% 36%,39% 34%);background:conic-gradient(from 30deg at 50% 51%,#fff9d2,#ffda79,#cda25e,#ffe3a5,#fff5c2,#ffca68,#fff9d2)}
+.cosmic-gem.g5:after{content:"";position:absolute;inset:3px;background:linear-gradient(150deg,#fff9d899,#f5b65122);clip-path:polygon(50% 0,60% 36%,100% 35%,65% 63%,75% 95%,50% 70%,25% 95%,35% 63%,0 35%,40% 36%)}
+.star-playfield.star-arena{display:block;position:relative;height:280px;padding:0;isolation:isolate;overflow:hidden;border-radius:15px;border:1px solid #6889ac88;margin:0;background:linear-gradient(180deg,#11193744,#081525aa),url('nebula-background.webp') center/cover;background-color:#101a30;touch-action:manipulation}
+.star-arena:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 19%,#b6eaff 0 1px,transparent 2px),radial-gradient(circle at 78% 40%,#e0d0ff 0 1px,transparent 2px),radial-gradient(circle at 57% 67%,#a0ffd9 0 1px,transparent 2px),radial-gradient(circle at 34% 73%,#fff3c5 0 1px,transparent 2px);background-size:87px 91px,139px 147px,113px 129px,151px 153px;opacity:.6;pointer-events:none}
+.star-targets{position:absolute;inset:0;z-index:2;overflow:hidden}
+.star-targets .star-token{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);border:1px solid #fceabb80;background:radial-gradient(circle,#f9d79533,#ead58c06 68%,transparent 70%);box-shadow:0 0 14px #ffd88b50;padding:3px;touch-action:manipulation;cursor:pointer}
+.star-targets .star-token.comet{border-color:#fda8de8a;background:radial-gradient(circle,#ef79b840,transparent 72%);box-shadow:0 0 16px #f499dc5e}
+.star-token .cosmic-gem{width:33px;height:33px;filter:drop-shadow(0 0 5px #fbe5aa88)}
+.star-float-score{position:absolute;z-index:5;transform:translate(-50%,-50%);pointer-events:none;color:#fff4c4;font-size:17px;font-weight:800;text-shadow:0 0 6px #efbe63;animation:scoreRise .55s ease-out both}
+@keyframes scoreRise{to{transform:translate(-50%,-125%);opacity:0}}
+.arena-caption{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;background:radial-gradient(circle,#111b34bb,#091121cc);color:#dcedff;padding:12px;pointer-events:none}
+.arena-caption.hidden{display:none}.arena-caption strong{font-size:19px;color:#fff5d5}.arena-caption span{font-size:12px;color:#c7d5e7}.arena-caption .cosmic-gem{width:60px;height:60px}
+.planet-pop-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px;margin:0;background:radial-gradient(ellipse at 70% 30%,#54407a65,#0b172b 70%);border-radius:15px;border:1px solid #6c83a2aa;touch-action:none}
+.planet-pop-tile{aspect-ratio:1;min-width:0;border:1px solid #55778e77;background:linear-gradient(150deg,#1b3d4d,#111c35);box-shadow:inset 0 1px 0 #d6fff21b,0 2px 4px #0003;border-radius:10px;display:grid;place-items:center;padding:0;position:relative;transition:background .15s,transform .12s}
+.planet-pop-tile .cosmic-gem{width:72%;height:72%;max-width:40px;max-height:40px}
+.planet-pop-tile.selected{background:linear-gradient(145deg,#2a716b,#314a76);outline:2px solid #a4ffe1;transform:scale(.94);z-index:1}
+.planet-pop-tile:disabled{opacity:1}
+.planet-pop-tile.matched{animation:none}.planet-pop-tile.matched .cosmic-gem{animation:gemBurst .2s ease-in-out forwards}
+.planet-pop-tile.falling .cosmic-gem{animation:gemFall .2s ease-in-out}
+.planet-pop-tile.hinted{border-color:#ffe5a1;box-shadow:0 0 10px #ffd47599,inset 0 0 10px #f8cc8540}
+.planet-pop-tile.invalid{animation:gemShake .18s ease}
+@keyframes gemBurst{50%{transform:scale(1.3);filter:brightness(1.9)}100%{transform:scale(.1);opacity:0}}
+@keyframes gemFall{from{transform:translateY(-18px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes gemShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.memory-console{border:1px solid #7783b788;border-radius:15px;padding:9px;background:radial-gradient(ellipse at 40% 25%,#59387b71,#10182d 78%)}
+.memory-console .field-head{margin:1px 3px 9px}
+.memory-lights{display:flex;justify-content:center;gap:7px;min-height:22px;margin:3px 0 10px;align-items:center}
+.memory-lights>i{width:11px;height:11px;border-radius:50%;background:#172c49;border:1px solid #60728f}
+.memory-lights>i.filled{background:#8af0ce;border-color:#b0ffe5;box-shadow:0 0 8px #8af0ce}
+.memory-pads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.memory-pad{min-width:0;min-height:91px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#172a44;border:1px solid #536d8e;border-radius:15px;color:#cceaff;font-size:12px;font-weight:650;transition:filter .12s,transform .1s,box-shadow .1s}
+.memory-pad .cosmic-gem{width:39px;height:39px}
+.memory-pad.pad-0{background:radial-gradient(ellipse at center,#8b6f3f55,#211e3b);border-color:#b79e655d}
+.memory-pad.pad-1{background:radial-gradient(ellipse at center,#4b72ba55,#182842);border-color:#799bdb5d}
+.memory-pad.pad-2{background:radial-gradient(ellipse at center,#3ea99a55,#122c3b);border-color:#74ddca5d}
+.memory-pad.pad-3{background:radial-gradient(ellipse at center,#9152ca55,#241f42);border-color:#bc85f05d}
+.memory-pad.lit{filter:brightness(1.7);transform:scale(.96);border-color:#f6f7ff;box-shadow:0 0 18px #e7d5ff91,inset 0 0 20px #d0ecff55;color:white}
+.memory-pad:disabled{opacity:1}
+.memory-pad:not(:disabled){cursor:pointer}
+@media(max-width:345px){.game-emblem{flex-basis:52px;height:52px}.game-emblem .cosmic-gem{width:37px;height:37px}.planet-pop-board{gap:3px;padding:5px}.star-playfield.star-arena{height:245px}.game-mast h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.planet-pop-tile,.memory-pad,.arcade-meter i{transition:none}.planet-pop-tile.matched .cosmic-gem,.planet-pop-tile.falling .cosmic-gem,.planet-pop-tile.invalid,.star-float-score{animation:none}}
+
 </style>
 </head>
 <body>
@@ -162,7 +240,7 @@ nav span{font-size:20px;margin-bottom:3px}
 <section id="dreamPage" class="hidden"><button class="btn back" onclick="showPage('home')">← Dashboard</button><div class="sectionhead"><h3>✧ Dream Board</h3></div><div class="card"><form id="dreamForm"><label>Dream or idea</label><input class="input" id="dreamTitle" maxlength="100" placeholder="Something I'd love to do…" required><label>Why it matters / first step</label><textarea id="dreamDetails" maxlength="1500" placeholder="Add a little inspiration…"></textarea><button class="btn primary">＋ Add to my board</button></form></div><div class="card" id="dreamList"></div></section>
 <section id="arcadePage" class="hidden"><button class="btn back" onclick="showPage('home')">← Dashboard</button>
 <div class="sectionhead"><h3>✦ Cosmic Arcade</h3><span class="pill">Play · Earn · Customize</span></div>
-<div class="card arcade-hero"><div class="row"><div class="grow"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h2 style="margin:7px 0">Welcome to the arcade</h2><p class="notice">Play games to earn stars, unlock outfits, collect pets and decorate your cosmic home.</p></div><div class="star-count">⭐ <b id="arcadeStars">0</b></div></div><div class="cosmic-quick"><button class="btn" onclick="selectShop('outfits',true)">✦ Star shop</button><button class="btn" onclick="document.getElementById('petCollection').scrollIntoView({behavior:'smooth'})">🐾 My pets</button></div></div>
+<div class="card arcade-hero"><div class="row"><div class="grow"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h2 style="margin:7px 0">Welcome to the arcade</h2><p class="notice">Play games to earn stars, unlock outfits, collect pets and decorate your cosmic home.</p></div><div class="star-count">⭐ <b id="arcadeStars">0</b></div></div><div class="cosmic-quick"><button class="btn" onclick="document.getElementById('playGames').scrollIntoView({behavior:'smooth'})">▶ Games</button><button class="btn" onclick="selectShop('outfits',true)">✦ Star shop</button><button class="btn" onclick="document.getElementById('petCollection').scrollIntoView({behavior:'smooth'})">🐾 My pets</button></div></div>
 <div class="sectionhead"><h3>👽 Your alien</h3><span class="pill">Alien studio</span></div>
 <div class="card alien-card"><div class="alien-stage"><div id="alienPreview" class="alien-avatar" role="img" aria-label="Your customized cartoon alien"><canvas class="alien-costume back" id="alienOutfitBack" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume alien-body-art" id="alienBodyArt" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume front" id="alienOutfit" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-head-art" id="alienHeadArt" width="450" height="594" aria-hidden="true"></canvas><canvas class="alien-head-art alien-accessory-art" id="alienAccessoryArt" width="450" height="594" aria-hidden="true"></canvas></div><div style="flex:1;min-width:0"><b id="alienNameLabel">Nova</b><div class="alien-speech" id="alienSpeech" aria-live="polite">Hi! I'm so happy you're here! ✨</div></div></div><div class="alien-actions"><button class="btn" onclick="alienPlay('pet')">💚 Pet</button><button class="btn" onclick="alienPlay('play')">🪀 Play</button><button class="btn" onclick="alienPlay('snack')">🍓 Treat</button></div><div class="alien-hint">Your little companion reacts when you interact. Try all three!</div>
 <label for="alienName">Alien name</label><input class="input" id="alienName" maxlength="18" placeholder="Name your alien" oninput="updateAlienName()">
@@ -173,9 +251,44 @@ nav span{font-size:20px;margin-bottom:3px}
 <label for="petSelect">Your collected pets</label><select id="petSelect" onchange="choosePet()"></select>
 <label for="petName">Pet name</label><div class="pet-name-row"><input class="input" id="petName" maxlength="24" placeholder="Name your pet"><button class="btn" onclick="savePetName()">Save</button></div>
 <button class="btn primary" onclick="selectShop('pets',true)">Explore pet collection</button></div>
-<div class="sectionhead"><h3>🕹️ Play a game</h3></div><div class="card game-card"><b>⭐ Star Catch</b><p class="notice">Tap the glowing stars before the 20-second round ends. Each star is worth one point.</p><div class="row"><span class="grow" id="starGameStatus">Ready when you are!</span><b>Score: <span id="starScore">0</span></b></div><div id="starPlayfield" class="star-playfield"><span>✦</span><span>✧</span><span>⋆</span><span>✦</span><span>✧</span><span>⋆</span></div><button class="btn primary" id="starStart" onclick="startStarGame()">Start 20-second round</button></div>
-<div class="card game-card" id="planetPopCard"><b>💎 Planet Pop</b><p class="notice">Swap neighboring cosmic gems to make lines of three or more. Make matches before your 20 moves run out!</p><div class="row"><span class="grow" id="planetPopStatus">Ready to play!</span><b>Score: <span id="planetPopScore">0</span></b></div><div class="row" style="margin:6px 0 10px"><span class="grow">Moves left: <b id="planetPopMoves">20</b></span><span>⭐ Best: <b id="planetPopBest">0</b></span></div><div id="planetPopBoard" class="planet-pop-board" role="group" aria-label="Planet Pop puzzle board"></div><button class="btn primary" id="planetPopStart" onclick="startPlanetPop()">Start Planet Pop</button></div>
-<div class="card game-card"><b>🧠 Cosmic Memory</b><p class="notice">Remember the order of the symbols, then repeat it.</p><div id="memorySequence" class="memory-sequence">✦ ✧ ☾ 🪐</div><div class="actions"><button class="btn" onclick="memoryGuess('✦')">✦</button><button class="btn" onclick="memoryGuess('✧')">✧</button><button class="btn" onclick="memoryGuess('☾')">☾</button><button class="btn" onclick="memoryGuess('🪐')">🪐</button></div><p class="notice" id="memoryStatus">Press Start to play.</p><button class="btn primary" onclick="startMemoryGame()">Start memory round</button></div>
+<div class="sectionhead" id="playGames"><h3>🕹️ Cosmic games</h3></div>
+<div class="card game-card arcade-game" id="starCatchCard">
+ <div class="game-mast star-mast"><div><span class="game-kind">REFLEX</span><h3>Star Catch</h3><p>Catch falling stars and comets. Chain catches for bonus points.</p></div><span class="game-emblem"><i class="cosmic-gem g5"></i></span></div>
+ <div class="game-hud"><div><small>Score</small><b id="starScore">0</b></div><div><small>Time</small><b><span id="starTime">30</span>s</b></div><div><small>Best</small><b id="starBest">0</b></div></div>
+ <div class="arcade-meter"><i id="starTimeBar" style="width:100%"></i></div>
+ <div class="field-head"><span>Wave <b id="starWave">1</b> / 3</span><span id="starCombo">Combo ×0</span></div>
+ <div id="starPlayfield" class="star-playfield star-arena" role="group" aria-label="Falling star playfield">
+  <div class="arena-caption" id="starIntro"><i class="cosmic-gem g5"></i><strong>Ready to catch?</strong><span>Stars +1 · Comets +3</span></div>
+  <div class="star-targets" id="starTargets"></div>
+ </div>
+ <p class="game-message" id="starGameStatus" aria-live="polite">30 seconds. Tap the falling lights!</p>
+ <div class="game-actions"><button class="btn primary" id="starStart" onclick="startStarGame()">Start round</button><button class="btn" id="starPause" onclick="toggleStarPause()" disabled>Pause</button></div>
+</div>
+<div class="card game-card arcade-game" id="planetPopCard">
+ <div class="game-mast planet-mast"><div><span class="game-kind">PUZZLE</span><h3>Planet Pop</h3><p>Swap cosmic jewels into lines of 3+. Chain cascades to clear each sector.</p></div><span class="game-emblem"><i class="cosmic-gem g1"></i></span></div>
+ <div class="game-hud"><div><small>Score</small><b id="planetPopScore">0</b></div><div><small>Moves</small><b id="planetPopMoves">20</b></div><div><small>Best</small><b id="planetPopBest">0</b></div></div>
+ <div class="field-head"><span>Sector <b id="planetPopLevel">1</b></span><span>Goal <b id="planetPopGoal">350</b></span></div>
+ <div class="arcade-meter"><i id="planetPopProgress" style="width:0%"></i></div>
+ <div id="planetPopBoard" class="planet-pop-board" role="group" aria-label="Six by six Planet Pop puzzle board"></div>
+ <p class="game-message" id="planetPopStatus" aria-live="polite">Tap or swipe adjacent tiles to make a match.</p>
+ <div class="game-actions"><button class="btn primary" id="planetPopStart" onclick="startPlanetPop()">Play sector</button><button class="btn" id="planetHint" onclick="ppHint()" disabled>Hint</button></div>
+</div>
+<div class="card game-card arcade-game" id="memoryCard">
+ <div class="game-mast memory-mast"><div><span class="game-kind">MEMORY</span><h3>Cosmic Memory</h3><p>Watch the constellation light up, then repeat its pattern.</p></div><span class="game-emblem"><i class="cosmic-gem g4"></i></span></div>
+ <div class="game-hud"><div><small>Round</small><b><span id="memoryRound">1</span>/5</b></div><div><small>Cleared</small><b id="memoryCleared">0</b></div><div><small>Best</small><b id="memoryBest">0</b></div></div>
+ <div class="memory-console">
+  <div class="field-head"><span id="memoryMode" aria-live="polite">Ready</span><span id="memoryLength">3 lights</span></div>
+  <div class="memory-lights" id="memorySequence" aria-label="Pattern progress"></div>
+  <div class="memory-pads" role="group" aria-label="Four constellation pads">
+   <button class="memory-pad pad-0" data-mem="0" onclick="memoryGuess(0)" disabled><i class="cosmic-gem g5"></i><span>Star</span></button>
+   <button class="memory-pad pad-1" data-mem="1" onclick="memoryGuess(1)" disabled><i class="cosmic-gem g1"></i><span>Planet</span></button>
+   <button class="memory-pad pad-2" data-mem="2" onclick="memoryGuess(2)" disabled><i class="cosmic-gem g0"></i><span>Crystal</span></button>
+   <button class="memory-pad pad-3" data-mem="3" onclick="memoryGuess(3)" disabled><i class="cosmic-gem g4"></i><span>Nebula</span></button>
+  </div>
+ </div>
+ <p class="game-message" id="memoryStatus" aria-live="polite">Five patterns, each a little longer.</p>
+ <div class="game-actions"><button class="btn primary" id="memoryStart" onclick="startMemoryGame()">Start game</button><button class="btn" id="memoryReplay" onclick="replayMemory()" disabled>Replay lights</button></div>
+</div>
 <div class="sectionhead" id="cosmicShop"><h3>✦ Cosmic star shop</h3></div><div class="card"><div class="shop-head"><div><b>Unlock your favorites</b><div class="mini-note">Earn stars in the arcade.</div></div><span class="shop-balance">★ <b id="shopStars">0</b></span></div>
 <div class="shop-tabs" role="group" aria-label="Shop collections"><button class="btn" data-shop-tab="outfits" aria-pressed="true" onclick="selectShop('outfits')">👚 Outfits</button><button class="btn" data-shop-tab="accessories" aria-pressed="false" onclick="selectShop('accessories')">✧ Accessories</button><button class="btn" data-shop-tab="pets" aria-pressed="false" onclick="selectShop('pets')">🐾 Pets</button><button class="btn" data-shop-tab="decor" aria-pressed="false" onclick="selectShop('decor')">🏡 Home decor</button></div>
 <div class="decor-preview hidden" id="decorPreview">🌌 ✨ 🌙 ✨</div><div id="starShopGrid" class="star-shop-grid"></div><p class="shop-status" id="shopStatus" aria-live="polite"></p></div>
@@ -929,26 +1042,257 @@ function alienPlay(kind){
   alienReactionTimer=setTimeout(()=>{avatar.classList.remove('happy','loved');alienExpression='idle';alienFaceRefresh()},1050);
 }
 function saveAlien(){arcade.alien={name:document.getElementById('alienName').value.trim()||'Nova',color:document.getElementById('alienColor').value,clothes:document.getElementById('alienClothes').value,accessory:document.getElementById('alienAccessory').value};saveArcade();alert('Your alien look has been saved!')}
-let starTimer=null,starScore=0,starEnds=0;
-function startStarGame(){if(starTimer)clearInterval(starTimer);starScore=0;starEnds=Date.now()+20000;document.getElementById('starScore').textContent='0';document.getElementById('starGameStatus').textContent='Catch as many as you can!';let field=document.getElementById('starPlayfield');field.innerHTML=Array.from({length:9},(_,i)=>`<button onclick="catchStar(this)">${['✦','✧','⋆','★'][i%4]}</button>`).join('');document.getElementById('starStart').disabled=true;starTimer=setInterval(()=>{let left=Math.max(0,Math.ceil((starEnds-Date.now())/1000));document.getElementById('starGameStatus').textContent=left+' seconds left';if(!left){clearInterval(starTimer);starTimer=null;let earned=Math.max(1,Math.floor(starScore/2));arcade.stars+=earned;document.getElementById('starGameStatus').textContent=`Round over! You earned ${earned} stars.`;document.getElementById('starStart').disabled=false;saveArcade()}},250)}
-function catchStar(btn){if(!starTimer||btn.disabled)return;starScore++;document.getElementById('starScore').textContent=starScore;btn.disabled=true;btn.textContent='·';setTimeout(()=>{if(starTimer){btn.disabled=false;btn.textContent=['✦','✧','⋆','★'][Math.floor(Math.random()*4)]}},350)}
-const memSymbols=['✦','✧','☾','🪐'];let memPattern=[],memInput=[],memActive=false;
-function startMemoryGame(){memPattern=Array.from({length:4},()=>memSymbols[Math.floor(Math.random()*memSymbols.length)]);memInput=[];memActive=true;document.getElementById('memorySequence').textContent=memPattern.join('  ');document.getElementById('memoryStatus').textContent='Memorize the sequence, then tap the symbols in order.';setTimeout(()=>{document.getElementById('memorySequence').textContent='?  ?  ?  ?'},2200)}
-function memoryGuess(sym){if(!memActive)return;let i=memInput.length;memInput.push(sym);if(sym!==memPattern[i]){memActive=false;document.getElementById('memoryStatus').textContent='Not quite! Try another round.';return}if(memInput.length===memPattern.length){memActive=false;arcade.stars+=5;document.getElementById('memoryStatus').textContent='Perfect memory! You earned 5 stars!';saveArcade()}}
+// Original skill-based arcade games. Stars are free in-game points, never money or stakes.
+const G=(id)=>document.getElementById(id);
+const arcadeBest=(key)=>{try{const n=Number(localStorage.getItem(key));return Number.isFinite(n)?Math.max(0,Math.floor(n)):0}catch{return 0}};
+const setArcadeBest=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
+const addGameStars=(count)=>{if(count>0){arcade.stars+=count;saveArcade()}};
+const gemMarkup=(i)=>'<i class="cosmic-gem g'+i+'" aria-hidden="true"></i>';
 
-// Planet Pop — a small match-three puzzle with local star rewards.
-const ppSymbols=['💎','🪐','🌙','☄️','🔮','⭐'];
-let ppBoard=[],ppSelected=-1,ppMoves=20,ppScore=0,ppBusy=false,ppPlaying=false;
-let ppBest=Number(localStorage.getItem('mycosmos.planetpop.best')||0);
-function ppIndex(r,c){return r*6+c}
-function ppFindMatches(board){let found=new Set();for(let r=0;r<6;r++){let run=1;for(let c=1;c<=6;c++){let same=c<6&&board[ppIndex(r,c)]===board[ppIndex(r,c-1)];if(same)run++;else{if(run>=3)for(let k=c-run;k<c;k++)found.add(ppIndex(r,k));run=1}}}for(let c=0;c<6;c++){let run=1;for(let r=1;r<=6;r++){let same=r<6&&board[ppIndex(r,c)]===board[ppIndex(r-1,c)];if(same)run++;else{if(run>=3)for(let k=r-run;k<r;k++)found.add(ppIndex(k,c));run=1}}}return found}
-function ppMakeBoard(){let b=[];for(let i=0;i<36;i++){let v;do{v=Math.floor(Math.random()*ppSymbols.length)}while((i%6>=2&&b[i-1]===v&&b[i-2]===v)||(i>=12&&b[i-6]===v&&b[i-12]===v));b.push(v)}return b}
-function ppRender(){let el=document.getElementById('planetPopBoard');el.innerHTML=ppBoard.map((v,i)=>`<button class="planet-pop-tile ${ppSelected===i?'selected':''}" ${!ppPlaying||ppBusy?'disabled':''} aria-label="${ppSymbols[v]} tile ${i+1}" onclick="planetPopTap(${i})">${ppSymbols[v]}</button>`).join('');document.getElementById('planetPopScore').textContent=ppScore;document.getElementById('planetPopMoves').textContent=ppMoves;document.getElementById('planetPopBest').textContent=ppBest}
-function startPlanetPop(){ppBoard=ppMakeBoard();ppSelected=-1;ppMoves=20;ppScore=0;ppBusy=false;ppPlaying=true;document.getElementById('planetPopStatus').textContent='Find a match of three!';document.getElementById('planetPopStart').textContent='Restart game';ppRender()}
-function planetPopTap(i){if(!ppPlaying||ppBusy)return;if(ppSelected<0){ppSelected=i;ppRender();return}if(ppSelected===i){ppSelected=-1;ppRender();return}let a=ppSelected,b=i;let adjacent=(Math.abs(Math.floor(a/6)-Math.floor(b/6))+Math.abs(a%6-b%6))===1;if(!adjacent){ppSelected=i;ppRender();return}ppSelected=-1;[ppBoard[a],ppBoard[b]]=[ppBoard[b],ppBoard[a]];let matches=ppFindMatches(ppBoard);if(!matches.size){[ppBoard[a],ppBoard[b]]=[ppBoard[b],ppBoard[a]];document.getElementById('planetPopStatus').textContent='That swap did not make a match. Try another!';ppRender();return}ppMoves--;ppBusy=true;ppClearMatches(matches)}
-function ppClearMatches(matches){let count=matches.size;ppScore+=count*10;matches.forEach(i=>ppBoard[i]=-1);ppRender();setTimeout(()=>{for(let c=0;c<6;c++){let vals=[];for(let r=5;r>=0;r--){let v=ppBoard[ppIndex(r,c)];if(v!==-1)vals.push(v)}for(let r=5;r>=0;r--)ppBoard[ppIndex(r,c)]=vals[5-r]??Math.floor(Math.random()*ppSymbols.length)}let more=ppFindMatches(ppBoard);if(more.size){ppClearMatches(more);return}ppBusy=false;ppRender();if(ppMoves<=0)ppFinishPlanetPop();else document.getElementById('planetPopStatus').textContent=`Nice match! ${count} gems cleared.`},180)}
-function ppFinishPlanetPop(){ppPlaying=false;let earned=Math.floor(ppScore/100);if(ppScore>0&&earned===0)earned=1;arcade.stars+=earned;if(ppScore>ppBest){ppBest=ppScore;localStorage.setItem('mycosmos.planetpop.best',String(ppBest))}document.getElementById('planetPopStatus').textContent=`Round complete! You scored ${ppScore} and earned ${earned} stars.`;document.getElementById('planetPopStart').textContent='Play again';ppRender();saveArcade()}
-document.getElementById('planetPopBest').textContent=ppBest;
+// STAR CATCH — three progressively faster waves, falling lights, and catch streaks.
+const SC_LENGTH=30000,SC_LANES=[0,2,1,3,1,0,3,2];
+let sc={running:false,paused:false,score:0,combo:0,elapsed:0,serial:0,nextSpawn:0,last:0,timer:null,targets:[]};
+let scBest=arcadeBest('mycosmos.starcatch.best');
+function scHud(){
+ G('starScore').textContent=sc.score;G('starTime').textContent=Math.max(0,Math.ceil((SC_LENGTH-sc.elapsed)/1000));G('starBest').textContent=scBest;
+ G('starWave').textContent=Math.min(3,1+Math.floor(sc.elapsed/10000));G('starCombo').textContent='Combo ×'+sc.combo;
+ G('starTimeBar').style.width=Math.max(0,100*(SC_LENGTH-sc.elapsed)/SC_LENGTH)+'%';
+}
+function scOverlay(title,detail){
+ G('starIntro').innerHTML=gemMarkup(5)+'<strong>'+title+'</strong><span>'+detail+'</span>';
+ G('starIntro').classList.remove('hidden');
+}
+function startStarGame(){
+ if(sc.running)return;
+ clearInterval(sc.timer);G('starTargets').replaceChildren();
+ sc={running:true,paused:false,score:0,combo:0,elapsed:0,serial:0,nextSpawn:0,last:performance.now(),timer:null,targets:[]};
+ G('starIntro').classList.add('hidden');G('starStart').disabled=true;G('starPause').disabled=false;G('starPause').textContent='Pause';
+ G('starGameStatus').textContent='Tap the lights before they drift away.';scHud();scSpawn();
+ sc.nextSpawn=550;sc.timer=setInterval(scTick,40);
+}
+function scSpawn(){
+ const serial=sc.serial++,wave=Math.min(3,1+Math.floor(sc.elapsed/10000)),comet=(serial+1)%6===0;
+ let lane=SC_LANES[serial%SC_LANES.length],staticTop;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const slots=Array.from({length:8},(_,i)=>({lane:i%4,top:i<4?31:67})).filter(slot=>!sc.targets.some(target=>target.lane===slot.lane&&target.staticTop===slot.top));
+   if(!slots.length)return;const slot=slots[serial%slots.length];lane=slot.lane;staticTop=slot.top;
+ }
+ const el=document.createElement('button');
+ el.type='button';el.className='star-token'+(comet?' comet':'');el.setAttribute('aria-label',comet?'Catch comet, three points':'Catch star, one point');
+ el.style.left=(12.5+lane*25)+'%';el.style.top='9%';el.innerHTML=gemMarkup(comet?3:5);
+ const item={el,lane,born:sc.elapsed,life:wave===1?3100:wave===2?2650:2250,points:comet?3:1,done:false};
+ if(staticTop!==undefined){item.staticTop=staticTop;el.style.top=staticTop+'%'}
+ el.addEventListener('click',()=>scCatch(item));sc.targets.push(item);G('starTargets').appendChild(el);
+}
+function scCatch(item){
+ if(!sc.running||sc.paused||item.done||!sc.targets.includes(item))return;
+ item.done=true;sc.combo++;let points=item.points+(sc.combo%4===0?2:0);sc.score+=points;
+ const score=document.createElement('span');score.className='star-float-score';score.textContent='+'+points;score.style.left=item.el.style.left;score.style.top=item.el.style.top;
+ G('starTargets').appendChild(score);setTimeout(()=>score.remove(),600);item.el.remove();sc.targets=sc.targets.filter(x=>x!==item);
+ if(sc.combo%4===0)G('starGameStatus').textContent='Streak bonus! '+sc.combo+' catches in a row.';
+ scHud();
+}
+function scTick(){
+ if(!sc.running||sc.paused)return;
+ if(document.hidden||G('arcadePage').classList.contains('hidden')){pauseStarGame();return}
+ const now=performance.now();sc.elapsed+=Math.max(0,now-sc.last);sc.last=now;
+ if(sc.elapsed>=SC_LENGTH){sc.elapsed=SC_LENGTH;finishStarGame();return}
+ const delay=sc.elapsed<10000?550:sc.elapsed<20000?470:390;
+ if(sc.elapsed>=sc.nextSpawn){scSpawn();sc.nextSpawn=sc.elapsed+delay}
+ for(const item of sc.targets){
+   const progress=(sc.elapsed-item.born)/item.life;
+   if(progress>=1){item.done=true;item.el.remove();sc.combo=0}
+   else if(item.staticTop===undefined)item.el.style.top=(9+progress*82)+'%';
+ }
+ sc.targets=sc.targets.filter(x=>!x.done);scHud();
+}
+function pauseStarGame(){
+ if(!sc.running||sc.paused)return;
+ sc.paused=true;clearInterval(sc.timer);sc.timer=null;for(const item of sc.targets)item.el.disabled=true;
+ scOverlay('Paused','Resume whenever you are ready.');G('starPause').textContent='Resume';G('starGameStatus').textContent='Round paused.';
+}
+function toggleStarPause(){
+ if(!sc.running)return;
+ if(!sc.paused){pauseStarGame();return}
+ sc.paused=false;sc.last=performance.now();for(const item of sc.targets)item.el.disabled=false;
+ G('starIntro').classList.add('hidden');G('starPause').textContent='Pause';G('starGameStatus').textContent='Catch the falling stars!';sc.timer=setInterval(scTick,40);
+}
+function finishStarGame(){
+ if(!sc.running)return;
+ sc.running=false;sc.paused=false;clearInterval(sc.timer);sc.timer=null;G('starTargets').replaceChildren();sc.targets=[];
+ const earned=Math.floor(sc.score/5);
+ if(sc.score>scBest){scBest=sc.score;setArcadeBest('mycosmos.starcatch.best',scBest)}
+ scHud();scOverlay('Round complete','Score '+sc.score+' · '+earned+' stars earned');
+ G('starGameStatus').textContent='Round complete! '+earned+' stars earned.';G('starStart').disabled=false;G('starStart').textContent='Play again';G('starPause').disabled=true;G('starPause').textContent='Pause';addGameStars(earned);
+}
+
+// PLANET POP — adjacent swaps, animated cascades, solvable starting boards, sector goals.
+const PP_NAMES=['Emerald crystal','Azure planet','Golden moon','Rose comet','Violet nebula','Sun star'];
+let ppBoard=[],ppSelected=-1,ppMoves=20,ppScore=0,ppBusy=false,ppPlaying=false,ppEpoch=0,ppChain=0,ppMatchSet=new Set(),ppFallSet=new Set(),ppHints=new Set(),ppInvalid=new Set(),ppSuppressUntil=0,ppPointer=null;
+let ppBest=arcadeBest('mycosmos.planetpop.best'),ppLevel=Math.min(20,Math.max(1,arcadeBest('mycosmos.planetpop.sector'))),ppNext=ppLevel;
+const ppGoal=()=>350+(ppLevel-1)*70;
+function ppFindMatches(board){
+ const found=new Set();
+ for(let r=0;r<6;r++)for(let c=0;c<6;){
+   const v=board[r*6+c];let end=c+1;while(end<6&&board[r*6+end]===v)end++;
+   if(v>=0&&end-c>=3)for(let k=c;k<end;k++)found.add(r*6+k);c=end;
+ }
+ for(let c=0;c<6;c++)for(let r=0;r<6;){
+   const v=board[r*6+c];let end=r+1;while(end<6&&board[end*6+c]===v)end++;
+   if(v>=0&&end-r>=3)for(let k=r;k<end;k++)found.add(k*6+c);r=end;
+ }
+ return found;
+}
+function ppAdjacent(a,b){return a>=0&&a<36&&b>=0&&b<36&&Math.abs(Math.floor(a/6)-Math.floor(b/6))+Math.abs(a%6-b%6)===1}
+function ppFindMove(board){
+ for(let i=0;i<36;i++)for(const j of [i%6<5?i+1:-1,i<30?i+6:-1]){
+   if(j<0||board[i]===board[j])continue;[board[i],board[j]]=[board[j],board[i]];
+   const valid=ppFindMatches(board).size>0;[board[i],board[j]]=[board[j],board[i]];if(valid)return [i,j];
+ }
+ return null;
+}
+function ppMakeBoard(){
+ for(let attempt=0;attempt<100;attempt++){
+  const b=[];for(let i=0;i<36;i++){const choices=[0,1,2,3,4,5].filter(v=>!(i%6>=2&&b[i-1]===v&&b[i-2]===v)&&!(i>=12&&b[i-6]===v&&b[i-12]===v));b.push(choices[Math.floor(Math.random()*choices.length)])}
+  if(ppFindMove(b))return b;
+ }
+ // A fixed no-match fallback with a guaranteed swap at (0,1) to (1,1).
+ const fallback=Array.from({length:36},(_,i)=>(Math.floor(i/6)+i%6)%6);
+ fallback[0]=0;fallback[1]=1;fallback[2]=0;fallback[7]=0;
+ return fallback;
+}
+function ppRender(){
+ const el=G('planetPopBoard');
+ el.innerHTML=ppBoard.map((v,i)=>{
+   const flags=[ppSelected===i?'selected':'',ppMatchSet.has(i)?'matched':'',ppFallSet.has(i)?'falling':'',ppHints.has(i)?'hinted':'',ppInvalid.has(i)?'invalid':''].join(' ');
+   return '<button type="button" class="planet-pop-tile '+flags+'" data-pp-index="'+i+'" '+(!ppPlaying||ppBusy?'disabled':'')+' aria-label="'+(PP_NAMES[v]||'Empty')+', row '+(1+Math.floor(i/6))+', column '+(1+i%6)+'" aria-pressed="'+(ppSelected===i)+'" onclick="planetPopTap('+i+')">'+(v>=0?gemMarkup(v):'')+'</button>';
+ }).join('');
+ G('planetPopScore').textContent=ppScore;G('planetPopMoves').textContent=ppMoves;G('planetPopBest').textContent=ppBest;G('planetPopLevel').textContent=ppLevel;G('planetPopGoal').textContent=ppGoal();
+ G('planetPopProgress').style.width=Math.min(100,100*ppScore/ppGoal())+'%';G('planetHint').disabled=!ppPlaying||ppBusy;G('planetPopStart').disabled=ppBusy;
+}
+function startPlanetPop(){
+ if(ppBusy)return;ppEpoch++;ppLevel=ppNext;ppBoard=ppMakeBoard();ppSelected=-1;ppScore=0;ppMoves=20;ppPlaying=true;ppBusy=false;ppChain=0;
+ ppMatchSet.clear();ppFallSet.clear();ppHints.clear();ppInvalid.clear();
+ G('planetPopStatus').textContent='Match jewels in rows or columns. Reach the goal in 20 moves!';G('planetPopStart').textContent='Restart sector';ppRender();
+}
+function ppHint(){
+ if(!ppPlaying||ppBusy)return;ppSelected=-1;ppHints=new Set(ppFindMove(ppBoard)||[]);
+ if(ppHints.size)G('planetPopStatus').textContent='Swap the two highlighted jewels.';
+ else{ppBoard=ppMakeBoard();G('planetPopStatus').textContent='The board was refreshed. No moves spent.'}
+ ppRender();
+}
+function planetPopTap(i){
+ if(!ppPlaying||ppBusy||performance.now()<ppSuppressUntil)return;
+ ppHints.clear();ppInvalid.clear();
+ if(ppSelected<0){ppSelected=i;ppRender();return}
+ if(ppSelected===i){ppSelected=-1;ppRender();return}
+ if(!ppAdjacent(ppSelected,i)){ppSelected=i;ppRender();return}
+ ppSwap(ppSelected,i);
+}
+function ppSwap(a,b){
+ if(!ppPlaying||ppBusy||!ppAdjacent(a,b))return;
+ ppSelected=-1;ppHints.clear();ppInvalid.clear();ppFallSet.clear();
+ [ppBoard[a],ppBoard[b]]=[ppBoard[b],ppBoard[a]];
+ const matches=ppFindMatches(ppBoard);
+ if(!matches.size){[ppBoard[a],ppBoard[b]]=[ppBoard[b],ppBoard[a]];ppInvalid=new Set([a,b]);G('planetPopStatus').textContent='No match — try a different swap. No move spent.';ppRender();return}
+ ppMoves--;ppBusy=true;ppChain=0;ppResolve(matches,ppEpoch);
+}
+function ppResolve(matches,epoch){
+ if(epoch!==ppEpoch||!ppPlaying)return;
+ ppChain++;let count=matches.size;ppScore+=count*10*Math.min(ppChain,4)+(count>=4?10:0);ppMatchSet=matches;ppFallSet.clear();
+ G('planetPopStatus').textContent=ppChain>1?'Cascade ×'+ppChain+'! '+count+' jewels cleared.':count+' jewels matched!';ppRender();
+ setTimeout(()=>{
+   if(epoch!==ppEpoch||!ppPlaying)return;
+   for(const i of matches)ppBoard[i]=-1;
+   for(let c=0;c<6;c++){const keep=[];for(let r=5;r>=0;r--){const v=ppBoard[r*6+c];if(v>=0)keep.push(v)}
+     for(let r=5;r>=0;r--){const ix=r*6+c,newValue=keep[5-r]??Math.floor(Math.random()*6);if(ppBoard[ix]!==newValue)ppFallSet.add(ix);ppBoard[ix]=newValue}
+   }
+   ppMatchSet=new Set();ppRender();
+   setTimeout(()=>{
+     if(epoch!==ppEpoch||!ppPlaying)return;
+     ppFallSet.clear();let more=ppFindMatches(ppBoard);
+     if(more.size&&ppChain<8){ppResolve(more,epoch);return}
+     if(more.size||!ppFindMove(ppBoard)){ppBoard=ppMakeBoard();G('planetPopStatus').textContent='A fresh board! No move spent.'}
+     ppBusy=false;
+     if(ppScore>=ppGoal()||ppMoves===0)ppFinishPlanetPop();else ppRender();
+   },210);
+ },200);
+}
+function ppFinishPlanetPop(){
+ if(!ppPlaying)return;ppPlaying=false;ppBusy=false;ppSelected=-1;
+ const won=ppScore>=ppGoal(),earned=Math.floor(ppScore/60)+(won?3:0);
+ if(ppScore>ppBest){ppBest=ppScore;setArcadeBest('mycosmos.planetpop.best',ppBest)}
+ ppNext=won?Math.min(20,ppLevel+1):ppLevel;if(won)setArcadeBest('mycosmos.planetpop.sector',ppNext);
+ G('planetPopStatus').textContent=(won?'Sector cleared! ':'Round complete. ')+ppScore+' points · '+earned+' stars earned.';
+ G('planetPopStart').textContent=won?'Next sector':'Retry sector';ppRender();addGameStars(earned);
+}
+function ppPointerDown(ev){
+ if(!ppPlaying||ppBusy)return;const tile=ev.target.closest('[data-pp-index]');if(!tile)return;
+ ppPointer={i:Number(tile.dataset.ppIndex),x:ev.clientX,y:ev.clientY};
+}
+function ppPointerUp(ev){
+ if(!ppPointer)return;const p=ppPointer;ppPointer=null;const dx=ev.clientX-p.x,dy=ev.clientY-p.y;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<14)return;ppSuppressUntil=performance.now()+350;
+ let next=Math.abs(dx)>Math.abs(dy)?p.i+(dx>0?1:-1):p.i+(dy>0?6:-6);
+ if(ppAdjacent(p.i,next))ppSwap(p.i,next);
+}
+
+// COSMIC MEMORY — five progressively longer patterns, visible pad signals and optional replays.
+const MEM_NAMES=['Star','Planet','Crystal','Nebula'];
+let memPattern=[],memInput=[],memPhase='idle',memEpoch=0,memRound=1,memCleared=0,memEarned=0,memBest=arcadeBest('mycosmos.cosmicmemory.best');
+function memHud(){
+ G('memoryRound').textContent=memRound;G('memoryCleared').textContent=memCleared;G('memoryBest').textContent=memBest;G('memoryLength').textContent=(memPattern.length||3)+' lights';
+ G('memorySequence').innerHTML=Array.from({length:memPattern.length||3},(_,i)=>'<i class="'+(i<memInput.length?'filled':'')+'"></i>').join('');
+ G('memorySequence').setAttribute('aria-label',memInput.length+' of '+(memPattern.length||3)+' lights entered');
+ document.querySelectorAll('[data-mem]').forEach(b=>b.disabled=memPhase!=='input');
+ G('memoryReplay').disabled=memPhase!=='input';
+}
+function memLight(id,on){const el=document.querySelector('[data-mem="'+id+'"]');if(el)el.classList.toggle('lit',on)}
+function memClearLights(){document.querySelectorAll('[data-mem]').forEach(b=>b.classList.remove('lit'))}
+function startMemoryGame(){
+ memEpoch++;memRound=1;memCleared=0;memEarned=0;memPattern=Array.from({length:3},()=>Math.floor(Math.random()*4));memInput=[];memClearLights();
+ G('memoryStart').textContent='New game';memShow();
+}
+function memShow(){
+ const epoch=++memEpoch;memPhase='show';memInput=[];memClearLights();memHud();
+ G('memoryMode').textContent='Watch the lights';G('memoryStatus').textContent='Watch the pattern. Your turn comes next.';
+ let i=0;
+ function step(){
+  if(epoch!==memEpoch||memPhase!=='show')return;
+  if(i>=memPattern.length){memPhase='input';G('memoryMode').textContent='Your turn';G('memoryStatus').textContent='Repeat the pattern in order.';memHud();return}
+  const key=memPattern[i++];memLight(key,true);G('memoryMode').textContent=MEM_NAMES[key]+' · '+i+'/'+memPattern.length;
+  setTimeout(()=>{if(epoch!==memEpoch)return;memLight(key,false);setTimeout(step,200)},540);
+ }
+ setTimeout(step,450);
+}
+function replayMemory(){if(memPhase==='input')memShow()}
+function memoryGuess(id){
+ if(memPhase!=='input')return;id=Number(id);
+ const epoch=memEpoch;memLight(id,true);setTimeout(()=>{if(epoch===memEpoch)memLight(id,false)},180);
+ if(id!==memPattern[memInput.length]){memFinish(false);return}
+ memInput.push(id);memHud();
+ if(memInput.length===memPattern.length){
+  memPhase='between';memCleared++;const earned=2+(memCleared===5?3:0);memEarned+=earned;
+  if(memCleared>memBest){memBest=memCleared;setArcadeBest('mycosmos.cosmicmemory.best',memBest)}
+  memHud();addGameStars(earned);
+  if(memCleared===5){memFinish(true);return}
+  G('memoryMode').textContent='Pattern cleared!';G('memoryStatus').textContent='Nice work! +'+earned+' stars. Next pattern coming up.';
+  setTimeout(()=>{if(epoch!==memEpoch)return;memRound++;memPattern.push(Math.floor(Math.random()*4));memShow()},850);
+ }
+}
+function memFinish(won){
+ memEpoch++;memPhase='done';memClearLights();memHud();
+ G('memoryMode').textContent=won?'Constellation complete!':'Round complete';
+ G('memoryStatus').textContent=(won?'All five patterns cleared! ':memCleared+' patterns cleared. ')+memEarned+' stars earned.';
+ G('memoryStart').textContent='Play again';
+}
+function initArcadeGames(){
+ scHud();ppBoard=ppMakeBoard();ppRender();memHud();
+ const board=G('planetPopBoard');board.addEventListener('pointerdown',ppPointerDown);board.addEventListener('pointerup',ppPointerUp);board.addEventListener('pointercancel',()=>ppPointer=null);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseStarGame()});
+}
+initArcadeGames();
+
 renderArcade();
 function scheduleAlienBlink(){
   setTimeout(()=>{

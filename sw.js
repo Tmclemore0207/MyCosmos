@@ -1,4 +1,4 @@
-const CACHE = 'mycosmos-v22-star-shop-pets';
+const CACHE = 'mycosmos-v23-arcade-remastered';
 const FILES = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 
 self.addEventListener('install', event => {
