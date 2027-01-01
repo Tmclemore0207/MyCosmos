@@ -1,4 +1,4 @@
-const CACHE = 'mycosmos-v18-fitted-wardrobe';
+const CACHE = 'mycosmos-v19-cute-alien';
 const FILES = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./nebula-background.webp'];
 
 self.addEventListener('install', event => {

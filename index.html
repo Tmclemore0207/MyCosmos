@@ -91,16 +91,16 @@ nav span{font-size:20px;margin-bottom:3px}
 .mood-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.mood-options button{font-size:23px;padding:12px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:82px;border-radius:15px}.mood-options button small{font-size:10px;line-height:1.15;color:var(--muted);font-weight:650}.mood-options button[aria-pressed="true"]{border-color:#9be8c8;background:linear-gradient(145deg,rgba(38,160,135,.35),rgba(86,65,145,.38));box-shadow:0 0 18px rgba(112,232,205,.18)}.money-total{font-size:27px;color:var(--green);font-weight:750}.mini-note{font-size:11px;color:var(--muted)}
 @media(max-width:390px){.feature-grid{gap:7px}.feature-tile{padding:10px;min-height:118px}}
 
-.arcade-hero{background:linear-gradient(125deg,rgba(20,75,68,.9),rgba(31,29,72,.9));border-color:#5cbda0}.star-count{font-size:19px;white-space:nowrap;color:#ffe8a5}.star-count b{font-size:25px} .alien-card{display:grid;gap:12px}.alien-stage{display:flex;align-items:center;gap:14px;padding:12px;border-radius:17px;background:radial-gradient(circle at 25% 40%,#285d5a,#111c35 70%);min-height:190px}.alien-avatar{position:relative;isolation:isolate;width:150px;height:174px;flex:0 0 150px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;transition:transform .25s;animation:alienBob 2.8s ease-in-out infinite}.alien-head{position:absolute;z-index:3;top:10px;left:31px;width:88px;height:83px;border-radius:47% 47% 43% 43%;background:radial-gradient(circle at 32% 20%,#effffb 0 4%,#c5ffe9 8%,var(--alien,#72d7b3) 30%,#278b78 88%);border:2px solid #c5ffeb;box-shadow:0 0 24px #62e6bd88,inset -8px -9px 17px #092d3655}.alien-ear{position:absolute;z-index:2;top:43px;width:30px;height:20px;background:var(--alien,#72d7b3);border:2px solid #c5ffeb;border-radius:90% 15% 90% 15%}.alien-ear.left{left:14px;transform:rotate(12deg)}.alien-ear.right{right:14px;transform:scaleX(-1) rotate(12deg)}.alien-antenna{position:absolute;top:-13px;left:69px;width:9px;height:25px;border-radius:9px;background:var(--alien,#72d7b3);transform:rotate(8deg);border:1px solid #c5ffeb}.alien-antenna:after{content:'✦';position:absolute;top:-18px;left:-7px;color:#ffe8a5;font-size:20px;text-shadow:0 0 8px #ffe8a5}.alien-eyes{position:absolute;top:32px;left:15px;width:58px;text-align:center;font-size:21px;letter-spacing:8px;margin-left:5px;color:#102d2b;text-shadow:0 1px 2px #fff9}.alien-cheeks{position:absolute;top:57px;left:12px;width:64px;text-align:center;color:#ff9db5;font-size:13px;letter-spacing:25px}.alien-mouth{position:absolute;top:53px;left:0;width:100%;text-align:center;font-size:24px;line-height:20px;color:#173a34}.alien-neck{position:absolute;z-index:1;bottom:55px;left:65px;width:20px;height:23px;background:var(--alien,#72d7b3);border-radius:8px}.alien-body{position:absolute;z-index:2;bottom:22px;left:42px;width:66px;height:68px;border-radius:35% 35% 27% 27%;background:radial-gradient(circle at 30% 18%,#d9fff1,var(--alien,#72d7b3) 28%,#278b78 95%);border:2px solid #b6ffe4;box-shadow:inset -7px -8px 12px #092d3655}.alien-arm{position:absolute;z-index:1;bottom:37px;width:22px;height:49px;border-radius:18px;background:var(--alien,#72d7b3);border:2px solid #b6ffe4}.alien-arm.left{left:27px;transform:rotate(18deg)}.alien-arm.right{right:27px;transform:rotate(-18deg)}.alien-leg{position:absolute;z-index:1;bottom:3px;width:23px;height:34px;border-radius:12px;background:var(--alien,#72d7b3);border:2px solid #b6ffe4}.alien-leg.left{left:52px}.alien-leg.right{right:52px}
-/* Tailored cartoon wardrobe: garments are proportioned to the alien's torso, arms and legs. */
+.arcade-hero{background:linear-gradient(125deg,rgba(20,75,68,.9),rgba(31,29,72,.9));border-color:#5cbda0}.star-count{font-size:19px;white-space:nowrap;color:#ffe8a5}.star-count b{font-size:25px} .alien-card{display:grid;gap:12px}.alien-stage{display:flex;align-items:center;gap:14px;padding:12px;border-radius:17px;background:radial-gradient(circle at 25% 40%,#285d5a,#111c35 70%);min-height:190px}.alien-avatar{position:relative;isolation:isolate;width:150px;height:174px;flex:0 0 150px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;transition:transform .25s;animation:alienBob 2.8s ease-in-out infinite}/* Tailored cartoon wardrobe: garments are proportioned to the alien's torso, arms and legs. */
 /* Wardrobe artwork shares the alien's 150 x 174 anatomical coordinate system. */
 .alien-costume{position:absolute;inset:0;width:150px;height:174px;pointer-events:none;display:block}
 .alien-costume.back{z-index:0}.alien-costume.front{z-index:2}
-.alien-avatar .alien-head{z-index:3}
+.alien-body-art{z-index:1}.alien-head-art{position:absolute;left:0;top:-24px;width:150px;height:198px;z-index:3;pointer-events:none}
 .alien-avatar .alien-accessory{z-index:5}
-.alien-stage{min-height:202px;padding-top:27px}
+.alien-stage{min-height:211px;padding-top:33px}
+@media(prefers-reduced-motion:reduce){.alien-avatar,.alien-avatar.happy,.alien-avatar.loved{animation:none}}
 @media(max-width:360px){.alien-stage{gap:8px;padding-left:6px;padding-right:6px}.alien-speech{padding:8px;font-size:12px}}
-.alien-accessory{position:absolute;z-index:5;top:0;left:57px;font-size:27px;filter:drop-shadow(0 0 5px #ffe8a5)}.alien-avatar.happy{animation:alienHappy .55s ease}.alien-avatar.loved{animation:alienLoved .65s ease}.alien-avatar.sleepy .alien-eyes{transform:scaleY(.35)}@keyframes alienBob{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes alienHappy{25%{transform:rotate(-12deg) scale(1.08)}70%{transform:rotate(12deg) scale(1.08)}}@keyframes alienLoved{35%{transform:scale(1.15) rotate(-6deg)}70%{transform:scale(1.12) rotate(6deg)}}.alien-speech{flex:1;position:relative;background:#e8fff8;color:#173b3a;border-radius:15px;padding:10px 12px;font-size:13px;font-weight:700;box-shadow:0 5px 16px #0003}.alien-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.alien-actions button{min-height:42px;padding:8px 4px;font-size:12px}.alien-hint{font-size:11px;color:var(--muted)}.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.game-card{border-color:#3e6370}.star-playfield{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.star-playfield button{height:54px;border-radius:13px;border:1px solid #416c75;background:#102b3d;color:#ffe9a6;font-size:24px}.memory-sequence{font-size:25px;letter-spacing:10px;text-align:center;padding:15px;background:#0a1829;border-radius:12px;margin:10px 0}.planet-pop-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}.planet-pop-tile{min-width:0;aspect-ratio:1;border-radius:12px;border:1px solid #416c75;background:linear-gradient(145deg,#18364b,#101b35);color:#fff;font-size:clamp(19px,5vw,28px);display:grid;place-items:center;padding:0}.planet-pop-tile.selected{outline:2px solid #a5f5d8;background:#24564f;transform:scale(.96)}.planet-pop-tile:disabled{opacity:1}.planet-pop-tile.matched{animation:popGlow .22s ease-in-out}@keyframes popGlow{50%{transform:scale(1.12);filter:brightness(1.6)}}
+.alien-accessory{position:absolute;z-index:5;top:1px;left:35px;font-size:23px;filter:drop-shadow(0 0 5px #ffe8a5)}.alien-avatar.happy{animation:alienHappy .55s ease}.alien-avatar.loved{animation:alienLoved .65s ease}@keyframes alienBob{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes alienHappy{25%{transform:rotate(-12deg) scale(1.08)}70%{transform:rotate(12deg) scale(1.08)}}@keyframes alienLoved{35%{transform:scale(1.15) rotate(-6deg)}70%{transform:scale(1.12) rotate(6deg)}}.alien-speech{flex:1;position:relative;background:#e8fff8;color:#173b3a;border-radius:15px;padding:10px 12px;font-size:13px;font-weight:700;box-shadow:0 5px 16px #0003}.alien-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.alien-actions button{min-height:42px;padding:8px 4px;font-size:12px}.alien-hint{font-size:11px;color:var(--muted)}.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.game-card{border-color:#3e6370}.star-playfield{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.star-playfield button{height:54px;border-radius:13px;border:1px solid #416c75;background:#102b3d;color:#ffe9a6;font-size:24px}.memory-sequence{font-size:25px;letter-spacing:10px;text-align:center;padding:15px;background:#0a1829;border-radius:12px;margin:10px 0}.planet-pop-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}.planet-pop-tile{min-width:0;aspect-ratio:1;border-radius:12px;border:1px solid #416c75;background:linear-gradient(145deg,#18364b,#101b35);color:#fff;font-size:clamp(19px,5vw,28px);display:grid;place-items:center;padding:0}.planet-pop-tile.selected{outline:2px solid #a5f5d8;background:#24564f;transform:scale(.96)}.planet-pop-tile:disabled{opacity:1}.planet-pop-tile.matched{animation:popGlow .22s ease-in-out}@keyframes popGlow{50%{transform:scale(1.12);filter:brightness(1.6)}}
 .decor-preview{min-height:100px;border-radius:15px;background:radial-gradient(circle at 50% 50%,#335d78,#121a3b 65%,#080f20);display:grid;place-items:center;font-size:28px;margin-bottom:12px}.decor-shop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.decor-item{border:1px solid #355365;border-radius:13px;padding:10px;background:#0c1c2b}.decor-item b{display:block;font-size:12px}.decor-item small{color:var(--muted)}.decor-item button{margin-top:8px;width:100%}
 </style>
 </head>
@@ -147,7 +147,7 @@ nav span{font-size:20px;margin-bottom:3px}
 <div class="sectionhead"><h3>✦ Cosmic Arcade</h3><span class="pill">Play · Earn · Customize</span></div>
 <div class="card arcade-hero"><div class="row"><div class="grow"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h2 style="margin:7px 0">Welcome to the arcade</h2><p class="notice">Play quick games to earn stars, dress up your alien, and decorate its cosmic home.</p></div><div class="star-count">⭐ <b id="arcadeStars">0</b></div></div></div>
 <div class="sectionhead"><h3>👽 Your alien</h3><span class="pill">Alien studio</span></div>
-<div class="card alien-card"><div class="alien-stage"><div id="alienPreview" class="alien-avatar"><canvas class="alien-costume back" id="alienOutfitBack" width="450" height="522" aria-hidden="true"></canvas><span class="alien-ear left"></span><span class="alien-ear right"></span><span class="alien-antenna"></span><span class="alien-head"><span class="alien-eyes" id="alienEyes">● ●</span><span class="alien-cheeks">●　●</span><span class="alien-mouth" id="alienMouth">⌣</span></span><span class="alien-neck"></span><span class="alien-arm left"></span><span class="alien-arm right"></span><span class="alien-body"></span><canvas class="alien-costume front" id="alienOutfit" width="450" height="522" aria-hidden="true"></canvas><span class="alien-leg left"></span><span class="alien-leg right"></span><span class="alien-accessory" id="alienHat">✦</span></div><div style="flex:1;min-width:0"><b id="alienNameLabel">Nova</b><div class="alien-speech" id="alienSpeech" aria-live="polite">Hi! I'm so happy you're here! ✨</div></div></div><div class="alien-actions"><button class="btn" onclick="alienPlay('pet')">💚 Pet</button><button class="btn" onclick="alienPlay('play')">🪀 Play</button><button class="btn" onclick="alienPlay('snack')">🍓 Treat</button></div><div class="alien-hint">Your little companion reacts when you interact. Try all three!</div>
+<div class="card alien-card"><div class="alien-stage"><div id="alienPreview" class="alien-avatar" role="img" aria-label="Your customized cartoon alien"><canvas class="alien-costume back" id="alienOutfitBack" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume alien-body-art" id="alienBodyArt" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-costume front" id="alienOutfit" width="450" height="522" aria-hidden="true"></canvas><canvas class="alien-head-art" id="alienHeadArt" width="450" height="594" aria-hidden="true"></canvas><span class="alien-accessory" id="alienHat">✦</span></div><div style="flex:1;min-width:0"><b id="alienNameLabel">Nova</b><div class="alien-speech" id="alienSpeech" aria-live="polite">Hi! I'm so happy you're here! ✨</div></div></div><div class="alien-actions"><button class="btn" onclick="alienPlay('pet')">💚 Pet</button><button class="btn" onclick="alienPlay('play')">🪀 Play</button><button class="btn" onclick="alienPlay('snack')">🍓 Treat</button></div><div class="alien-hint">Your little companion reacts when you interact. Try all three!</div>
 <label for="alienName">Alien name</label><input class="input" id="alienName" maxlength="18" placeholder="Name your alien" oninput="updateAlienName()">
 <div class="custom-grid"><div><label>Skin color</label><select id="alienColor" onchange="updateAlien()"><option value="mint">Emerald mint</option><option value="lavender">Galaxy lavender</option><option value="sky">Cosmic blue</option><option value="peach">Stardust peach</option><option value="lime">Lunar lime</option></select></div><div><label>Outfit</label><select id="alienClothes" onchange="updateAlien()"><option value="none">No outfit</option><option value="suit">Starlight space suit</option><option value="hoodie">Galaxy hoodie</option><option value="dress">Comet dress</option><option value="overalls">Planet overalls</option><option value="cape">Moon cape</option></select></div><div><label>Accessory</label><select id="alienAccessory" onchange="updateAlien()"><option value="✦">Star sparkle</option><option value="👑">Tiny crown</option><option value="🎀">Space bow</option><option value="🪐">Planet halo</option><option value="🧢">Cosmic cap</option><option value="none">No accessory</option></select></div></div><button class="btn primary" onclick="saveAlien()">Save my alien</button></div>
 <div class="sectionhead"><h3>🕹️ Play a game</h3></div><div class="card game-card"><b>⭐ Star Catch</b><p class="notice">Tap the glowing stars before the 20-second round ends. Each star is worth one point.</p><div class="row"><span class="grow" id="starGameStatus">Ready when you are!</span><b>Score: <span id="starScore">0</span></b></div><div id="starPlayfield" class="star-playfield"><span>✦</span><span>✧</span><span>⋆</span><span>✦</span><span>✧</span><span>⋆</span></div><button class="btn primary" id="starStart" onclick="startStarGame()">Start 20-second round</button></div>
@@ -230,6 +230,94 @@ const DECORS=[{id:'moon',name:'Moon fountain',icon:'🌙',cost:8},{id:'crystal',
 function saveArcade(){localStorage.setItem(ARCADEKEY,JSON.stringify(arcade));renderArcade()}
 function renderArcade(){document.getElementById('arcadeStars').textContent=arcade.stars;document.getElementById('alienName').value=arcade.alien.name;document.getElementById('alienColor').value=arcade.alien.color;let legacyClothes={'✧':'suit','♢':'suit','☾':'cape','★':'hoodie','♡':'hoodie'};arcade.alien.clothes=legacyClothes[arcade.alien.clothes]||arcade.alien.clothes||'none';if(!['none','suit','hoodie','dress','overalls','cape'].includes(arcade.alien.clothes))arcade.alien.clothes='none';document.getElementById('alienClothes').value=arcade.alien.clothes;document.getElementById('alienAccessory').value=arcade.alien.accessory;updateAlien();updateAlienName();document.getElementById('decorPreview').textContent=arcade.decor.length?arcade.decor.map(id=>DECORS.find(d=>d.id===id)?.icon||'✦').join('  '):'🌌 ✨ 🌙 ✨';document.getElementById('decorShop').innerHTML=DECORS.map(d=>{let own=arcade.decor.includes(d.id);return `<div class="decor-item"><div style="font-size:25px">${d.icon}</div><b>${d.name}</b><small>${own?'Unlocked':`⭐ ${d.cost} stars`}</small><button class="btn ${own?'':'primary'}" ${own?'disabled':''} onclick="buyDecor('${d.id}')">${own?'✓ Unlocked':'Unlock'}</button></div>`}).join('')}
 
+// Original illustrated creature; clothing uses the same shared coordinate system.
+const ALIEN_PALETTES={
+ mint:['#d4ffdc','#89e9bd','#4bcaa4','#218884','#164952','#c7fff0'],
+ lavender:['#efe0ff','#c4a4ee','#ab86db','#73629f','#4f446f','#f4e4ff'],
+ sky:['#dbf7ff','#9ad7f5','#63aee1','#386f9f','#244b70','#e3faff'],
+ peach:['#fff0dc','#ffc7a8','#ef9d99','#b86f85','#714962','#fff0e3'],
+ lime:['#f0ffd5','#cee99b','#a8d66b','#6d9d66','#426e57','#f0ffd9']
+};
+let alienExpression='idle',alienBlink=false,alienReactionTimer=null;
+function alienArt(ctx,dy=0){
+  ctx.setTransform(3,0,0,3,0,dy*3);
+  ctx.clearRect(0,-dy,150,174+dy);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  const path=(d,fill,stroke=null,w=1.2)=>{let p=new Path2D(d);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke(p)}};
+  const gradient=(x0,y0,x1,y1,stops)=>{let g=ctx.createLinearGradient(x0,y0,x1,y1);stops.forEach(([t,c])=>g.addColorStop(t,c));return g};
+  const radial=(x,y,r,stops)=>{let g=ctx.createRadialGradient(x,y,0,x,y,r);stops.forEach(([t,c])=>g.addColorStop(t,c));return g};
+  const ellipse=(x,y,rx,ry,fill,stroke=null,w=1)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke()}};
+  const star=(x,y,r,fill)=>path(`M ${x} ${y-r} Q ${x+1.4} ${y-1.4} ${x+r} ${y} Q ${x+1.4} ${y+1.4} ${x} ${y+r} Q ${x-1.4} ${y+1.4} ${x-r} ${y} Q ${x-1.4} ${y-1.4} ${x} ${y-r} Z`,fill);
+  return {path,gradient,radial,ellipse,star};
+}
+function drawAlienBody(color,outfit){
+  const c=document.getElementById('alienBodyArt').getContext('2d');
+  const {path,gradient,radial,ellipse}=alienArt(c);
+  const [light,base,mid,shade,edge,shine]=ALIEN_PALETTES[color]||ALIEN_PALETTES.mint;
+  const skin=gradient(33,88,111,164,[[0,light],[.29,base],[.7,mid],[1,shade]]);
+  const foot=gradient(53,143,75,173,[[0,base],[.6,mid],[1,shade]]);
+  ellipse(75,170,40,3.4,'#02091960');
+  // Tiny round feet stay visible below the dress and the space suit.
+  path('M54 139 Q64 135 74 141 L74 157 Q74 169 64 170 Q53 171 51 162 Q49 153 54 139 Z',foot,edge);
+  path('M76 141 Q86 135 96 139 Q101 153 99 162 Q97 171 86 170 Q76 169 76 157 Z',foot,edge);
+  for(const x of [60,90])ellipse(x,163,4,2,light+'8c');
+  // Dress rig: its shoulders and arms follow the puff sleeves and its hands rest by the skirt.
+  if(outfit==='dress'){
+    path('M48 91 Q37 96 36 107 L35 119 Q34 125 37 129 Q40 132 44 128 L47 118 L52 99 Z',skin,edge);
+    path('M102 91 Q113 96 114 107 L115 119 Q116 125 113 129 Q110 132 106 128 L103 118 L98 99 Z',skin,edge);
+    path('M54 84 Q75 80 96 84 Q101 96 99 110 Q96 117 96 124 Q104 139 98 147 Q75 154 52 147 Q46 139 54 124 Q54 117 51 110 Q49 96 54 84 Z',skin,edge);
+  }else{
+    path('M48 89 Q39 85 34 94 Q25 107 26 120 Q25 129 31 133 Q38 137 43 131 Q48 125 48 115 L55 98 Z',skin,edge);
+    path('M102 89 Q111 85 116 94 Q125 107 124 120 Q125 129 119 133 Q112 137 107 131 Q102 125 102 115 L95 98 Z',skin,edge);
+    path('M54 84 Q75 79 96 84 Q104 89 106 103 Q109 124 107 138 Q106 151 91 153 L59 153 Q44 151 43 138 Q41 124 44 103 Q46 89 54 84 Z',skin,edge);
+    if(outfit==='none'||outfit==='cape'){
+      ellipse(75,123,21,23,radial(67,113,39,[[0,light+'b0'],[.65,base+'90'],[1,base+'00']]));
+      path('M31 127 Q34 129 36 127 M114 127 Q117 129 119 127',null,edge+'88',.9);
+    }
+  }
+}
+function drawAlienFace(color,expression='idle',blink=false){
+  const c=document.getElementById('alienHeadArt').getContext('2d');
+  const {path,gradient,radial,ellipse,star}=alienArt(c,24);
+  const [light,base,mid,shade,edge,shine]=ALIEN_PALETTES[color]||ALIEN_PALETTES.mint;
+  const ear=gradient(9,41,35,65,[[0,light],[.45,base],[1,shade]]);
+  path('M35 43 Q16 28 5 41 Q0 47 8 56 Q16 66 33 60 Z',ear,edge,1.5);
+  path('M115 43 Q134 28 145 41 Q150 47 142 56 Q134 66 117 60 Z',ear,edge,1.5);
+  path('M27 46 Q14 36 9 44 Q8 51 22 55 Z','#f5a9cf9a');
+  path('M123 46 Q136 36 141 44 Q142 51 128 55 Z','#f5a9cf9a');
+  // A softly curved antenna tipped with a luminous little star.
+  path('M72 13 Q67 2 76 -13 L81 -13 Q75 0 80 14 Z',gradient(70,-12,80,14,[[0,light],[1,mid]]),edge,1);
+  ellipse(78,-13,10,10,radial(78,-13,10,[[0,'#ffe9a5a0'],[1,'#ffe9a500']]));
+  star(78,-13,7,'#ffe39d');star(77,-14,3.2,'#fff9d8');
+  let head=radial(52,30,87,[[0,light],[.28,base],[.66,mid],[1,shade]]);
+  path('M75 9 C45 7 21 21 20 49 C18 76 40 92 75 94 C110 92 132 76 130 49 C129 21 105 7 75 9 Z',head,edge,1.6);
+  path('M28 39 C34 22 50 17 64 16',null,shine+'99',2);
+  // Freckles and blush are balanced on each cheek.
+  for(const x of [40,110]){
+    ellipse(x,69,12,7,radial(x,69,11,[[0,'#ffb1d8c0'],[1,'#ffb1d800']]));
+    for(let j=0;j<3;j++)ellipse(x-4+j*4,68+(j%2)*1.6,.9,.9,'#fff0f0b0');
+  }
+  for(const x of [51,99]){
+    if(blink||expression==='pet'){
+      path(`M${x-11} 58 Q${x} 45 ${x+11} 58`,null,edge,2.6);
+    }else{
+      ellipse(x,52,12.7,16.4,'#192439',edge,1);
+      ellipse(x,53,11,14.8,gradient(x,39,x,68,[[0,'#162338'],[.55,'#283655'],[1,'#776fb7']]));
+      ellipse(x+2,55,7.8,11,'#141e32');
+      ellipse(x-4.1,45.2,4.2,5,'#fffdf9');ellipse(x+5,59,2.1,2.1,'#d8f9ff');
+      star(x+7,42.5,2.7,'#defbff');
+    }
+  }
+  ellipse(75,66,3,1.7,shade+'a0');
+  if(expression==='snack'){
+    ellipse(75,76,6.2,5.6,'#50374e',edge,.75);ellipse(75,79,3.2,1.9,'#f7a9ca');
+  }else{
+    path('M65 76 Q75 81 85 76 Q83 86 75 86 Q67 86 65 76 Z','#4e3654',edge,.7);
+    path('M70 83 Q75 79 80 83 Q75 86 70 83 Z','#f3a3c3');
+  }
+}
+function alienFaceRefresh(){drawAlienFace(document.getElementById('alienColor').value,alienExpression,alienBlink)}
+
 function drawAlienClothes(outfit){
   const front=document.getElementById('alienOutfit').getContext('2d');
   const back=document.getElementById('alienOutfitBack').getContext('2d');
@@ -293,7 +381,7 @@ function drawAlienClothes(outfit){
       const pink='#9c4e85';
       shape(front,'M49 89 Q39 87 36 96 Q31 104 35 113 Q41 117 48 110 L55 97 Z',silk,pink);
       shape(front,'M101 89 Q111 87 114 96 Q119 104 115 113 Q109 117 102 110 L95 97 Z',silk,pink);
-      shape(front,'M54 89 Q61 87 66 91 Q75 101 84 91 Q89 87 96 89 Q103 97 101 109 Q100 116 95 120 L55 120 Q50 116 49 109 Q47 98 54 89 Z',silk,pink);
+      shape(front,'M53 89 Q61 87 66 91 Q75 101 84 91 Q89 87 97 89 Q104 97 102 109 Q101 116 96 120 L54 120 Q49 116 48 109 Q46 98 53 89 Z',silk,pink);
       // A gathered waist and a flared, scalloped skirt: clear of both feet.
       shape(front,'M54 118 Q75 122 96 118 Q99 130 108 142 Q112 148 115 153 Q103 158 94 154 Q84 160 75 155 Q66 160 56 154 Q47 158 35 153 Q38 146 43 139 Q51 128 54 118 Z',silk,pink);
       line(front,'M60 122 Q56 138 48 151 M68 124 Q66 140 65 154 M82 124 Q84 140 85 154 M90 122 Q94 138 102 151','#b9659e',1.2);
@@ -336,10 +424,24 @@ function drawAlienClothes(outfit){
   }
 }
 
-function updateAlien(){let colors={mint:'#72d7b3',lavender:'#bda0ed',sky:'#80c9ed',peach:'#efb49c',lime:'#b6df75'};let c=document.getElementById('alienColor').value;document.getElementById('alienPreview').style.setProperty('--alien',colors[c]||colors.mint);drawAlienClothes(document.getElementById('alienClothes').value);let accessory=document.getElementById('alienAccessory').value;document.getElementById('alienHat').textContent=accessory==='none'?'':accessory}
+function updateAlien(){
+  const color=document.getElementById('alienColor').value,outfit=document.getElementById('alienClothes').value;
+  drawAlienBody(color,outfit);drawAlienClothes(outfit);alienFaceRefresh();
+  const accessory=document.getElementById('alienAccessory').value;
+  document.getElementById('alienHat').textContent=accessory==='none'?'':accessory;
+  document.getElementById('alienPreview').setAttribute('aria-label','Customized '+color+' cartoon alien, '+(outfit==='none'?'no outfit':outfit));
+}
 function updateAlienName(){document.getElementById('alienNameLabel').textContent=document.getElementById('alienName').value||'Your alien'}
 const alienLines={pet:['Prrrr… that feels lovely! 💚','You found my favorite spot! ✨','I feel all sparkly now!'],play:['Wheee! Again, again! 🪐','You are the best play buddy!','Zoomies in zero gravity! 🚀'],snack:['Yummy space berries! 🍓','A treat?! For little old me?!','Nom nom… cosmic deliciousness!']};
-function alienPlay(kind){let avatar=document.getElementById('alienPreview'),lines=alienLines[kind]||alienLines.pet;avatar.classList.remove('happy','loved','sleepy');void avatar.offsetWidth;avatar.classList.add(kind==='pet'?'loved':'happy');document.getElementById('alienSpeech').textContent=lines[Math.floor(Math.random()*lines.length)];document.getElementById('alienMouth').textContent=kind==='snack'?'ω':kind==='play'?'ᴗ':'⌣';if(kind==='snack'){let spark=document.createElement('span');spark.textContent='✨';spark.style.cssText='position:absolute;right:-8px;top:0;font-size:25px;animation:alienHappy .6s';avatar.appendChild(spark);setTimeout(()=>spark.remove(),700)}setTimeout(()=>avatar.classList.remove('happy','loved'),750)}
+function alienPlay(kind){
+  let avatar=document.getElementById('alienPreview'),lines=alienLines[kind]||alienLines.pet;
+  avatar.classList.remove('happy','loved','sleepy');void avatar.offsetWidth;avatar.classList.add(kind==='pet'?'loved':'happy');
+  document.getElementById('alienSpeech').textContent=lines[Math.floor(Math.random()*lines.length)];
+  alienExpression=kind;alienBlink=false;alienFaceRefresh();
+  if(alienReactionTimer)clearTimeout(alienReactionTimer);
+  if(kind==='snack'){let spark=document.createElement('span');spark.textContent='✨';spark.style.cssText='position:absolute;right:-8px;top:0;font-size:25px;animation:alienHappy .6s;z-index:6';avatar.appendChild(spark);setTimeout(()=>spark.remove(),700)}
+  alienReactionTimer=setTimeout(()=>{avatar.classList.remove('happy','loved');alienExpression='idle';alienFaceRefresh()},1050);
+}
 function saveAlien(){arcade.alien={name:document.getElementById('alienName').value.trim()||'Nova',color:document.getElementById('alienColor').value,clothes:document.getElementById('alienClothes').value,accessory:document.getElementById('alienAccessory').value};saveArcade();alert('Your alien look has been saved!')}
 function buyDecor(id){let d=DECORS.find(x=>x.id===id);if(!d||arcade.decor.includes(id))return;if(arcade.stars<d.cost){alert(`You need ${d.cost-arcade.stars} more stars for this decoration.`);return}arcade.stars-=d.cost;arcade.decor.push(id);saveArcade()}
 let starTimer=null,starScore=0,starEnds=0;
@@ -363,5 +465,16 @@ function ppClearMatches(matches){let count=matches.size;ppScore+=count*10;matche
 function ppFinishPlanetPop(){ppPlaying=false;let earned=Math.floor(ppScore/100);if(ppScore>0&&earned===0)earned=1;arcade.stars+=earned;if(ppScore>ppBest){ppBest=ppScore;localStorage.setItem('mycosmos.planetpop.best',String(ppBest))}document.getElementById('planetPopStatus').textContent=`Round complete! You scored ${ppScore} and earned ${earned} stars.`;document.getElementById('planetPopStart').textContent='Play again';ppRender();saveArcade()}
 document.getElementById('planetPopBest').textContent=ppBest;
 renderArcade();
+function scheduleAlienBlink(){
+  setTimeout(()=>{
+    const avatar=document.getElementById('alienPreview');
+    if(!document.hidden && avatar.getClientRects().length && alienExpression==='idle' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      alienBlink=true;alienFaceRefresh();
+      setTimeout(()=>{alienBlink=false;alienFaceRefresh()},160);
+    }
+    scheduleAlienBlink();
+  },3700+Math.random()*2400);
+}
+scheduleAlienBlink();
 </script>
 </body></html>
